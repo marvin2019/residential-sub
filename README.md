@@ -54,9 +54,11 @@
 
 ---
 
-## 📶 联通 / 移动 Wi-Fi 专线订阅（Cloudflare + WebSocket）
+## 📶 联通 / 移动 Wi-Fi 专线订阅（Cloudflare 443 + TLS + WebSocket）
 
-> 实测联通 Wi-Fi 会阻断 Reality / 裸 TCP / Shadowsocks / Trojan / Hysteria2，且**仅放行 Cloudflare 入口的 WebSocket 节点**（同为非 Cloudflare 的 WS 也超时；Cloudflare 的 VLESS/VMess + WS 实测 `259~304ms` 稳定可用）。此订阅只保留 Cloudflare 入口 + WebSocket 传输的 9 个节点（前 6 个经联通 Wi-Fi 亲测可用），Clash 版内嵌 ACL4SSR 去广告与 Stash 适配 DNS。联通 / 移动网络下请优先导入这一组（此为补充快照，上方主订阅每日自动更新）。
+> **分层诊断结论**：联通 Wi-Fi 下 TCP 三次握手到 Cloudflare 边缘能成功，但代理 CONNECT / WS Upgrade 阶段超时。原因是非标准端口（`2052` 明文 WS、`8443`）上的 HTTP Upgrade / 代理握手被静默丢包，且原 `8443` 的 4 个 VMess 节点后端已失效（实测返回 `404`）。节点本身在清白网络下实测正常（2052 出口德国住宅 IP）。
+>
+> **修正方案**：本订阅改为**标准 `443` 端口 + TLS + WebSocket** 形态（与普通 HTTPS 流量完全一致），从 43794 个原始节点中筛出 1931 个 Cloudflare 443 TLS WS 候选 → 798 组去重 → 27 组 TLS/WS `101` 握手通过 → 5 个真实隧道出网验证通过，VLESS / VMess / Trojan 三种协议均覆盖，证书有效。Clash 版内嵌 ACL4SSR 去广告与 Stash 适配 DNS。联通 / 移动网络下请优先导入这一组（此为补充快照，上方主订阅每日自动更新）。
 
 | 客户端 / 格式 | Raw 直链 | CDN 直链 |
 | :--- | :--- | :--- |

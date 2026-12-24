@@ -54,9 +54,9 @@
 
 ---
 
-## 📶 联通 / 移动 Wi-Fi 专线订阅（100% WebSocket 传输）
+## 📶 联通 / 移动 Wi-Fi 专线订阅（Cloudflare + WebSocket）
 
-> 实测联通 Wi-Fi 会阻断 Reality / 裸 TCP / Shadowsocks / Trojan / Hysteria2 等直连流量，**仅放行 WebSocket 伪装的 VLESS 节点**（实测 `212ms / 272ms / 349ms / 1368ms` 稳定可用）。此订阅全部为 `VLESS + WebSocket` 传输，按实测延迟排序；Clash 版内嵌 ACL4SSR 去广告与 Stash 适配 DNS。联通 / 移动网络下请优先导入这一组（此为补充快照，上方主订阅每日自动更新）。
+> 实测联通 Wi-Fi 会阻断 Reality / 裸 TCP / Shadowsocks / Trojan / Hysteria2，且**仅放行 Cloudflare 入口的 WebSocket 节点**（同为非 Cloudflare 的 WS 也超时；Cloudflare 的 VLESS/VMess + WS 实测 `259~304ms` 稳定可用）。此订阅只保留 Cloudflare 入口 + WebSocket 传输的 9 个节点（前 6 个经联通 Wi-Fi 亲测可用），Clash 版内嵌 ACL4SSR 去广告与 Stash 适配 DNS。联通 / 移动网络下请优先导入这一组（此为补充快照，上方主订阅每日自动更新）。
 
 | 客户端 / 格式 | Raw 直链 | CDN 直链 |
 | :--- | :--- | :--- |

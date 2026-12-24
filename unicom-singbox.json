@@ -5,7 +5,7 @@
   "outbounds": [
     {
       "type": "vless",
-      "tag": "🌐 XX 01 - Residential",
+      "tag": "🇩🇪 德国 (Germany) 10 - Residential",
       "server": "162.159.140.245",
       "server_port": 2052,
       "uuid": "5744e593-1cc8-48fa-b8ca-57cd494fe35b",
@@ -19,7 +19,7 @@
     },
     {
       "type": "vless",
-      "tag": "🌐 XX 02 - Residential",
+      "tag": "🌐 XX 03 - Residential",
       "server": "104.19.45.205",
       "server_port": 2052,
       "uuid": "5744e593-1cc8-48fa-b8ca-57cd494fe35b",
@@ -33,7 +33,7 @@
     },
     {
       "type": "vless",
-      "tag": "🌐 XX 03 - Residential",
+      "tag": "🇩🇪 德国 (Germany) 17 - Residential",
       "server": "188.114.97.3",
       "server_port": 2052,
       "uuid": "5744e593-1cc8-48fa-b8ca-57cd494fe35b",
@@ -47,7 +47,7 @@
     },
     {
       "type": "vmess",
-      "tag": "🌐 XX 04 - Residential",
+      "tag": "⚡ 联通专线 04 - CF WS",
       "server": "188.114.97.3",
       "server_port": 8443,
       "uuid": "60441548-b68e-43b2-8191-e3b884be4b3c",
@@ -67,7 +67,7 @@
     },
     {
       "type": "vless",
-      "tag": "🌐 XX 05 - Residential",
+      "tag": "🇩🇪 德国 (Germany) 16 - Residential",
       "server": "104.18.0.1",
       "server_port": 2052,
       "uuid": "5744e593-1cc8-48fa-b8ca-57cd494fe35b",
@@ -81,7 +81,7 @@
     },
     {
       "type": "vmess",
-      "tag": "🌐 XX 06 - Residential",
+      "tag": "⚡ 联通专线 06 - CF WS",
       "server": "104.18.0.1",
       "server_port": 8443,
       "uuid": "60441548-b68e-43b2-8191-e3b884be4b3c",
@@ -100,94 +100,57 @@
       }
     },
     {
-      "type": "vless",
-      "tag": "🌐 XX 07 - Residential",
-      "server": "ov-france1.09vpn.com",
-      "server_port": 80,
-      "uuid": "25f86cb1-2140-4085-abcb-c3a0ea7a4be0",
+      "type": "vmess",
+      "tag": "⚡ 联通专线 07 - CF WS",
+      "server": "188.114.97.6",
+      "server_port": 8443,
+      "uuid": "60441548-b68e-43b2-8191-e3b884be4b3c",
+      "security": "auto",
+      "tls": {
+        "enabled": true,
+        "server_name": "v2ray1.dozapp.xyz",
+        "insecure": false
+      },
       "transport": {
         "type": "ws",
-        "path": "/vless/",
+        "path": "/lMnsZUN4/",
         "headers": {
-          "Host": "ov-france1.09vpn.com"
+          "Host": "v2ray1.dozapp.xyz"
         }
       }
     },
     {
       "type": "vmess",
-      "tag": "🌐 XX 08 - Residential",
-      "server": "57.129.132.223",
-      "server_port": 80,
-      "uuid": "a25cbf11-2908-4a1b-a3a8-9a571777dca3",
+      "tag": "⚡ 联通专线 08 - CF WS",
+      "server": "104.27.0.1",
+      "server_port": 8443,
+      "uuid": "60441548-b68e-43b2-8191-e3b884be4b3c",
       "security": "auto",
+      "tls": {
+        "enabled": true,
+        "server_name": "v2ray1.dozapp.xyz",
+        "insecure": false
+      },
       "transport": {
         "type": "ws",
-        "path": "/vmess/",
+        "path": "/lMnsZUN4/",
         "headers": {
-          "Host": "viber.com"
+          "Host": "v2ray1.dozapp.xyz"
         }
       }
     },
     {
       "type": "vless",
-      "tag": "🌐 XX 09 - Residential",
-      "server": "38.107.232.36",
-      "server_port": 80,
-      "uuid": "18cf8db1-9f86-43f7-baa0-382efb7f2dfa",
+      "tag": "⚡ 联通专线 09 - CF WS",
+      "server": "172.67.156.116",
+      "server_port": 2052,
+      "uuid": "5744e593-1cc8-48fa-b8ca-57cd494fe35b",
       "transport": {
         "type": "ws",
-        "path": "/vless/",
+        "path": "/rain1226",
         "headers": {
-          "Host": "3h-unitedstates1.09vpn.com"
+          "Host": "eu02.123450908.xyz"
         }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🌐 XX 10 - Residential",
-      "server": "152.69.226.63",
-      "server_port": 25555,
-      "uuid": "27c5483f-17f4-48ae-9a04-def53d88440d",
-      "transport": {
-        "type": "ws"
-      }
-    },
-    {
-      "type": "vmess",
-      "tag": "🌐 XX 11 - Residential",
-      "server": "186.241.112.32",
-      "server_port": 13012,
-      "uuid": "badf3dad-9700-43d5-bc9f-83be7d9371e0",
-      "security": "auto",
-      "transport": {
-        "type": "ws",
-        "path": "/test"
-      }
-    },
-    {
-      "type": "vmess",
-      "tag": "🌐 XX 12 - Residential",
-      "server": "129.146.77.248",
-      "server_port": 39495,
-      "uuid": "f836c736-87fc-4fde-aabc-00857ecdff3e",
-      "security": "auto",
-      "transport": {
-        "type": "ws",
-        "path": "/cctv13.m3u8",
-        "headers": {
-          "Host": "129.146.77.248"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🌐 XX 13 - Residential",
-      "server": "95.174.68.188",
-      "server_port": 14430,
-      "uuid": "965ffbbe-c6b6-4d5f-8dea-6d8abc55d9c0",
-      "transport": {
-        "type": "ws",
-        "path": "/vless"
       }
     },
     {
@@ -195,38 +158,30 @@
       "tag": "select",
       "outbounds": [
         "auto",
-        "🌐 XX 01 - Residential",
-        "🌐 XX 02 - Residential",
+        "🇩🇪 德国 (Germany) 10 - Residential",
         "🌐 XX 03 - Residential",
-        "🌐 XX 04 - Residential",
-        "🌐 XX 05 - Residential",
-        "🌐 XX 06 - Residential",
-        "🌐 XX 07 - Residential",
-        "🌐 XX 08 - Residential",
-        "🌐 XX 09 - Residential",
-        "🌐 XX 10 - Residential",
-        "🌐 XX 11 - Residential",
-        "🌐 XX 12 - Residential",
-        "🌐 XX 13 - Residential"
+        "🇩🇪 德国 (Germany) 17 - Residential",
+        "⚡ 联通专线 04 - CF WS",
+        "🇩🇪 德国 (Germany) 16 - Residential",
+        "⚡ 联通专线 06 - CF WS",
+        "⚡ 联通专线 07 - CF WS",
+        "⚡ 联通专线 08 - CF WS",
+        "⚡ 联通专线 09 - CF WS"
       ]
     },
     {
       "type": "urltest",
       "tag": "auto",
       "outbounds": [
-        "🌐 XX 01 - Residential",
-        "🌐 XX 02 - Residential",
+        "🇩🇪 德国 (Germany) 10 - Residential",
         "🌐 XX 03 - Residential",
-        "🌐 XX 04 - Residential",
-        "🌐 XX 05 - Residential",
-        "🌐 XX 06 - Residential",
-        "🌐 XX 07 - Residential",
-        "🌐 XX 08 - Residential",
-        "🌐 XX 09 - Residential",
-        "🌐 XX 10 - Residential",
-        "🌐 XX 11 - Residential",
-        "🌐 XX 12 - Residential",
-        "🌐 XX 13 - Residential"
+        "🇩🇪 德国 (Germany) 17 - Residential",
+        "⚡ 联通专线 04 - CF WS",
+        "🇩🇪 德国 (Germany) 16 - Residential",
+        "⚡ 联通专线 06 - CF WS",
+        "⚡ 联通专线 07 - CF WS",
+        "⚡ 联通专线 08 - CF WS",
+        "⚡ 联通专线 09 - CF WS"
       ],
       "url": "https://www.gstatic.com/generate_204"
     },

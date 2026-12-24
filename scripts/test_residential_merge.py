@@ -233,6 +233,18 @@ def main():
         check(all(x in top for x in top_res + top_non), "精选池与住宅/普通分区一致")
         check(len(mv.select_top_nodes(pool, res_only, pool, limit=0)[0]) == len(pool),
               "TOP_NODES=0 时保留全部节点")
+        check(mv.node_quality_score(dict(base, port=443)) >
+              mv.node_quality_score(dict(base, port=19999)) + 10,
+              "常规 443 端口评分显著高于非常规高位端口")
+        mixed = ([dict(good, raw=f"s{i}", server=f"5.5.{i}.1", port=443, exit_ip=f"7.7.{i}.1")
+                  for i in range(20)] +
+                 [dict(base, raw=f"h{i}", server=f"6.6.{i}.1", port=19999, exit_ip=f"6.6.{i}.1")
+                  for i in range(20)])
+        mixed_top, _, _ = mv.select_top_nodes(mixed, [], mixed, limit=10)
+        check(sum(1 for n in mixed_top if n["port"] == 19999) <= mv.MAX_PORT_SHARE,
+              "TopN 限制单一端口占比，避免非常规高位端口占满")
+        check(sum(1 for n in mixed_top if n["port"] == 443) >= 5,
+              "TopN 保证常规端口节点入选")
 
     finally:
         mv.OUTPUT_DIR, mv.COUNTRY_DIR, mv.RESIDENTIAL_COUNTRY_DIR, mv.BASEDIR = old

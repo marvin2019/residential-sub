@@ -225,6 +225,13 @@ MAX_NODE_DELAY_MS  = int(os.environ.get("MAX_NODE_DELAY_MS", "5000"))
 TOP_NODES          = int(os.environ.get("TOP_NODES", "50"))
 AI_UNLOCK_PROBE    = os.environ.get("AI_UNLOCK_PROBE", "1").strip() in ("1", "true")
 AI_PROBE_TIMEOUT   = float(os.environ.get("AI_PROBE_TIMEOUT", "4.0"))
+#   联通/移动 Wi-Fi 对 19999 / 9444 等高位非常规端口常有限制:
+#   精选时优先常规 Web 端口, 并限制同端口 / 同 /24 网段占比, 防止被同源克隆节点占满
+STANDARD_PORTS_PRIMARY = {443, 8443, 80, 2053, 2083, 2087, 2096, 2086, 2095, 2052, 4443, 9443}
+STANDARD_PORTS_SECOND  = {8080, 8448, 8880, 8009, 10443, 1443}
+STANDARD_PORT_BONUS    = float(os.environ.get("STANDARD_PORT_BONUS", "12"))
+MAX_PORT_SHARE         = int(os.environ.get("MAX_PORT_SHARE", "12"))
+MAX_SUBNET_SHARE       = int(os.environ.get("MAX_SUBNET_SHARE", "5"))
 #   住宅类型展示顺序 / 分组名
 RES_TIER_ORDER     = {"residential": 0, "mobile": 1, RESIDENTIAL_SOFT: 2}
 RES_TIER_LABELS    = {
@@ -2617,7 +2624,15 @@ def node_quality_score(n: dict) -> float:
     penalty = ((20.0 if n.get("mitm_risk") else 0.0) +
                (20.0 if n.get("is_stalled") else 0.0) +
                (8.0 if n.get("is_warp") else 0.0))
-    return round(s_lat + s_spd + s_res + s_ai + s_risk + s_conf - penalty, 2)
+    # 常规端口在三大运营商 Wi-Fi / 蜂窝下可达性显著更高
+    port = int(n.get("port", 0) or 0)
+    if port in STANDARD_PORTS_PRIMARY:
+        s_port = STANDARD_PORT_BONUS
+    elif port in STANDARD_PORTS_SECOND:
+        s_port = STANDARD_PORT_BONUS * 0.5
+    else:
+        s_port = -STANDARD_PORT_BONUS * 0.5
+    return round(s_lat + s_spd + s_res + s_ai + s_risk + s_conf + s_port - penalty, 2)
 
 
 def select_top_nodes(unique_nodes: list, residential: list, non_residential: list,
@@ -2630,27 +2645,48 @@ def select_top_nodes(unique_nodes: list, residential: list, non_residential: lis
     ranked = sorted(unique_nodes,
                     key=lambda n: (-scores[id(n)], int(n.get("latency_ms", 99999) or 99999)))
     _key = lambda n: n.get("exit_ip") or (n.get("server", ""), n.get("port"))
-    res_ids = {id(n) for n in residential}
-    # 住宅节点稀缺且是核心资产, 优先全量保留 (不超过 limit)
-    picked = [n for n in ranked if id(n) in res_ids][:limit]
-    picked_ids = {id(n) for n in picked}
-    seen_ip = {_key(n) for n in picked}
-    for n in ranked:
-        if id(n) in picked_ids:
-            continue
+
+    def _subnet24(n):
+        host = n.get("server") or n.get("exit_ip") or ""
+        parts = str(host).split(".")
+        return ".".join(parts[:3]) if len(parts) == 4 and parts[0].isdigit() else ""
+
+    def _add(n, port_cnt, subnet_cnt, enforce_diversity=True):
         key = _key(n)
         if key in seen_ip:
-            continue
+            return False
+        port = int(n.get("port", 0) or 0)
+        subnet = _subnet24(n)
+        if enforce_diversity:
+            if MAX_PORT_SHARE > 0 and port_cnt.get(port, 0) >= MAX_PORT_SHARE:
+                return False
+            if subnet and MAX_SUBNET_SHARE > 0 and subnet_cnt.get(subnet, 0) >= MAX_SUBNET_SHARE:
+                return False
         seen_ip.add(key)
+        port_cnt[port] = port_cnt.get(port, 0) + 1
+        if subnet:
+            subnet_cnt[subnet] = subnet_cnt.get(subnet, 0) + 1
         picked_ids.add(id(n))
         picked.append(n)
+        return True
+
+    res_ids = {id(n) for n in residential}
+    # 住宅节点稀缺且是核心资产, 优先全量保留 (不超过 limit, 不受端口配额限制)
+    picked, picked_ids, seen_ip = [], set(), set()
+    port_cnt, subnet_cnt = {}, {}
+    for n in ranked:
+        if id(n) in res_ids and len(picked) < limit:
+            _add(n, port_cnt, subnet_cnt, enforce_diversity=False)
+    for n in ranked:
         if len(picked) >= limit:
             break
+        if id(n) not in picked_ids:
+            _add(n, port_cnt, subnet_cnt, enforce_diversity=True)
+    # 最后一轮兜底: 放宽端口/子网配额, 仅保留同出口 IP 去重
     if len(picked) < limit:
         for n in ranked:
             if id(n) not in picked_ids:
-                picked_ids.add(id(n))
-                picked.append(n)
+                _add(n, port_cnt, subnet_cnt, enforce_diversity=False)
                 if len(picked) >= limit:
                     break
     picked.sort(key=lambda n: (-scores[id(n)], int(n.get("latency_ms", 99999) or 99999)))
@@ -2662,8 +2698,11 @@ def select_top_nodes(unique_nodes: list, residential: list, non_residential: lis
     for n in unique_nodes:
         n["_score"] = scores[id(n)]
     n_ai = sum(1 for n in picked if int(n.get("ai_score", 0) or 0) > 0)
+    n_std = sum(1 for n in picked if int(n.get("port", 0) or 0) in
+                STANDARD_PORTS_PRIMARY | STANDARD_PORTS_SECOND)
     print(f"[*] 全量订阅精选 Top{len(picked)} / {len(unique_nodes)} "
-          f"(住宅 {len(residential)} | AI解锁 {n_ai} | 按 AI解锁+速率+延迟+家宽+低风险 综合评分)")
+          f"(住宅 {len(residential)} | AI解锁 {n_ai} | 常规端口 {n_std} | "
+          f"按 AI解锁+速率+延迟+家宽+低风险+常规端口 综合评分)")
     return picked, residential, non_residential
 
 
@@ -3409,7 +3448,7 @@ def update_readme(total_count, res_count):
 
 ## 📌 精选通用订阅（Top{total_count}，含家宽/高速机房节点）
 
-> 不做海量节点堆砌：从全部通过测活的节点中按**综合质量分**自动精选最多 `{TOP_NODES}` 个好用节点，住宅节点全部优先入选，同出口 IP 去重。
+> 不做海量节点堆砌：从全部通过测活的节点中按**综合质量分**自动精选最多 `{TOP_NODES}` 个好用节点，住宅节点全部优先入选，同出口 IP 去重；并优先 `443 / 8443 / 80 / 2053` 等常规端口、限制同端口与同 `/24` 网段占比，规避联通/移动 Wi-Fi 对 `19999` 等非常规高位端口的阻断。
 > 评分维度：`ChatGPT / Claude / Gemini AI 解锁`（并发实测 API 可达性）+ `下载速率` + `实测延迟` + `家宽/移动网络加成` + `Scamalytics 低风险` + `判定置信度`；MITM、断流、WARP 套壳均扣分/剔除。
 
 | 客户端 / 格式 | Raw 直链 | CDN 直链 |
@@ -3419,6 +3458,18 @@ def update_readme(total_count, res_count):
 | sing-box（JSON） | [singbox.json]({raw}/output/singbox.json) | [CDN 直链]({cdn}/output/singbox.json) |
 
 默认聚焦统一住宅订阅，不展开按国家细分文件；如需按国家订阅可设置 `EXPORT_BY_COUNTRY=1` 开启，如需保留全部测活节点可设 `TOP_NODES=0`。
+
+---
+
+## 📶 联通 / 移动 Wi-Fi 友好订阅（全常规端口）
+
+> 国内三大运营商网络对 `19999 / 9444` 等高位非常规端口常有阻断。此订阅**全部使用 `443 / 8443 / 2052 / 2087 / 8080 / 80` 等常规端口**，含 4 个常规端口家宽节点与 17 个实测可用的常规端口节点（Cloudflare / AWS / Oracle 等主流入口），Clash 版同样内嵌 ACL4SSR 去广告与 Stash 适配 DNS。若你在联通 Wi-Fi 下全超时，请优先导入这一组。
+
+| 客户端 / 格式 | Raw 直链 | CDN 直链 |
+| :--- | :--- | :--- |
+| V2RayN / 小火箭（Base64） | [unicom.txt]({raw}/unicom.txt) | [CDN 直链]({cdn}/unicom.txt) |
+| Clash / Stash（YAML，含去广告） | [unicom-clash.yaml]({raw}/unicom-clash.yaml) | [CDN 直链]({cdn}/unicom-clash.yaml) |
+| sing-box（JSON） | [unicom-singbox.json]({raw}/unicom-singbox.json) | [CDN 直链]({cdn}/unicom-singbox.json) |
 
 ---
 
@@ -3440,6 +3491,7 @@ def update_readme(total_count, res_count):
    - `MAX_TEST_NODES`：单轮测活上限（默认 `14000`）
    - `TOP_NODES`：全量订阅精选节点数（默认 `50`，`0` 保留全部）
    - `AI_UNLOCK_PROBE` / `AI_PROBE_TIMEOUT`：是否探测 ChatGPT/Claude/Gemini 解锁并计入评分（默认 `1` / `4.0` 秒）
+   - `STANDARD_PORT_BONUS` / `MAX_PORT_SHARE` / `MAX_SUBNET_SHARE`：常规端口加分与同端口/同 `/24` 占比上限（默认 `12` / `12` / `5`）
 
 ---
 

@@ -41,7 +41,7 @@
 
 ## 📌 精选通用订阅（Top50，含家宽/高速机房节点）
 
-> 不做海量节点堆砌：从全部通过测活的节点中按**综合质量分**自动精选最多 `50` 个好用节点，住宅节点全部优先入选，同出口 IP 去重。
+> 不做海量节点堆砌：从全部通过测活的节点中按**综合质量分**自动精选最多 `50` 个好用节点，住宅节点全部优先入选，同出口 IP 去重；并优先 `443 / 8443 / 80 / 2053` 等常规端口、限制同端口与同 `/24` 网段占比，规避联通/移动 Wi-Fi 对 `19999` 等非常规高位端口的阻断。
 > 评分维度：`ChatGPT / Claude / Gemini AI 解锁`（并发实测 API 可达性）+ `下载速率` + `实测延迟` + `家宽/移动网络加成` + `Scamalytics 低风险` + `判定置信度`；MITM、断流、WARP 套壳均扣分/剔除。
 
 | 客户端 / 格式 | Raw 直链 | CDN 直链 |
@@ -51,6 +51,18 @@
 | sing-box（JSON） | [singbox.json](https://raw.githubusercontent.com/marvin2019/residential-sub/main/output/singbox.json) | [CDN 直链](https://cdn.jsdelivr.net/gh/marvin2019/residential-sub@main/output/singbox.json) |
 
 默认聚焦统一住宅订阅，不展开按国家细分文件；如需按国家订阅可设置 `EXPORT_BY_COUNTRY=1` 开启，如需保留全部测活节点可设 `TOP_NODES=0`。
+
+---
+
+## 📶 联通 / 移动 Wi-Fi 友好订阅（全常规端口）
+
+> 国内三大运营商网络对 `19999 / 9444` 等高位非常规端口常有阻断。此订阅**全部使用 `443 / 8443 / 2052 / 2087 / 8080 / 80` 等常规端口**，含 4 个常规端口家宽节点与 17 个实测可用的常规端口节点（Cloudflare / AWS / Oracle 等主流入口），Clash 版同样内嵌 ACL4SSR 去广告与 Stash 适配 DNS。若你在联通 Wi-Fi 下全超时，请优先导入这一组。
+
+| 客户端 / 格式 | Raw 直链 | CDN 直链 |
+| :--- | :--- | :--- |
+| V2RayN / 小火箭（Base64） | [unicom.txt](https://raw.githubusercontent.com/marvin2019/residential-sub/main/unicom.txt) | [CDN 直链](https://cdn.jsdelivr.net/gh/marvin2019/residential-sub@main/unicom.txt) |
+| Clash / Stash（YAML，含去广告） | [unicom-clash.yaml](https://raw.githubusercontent.com/marvin2019/residential-sub/main/unicom-clash.yaml) | [CDN 直链](https://cdn.jsdelivr.net/gh/marvin2019/residential-sub@main/unicom-clash.yaml) |
+| sing-box（JSON） | [unicom-singbox.json](https://raw.githubusercontent.com/marvin2019/residential-sub/main/unicom-singbox.json) | [CDN 直链](https://cdn.jsdelivr.net/gh/marvin2019/residential-sub@main/unicom-singbox.json) |
 
 ---
 
@@ -72,6 +84,7 @@
    - `MAX_TEST_NODES`：单轮测活上限（默认 `14000`）
    - `TOP_NODES`：全量订阅精选节点数（默认 `50`，`0` 保留全部）
    - `AI_UNLOCK_PROBE` / `AI_PROBE_TIMEOUT`：是否探测 ChatGPT/Claude/Gemini 解锁并计入评分（默认 `1` / `4.0` 秒）
+   - `STANDARD_PORT_BONUS` / `MAX_PORT_SHARE` / `MAX_SUBNET_SHARE`：常规端口加分与同端口/同 `/24` 占比上限（默认 `12` / `12` / `5`）
 
 ---
 

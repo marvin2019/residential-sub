@@ -40,6 +40,8 @@ jobs:
           MAX_RES_PER_IP: '3'
           NODE_SUFFIX: 'Residential'
           EXPORT_BY_COUNTRY: '0'
+          MAX_NODE_RATE: '3.0'
+          MAX_NODE_DELAY_MS: '5000'
 
       - name: Offline Merge Consistency Test (gate)
         run: python scripts/test_residential_merge.py
@@ -58,7 +60,7 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A output/ README.md
+          git add -A output/ README.md residential.txt residential-clash.yaml residential-singbox.json residential-summary.json
           if git diff --staged --quiet; then
             echo "本轮无节点变动。"
           else
@@ -71,12 +73,12 @@ jobs:
         run: |
           REPO="${GITHUB_REPOSITORY}"
           for f in residential.txt residential-clash.yaml residential-singbox.json \
-                   residential-summary.json residential-audit.txt \
-                   v2ray.txt clash.yaml singbox.json README.md; do
-            if [ "$f" = "README.md" ]; then
-              curl -s -o /dev/null "https://purge.jsdelivr.net/gh/${REPO}@main/${f}" || true
-            else
-              curl -s -o /dev/null "https://purge.jsdelivr.net/gh/${REPO}@main/output/${f}" || true
-            fi
+                   residential-summary.json; do
+            curl -s -o /dev/null "https://purge.jsdelivr.net/gh/${REPO}@main/${f}" || true
+            curl -s -o /dev/null "https://purge.jsdelivr.net/gh/${REPO}@main/output/${f}" || true
           done
+          for f in residential-audit.txt v2ray.txt clash.yaml singbox.json; do
+            curl -s -o /dev/null "https://purge.jsdelivr.net/gh/${REPO}@main/output/${f}" || true
+          done
+          curl -s -o /dev/null "https://purge.jsdelivr.net/gh/${REPO}@main/README.md" || true
           echo "[+] jsDelivr CDN purge done"

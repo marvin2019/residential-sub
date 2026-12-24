@@ -208,6 +208,12 @@ RES_MIN_CONFIDENCE = int(os.environ.get("RES_MIN_CONFIDENCE", "50"))
 NODE_SUFFIX        = os.environ.get("NODE_SUFFIX", "Residential").strip() or "Residential"
 #   默认不展开按国家细分的数百个订阅文件, 聚焦统一住宅订阅; 需要时设 EXPORT_BY_COUNTRY=1
 EXPORT_BY_COUNTRY  = os.environ.get("EXPORT_BY_COUNTRY", "0").strip() in ("1", "true")
+
+# --- 节点质量门槛 (借鉴 wzdnzd/aggregator 的倍率/延迟过滤) ---
+#   MAX_NODE_RATE: 丢弃 URI 备注中标注倍率高于该值的节点 (0=不限制, 默认 3.0)
+#   MAX_NODE_DELAY_MS: 丢弃实测延迟高于该值的节点 (0=不限制, 默认 5000ms)
+MAX_NODE_RATE      = float(os.environ.get("MAX_NODE_RATE", "3.0"))
+MAX_NODE_DELAY_MS  = int(os.environ.get("MAX_NODE_DELAY_MS", "5000"))
 #   住宅类型展示顺序 / 分组名
 RES_TIER_ORDER     = {"residential": 0, "mobile": 1, RESIDENTIAL_SOFT: 2}
 RES_TIER_LABELS    = {
@@ -1146,6 +1152,30 @@ PARSERS = {
 
 # 排除明显加密残缺/占位节点
 BLACKLIST_NAME_HINTS = re.compile(r"(剩余流量|流量重置|expire|expired|官网|套餐|telegram\.me|t\.me/|获取订阅)", re.I)
+
+# 节点备注里的倍率声明 (如 "倍率:3"、"rate=2.5"、"｜3x｜"、"2.5×")
+NODE_RATE_PATTERNS = [
+    re.compile(r"倍率\s*[:：=]?\s*(\d+(?:\.\d+)?)\s*[xX×倍]?", re.I),
+    re.compile(r"\brate\s*[:：=]?\s*(\d+(?:\.\d+)?)\s*[xX×]?", re.I),
+    re.compile(r"(?<![A-Za-z0-9.])(\d+(?:\.\d+)?)\s*[xX×](?![A-Za-z0-9])"),
+]
+
+
+def extract_node_rate(uri: str):
+    """从 URI 备注提取倍率; 未声明返回 None。"""
+    if "#" not in uri:
+        return None
+    remark = urllib.parse.unquote(uri.split("#", 1)[1])
+    for pat in NODE_RATE_PATTERNS:
+        m = pat.search(remark)
+        if m:
+            try:
+                v = float(m.group(1))
+                if 0 < v <= 100:
+                    return v
+            except ValueError:
+                pass
+    return None
 
 
 def parse_node_uri(uri: str):
@@ -2352,19 +2382,66 @@ def scamalytics_fraud_score(ip: str) -> int:
 
 
 def ipapi_is_verify(ip: str) -> dict:
-    """ipapi.is 免费交叉源 (1000 req/天, 无 key)
-    实测对 AS62610 Zenlayer (收购 speakeasy DSL 段伪装家宽) 能给出
-    company=Bunny Communications; 对真家宽 (SK Broadband) 给运营商名。
-    仅用其 company/asn 字段做家宽候选的二次否决。失败返回 {}"""
+    """ipapi.is 交叉源 (免费 1000 req/天)
+    同时用于「机房否决」与「正面 ISP 确认」(借鉴 wzdnzd/aggregator):
+      · 新版/带 key 响应里 company/asn 为对象, 含 type 字段 (isp / hosting / business)
+      · 免费版响应里 company/asn 为字符串, 做双源名称交叉确认
+    失败返回 {}"""
     try:
         r = DIRECT_SESSION.get(f"https://api.ipapi.is/?q={ip}", timeout=10)
         if r.status_code != 200:
             return {}
         j = r.json()
-        return {"company": j.get("company") or "", "asn": j.get("asn") or "",
+        comp = j.get("company") or ""
+        asn = j.get("asn") or ""
+        comp_type, asn_type = "", ""
+        if isinstance(comp, dict):
+            comp_type = str(comp.get("type") or "").lower()
+            comp = comp.get("name") or ""
+        if isinstance(asn, dict):
+            asn_type = str(asn.get("type") or "").lower()
+            asn = asn.get("name") or ""
+        return {"company": str(comp), "asn": str(asn),
+                "company_type": comp_type, "asn_type": asn_type,
                 "country": j.get("country") or ""}
     except Exception:
         return {}
+
+
+def _isp_type_confirm(node: dict, info: dict, ip_api_rec: dict = None) -> bool:
+    """判定 ipapi.is 是否给出正面民用运营商(ISP)证据。
+
+    ① 若 API 给出 company.type == 'isp' 且 asn.type == 'isp' → 直接确认;
+    ② 免费版只有名称时, 须同时满足:
+       - ip-api 明确 hosting=False / proxy=False / mobile=False
+       - ipapi.is 与 ip-api 两侧名称均命中民用运营商特征 (无 IDC 词)
+       - 无机房/转售关键词
+    """
+    if not info:
+        return False
+    ctype = str(info.get("company_type") or "").lower()
+    atype = str(info.get("asn_type") or "").lower()
+    if "hosting" in (ctype, atype) or "business" in (ctype, atype):
+        return False
+    if ctype == "isp" and atype == "isp":
+        return True
+
+    rec = ip_api_rec if ip_api_rec is not None else (node.get("_audit_ipapi") or {})
+    if (rec.get("hosting") is not False or rec.get("proxy") is not False
+            or rec.get("mobile") is not False):
+        return False
+    ipapi_is_side = (str(info.get("company") or "") + " " +
+                     str(info.get("asn") or "")).lower()
+    ip_api_side = " ".join(str(rec.get(k) or "")
+                           for k in ("isp", "org", "asname")).lower()
+    combined = ipapi_is_side + " " + ip_api_side
+    idc_extra = ("takehost", "hosting", "vps", "dedicated", "datacenter",
+                 "colocation", "server", "private customer")
+    if any(kw in combined for kw in IDC_NAME_PATTERNS) or \
+       any(kw in combined for kw in idc_extra):
+        return False
+    return (any(k in ipapi_is_side for k in RESIDENTIAL_NAME_PATTERNS)
+            and any(k in ip_api_side for k in RESIDENTIAL_NAME_PATTERNS))
 
 
 # ══════════════════════════════════════════════════════════════════
@@ -2632,6 +2709,19 @@ def classify_and_export(test_results: list):
                 vetoed += 1
         if vetoed:
             print(f"[*] ipapi.is 否决假家宽: {vetoed} 个 (云商收购家宽段伪装)")
+        # ★ 正面 ISP 确认 (借鉴 wzdnzd/aggregator): 双源均确认民用运营商的疑似家宽
+        #   升级为严格家宽; 后续 fraud 降级 / 链式双跳闸门仍照常执行, 不放水。
+        upgraded = 0
+        for n in safe_nodes:
+            if n["net_type"] != RESIDENTIAL_SOFT:
+                continue
+            info = ipapi_verify.get(n["exit_ip"]) or {}
+            if _isp_type_confirm(n, info, ip_api_info.get(n["exit_ip"]) or {}):
+                n["net_type"] = "residential"
+                n["confidence"] = max(n["confidence"], 82)
+                upgraded += 1
+        if upgraded:
+            print(f"[*] ipapi.is 正面 ISP 确认 (疑似家宽→严格家宽): {upgraded} 个")
 
     # 风险分 >= 75 的家宽候选降级为普通 (fraud 池/被滥用 IP 绝不入家宽区)
     downgraded = 0
@@ -2937,6 +3027,12 @@ def export_all(unique_nodes, residential, non_residential):
         export_residential_summary(residential,
                                    os.path.join(OUTPUT_DIR, "residential-summary.json"),
                                    total_count=len(unique_nodes))
+        # 2c) 根路径短订阅地址 (同内容副本, raw 直链更短更好记)
+        for fn in ("residential.txt", "residential-clash.yaml",
+                   "residential-singbox.json", "residential-summary.json"):
+            src = os.path.join(OUTPUT_DIR, fn)
+            if os.path.exists(src):
+                shutil.copyfile(src, os.path.join(BASEDIR, fn))
         _type_stat = ", ".join(f"{RES_TIER_LABELS.get(k, k)}={v}"
                                for k, v in
                                sorted(((t, sum(1 for n in residential if n["net_type"] == t))
@@ -3049,8 +3145,9 @@ def export_singbox_json(sb_nodes, filepath, groups=None):
 def update_readme(total_count, res_count):
     """生成简洁订阅说明 —— 突出统一住宅订阅与每日更新机制。"""
     repo_name = os.environ.get("GITHUB_REPOSITORY", "marvin2019/residential-sub").strip()
-    raw = f"https://raw.githubusercontent.com/{repo_name}/main/output"
-    cdn = f"https://cdn.jsdelivr.net/gh/{repo_name}@main/output"
+    # 统一住宅订阅同时放在仓库根路径, raw 直链更短; 全量订阅仍在 output/
+    raw = f"https://raw.githubusercontent.com/{repo_name}/main"
+    cdn = f"https://cdn.jsdelivr.net/gh/{repo_name}@main"
 
     def count_file(path):
         if not os.path.exists(path):
@@ -3100,6 +3197,7 @@ def update_readme(total_count, res_count):
 > **支持不同类型**：VLESS (Reality/Vision) · VMess · Trojan · Shadowsocks · Hysteria2 · TUIC · AnyTLS 全协议，同一批节点同时提供 Base64 / Clash YAML / sing-box JSON 三种订阅格式。
 > **真实测活**：由 `sing-box {SINGBOX_VERSION}` 内核逐节点建立真实代理隧道，验证出口 IP、下载吞吐与 TLS 证书，排除断流 / MITM / 高危节点。
 > **定时更新**：每天 **北京时间 08:13（UTC 00:13）** 自动更新一次，也可在 Actions 页面手动触发。
+> **短订阅地址**：统一住宅订阅放在仓库根目录，`.../main/residential.txt` 即最短直链，`output/` 保留等价副本。
 
 ---
 
@@ -3123,7 +3221,7 @@ def update_readme(total_count, res_count):
 
 {stats_block}
 
-> 机器可读摘要：[residential-summary.json]({raw}/residential-summary.json) · 判定证据：[residential-audit.txt]({raw}/residential-audit.txt)
+> 机器可读摘要：[residential-summary.json]({raw}/output/residential-summary.json) · 判定证据：[residential-audit.txt]({raw}/output/residential-audit.txt)
 >
 > **关于家宽数量**：免费公开池里真正的住宅 IP 非常稀少，判定依据是 sing-box 实测穿透后的**真实出口 IP**（而非 URI 中可能是 CDN 反代的入口地址）。所有节点均经 ipapi.is 交叉核验、Scamalytics 风控分与链式双跳复测把关；`疑似家宽` 仅基于弱信号，可能混入小型 IDC。需要稳定且大量的真家宽请接入付费住宅代理上游。
 
@@ -3133,9 +3231,9 @@ def update_readme(total_count, res_count):
 
 | 客户端 / 格式 | Raw 直链 | CDN 直链 |
 | :--- | :--- | :--- |
-| V2RayN（Base64） | [v2ray.txt]({raw}/v2ray.txt) | [CDN 直链]({cdn}/v2ray.txt) |
-| Clash（YAML） | [clash.yaml]({raw}/clash.yaml) | [CDN 直链]({cdn}/clash.yaml) |
-| sing-box（JSON） | [singbox.json]({raw}/singbox.json) | [CDN 直链]({cdn}/singbox.json) |
+| V2RayN（Base64） | [v2ray.txt]({raw}/output/v2ray.txt) | [CDN 直链]({cdn}/output/v2ray.txt) |
+| Clash（YAML） | [clash.yaml]({raw}/output/clash.yaml) | [CDN 直链]({cdn}/output/clash.yaml) |
+| sing-box（JSON） | [singbox.json]({raw}/output/singbox.json) | [CDN 直链]({cdn}/output/singbox.json) |
 
 默认聚焦统一住宅订阅，不展开按国家细分文件；如需按国家订阅可设置 `EXPORT_BY_COUNTRY=1` 开启。
 
@@ -3145,13 +3243,15 @@ def update_readme(total_count, res_count):
 
 1. **每日定时**：`.github/workflows/daily-update.yml` 每天 UTC 00:13（北京时间 08:13）执行，单轮约 25~45 分钟；支持 `workflow_dispatch` 手动运行。
 2. **抓源规模**：接入 {len(SOURCE_URLS)} 个公开订阅源，单源失效自动跳过；全部测活失败时保留上一版订阅不清空。
-3. **测活流程**：端口预检 → sing-box 真实隧道 204 探测 → 出口 IP 穿透 → 限时下载测速（≥70KB/s）→ MITM 证书校验 → 住宅分类与风控复核。
+3. **测活流程**：端口预检 → sing-box 真实隧道 204 探测 → 出口 IP 穿透 → 限时下载测速（≥70KB/s）→ MITM 证书校验 → 倍率/延迟门槛 → 住宅分类与风控复核（含 ipapi.is 双源正面 ISP 确认）。
 4. **可调环境变量**（在 workflow `env` 中配置）：
    - `RES_INCLUDE_STRICT` / `RES_INCLUDE_MOBILE` / `RES_INCLUDE_SOFT`：是否把严格家宽 / 移动家宽 / 疑似家宽并入统一住宅订阅（默认全开 `1`）
    - `RES_MIN_CONFIDENCE`：住宅入库最低置信度（默认 `50`）
    - `MAX_RES_PER_IP`：同一出口 IP 最多保留节点数（默认 `3`）
    - `NODE_SUFFIX`：节点名后缀（默认 `Residential`）
    - `EXPORT_BY_COUNTRY`：是否额外生成按国家细分订阅（默认 `0` 关闭）
+   - `MAX_NODE_RATE`：节点备注声明倍率上限（默认 `3.0`，`0` 关闭）
+   - `MAX_NODE_DELAY_MS`：实测延迟上限（默认 `5000` ms，`0` 关闭）
    - `MAX_TEST_NODES`：单轮测活上限（默认 `14000`）
 
 ---
@@ -3215,6 +3315,7 @@ def main():
     # 2. 解析
     candidates = []
     parse_fail = 0
+    rate_dropped = 0
     for uri in raw_nodes:
         parsed = parse_node_uri(uri)
         if not parsed:
@@ -3224,7 +3325,15 @@ def main():
         # 屏蔽占位/广告节点
         if BLACKLIST_NAME_HINTS.search(urllib.parse.unquote(uri.split("#", 1)[-1] if "#" in uri else "")):
             continue
+        # 倍率门槛: 丢弃备注中声明高倍率的坑节点 (借鉴 aggregator max_rate)
+        if MAX_NODE_RATE > 0:
+            rate = extract_node_rate(uri)
+            if rate is not None and rate > MAX_NODE_RATE:
+                rate_dropped += 1
+                continue
         candidates.append((uri, outbound, server, port, proto))
+    if rate_dropped:
+        print(f"[*] 高倍率节点 (> {MAX_NODE_RATE}x) 已剔除: {rate_dropped}")
 
     # 2.5 ★ 测前强去重 (凭据指纹去重: 同 凭据+目标+协议 只测一次, 结果回填全部重复节点)
     #     key = (server, port, proto, 凭据指纹): 凭据不同 → 服务端校验结果可能不同, 不可合并
@@ -3313,6 +3422,15 @@ def main():
         if backfilled:
             print(f"[+] 重复节点回填: +{backfilled} (继承代表测活结果)")
         test_results = expanded
+
+    # 4.6 ★ 延迟门槛 (借鉴 aggregator delay): 剔除实测慢节点
+    if MAX_NODE_DELAY_MS > 0:
+        before_delay = len(test_results)
+        test_results = [r for r in test_results
+                        if int(r.get("latency_ms", 99999)) <= MAX_NODE_DELAY_MS]
+        dropped = before_delay - len(test_results)
+        if dropped:
+            print(f"[*] 高延迟节点 (> {MAX_NODE_DELAY_MS}ms) 已剔除: {dropped}")
 
     # 5. ★ 家宽链式复测: 用最快存活节点做前置双跳复测家宽候选
     #    (模拟用户 v2rayN 链式场景, 双跳失败的家宽降级普通区 — 提高链式可用率)

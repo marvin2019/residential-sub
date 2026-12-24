@@ -96,6 +96,13 @@ def main():
         p_sum = os.path.join(mv.OUTPUT_DIR, "residential-summary.json")
         for p in (p_txt, p_clash, p_sb, p_sum):
             check(os.path.exists(p), f"文件已生成: {os.path.basename(p)}")
+        for fn in ("residential.txt", "residential-clash.yaml",
+                   "residential-singbox.json", "residential-summary.json"):
+            root_p = os.path.join(mv.BASEDIR, fn)
+            check(os.path.exists(root_p) and
+                  open(root_p, encoding="utf-8").read() ==
+                  open(os.path.join(mv.OUTPUT_DIR, fn), encoding="utf-8").read(),
+                  f"根路径短订阅与 output 一致: {fn}")
 
         links = [x for x in base64.b64decode(open(p_txt, encoding="utf-8").read()).decode().splitlines() if x.strip()]
         def link_name(uri):
@@ -160,6 +167,28 @@ def main():
         before = open(p_txt, encoding="utf-8").read()
         mv.export_all(normal, [], normal)
         check(open(p_txt, encoding="utf-8").read() == before, "0 命中不清空上一版住宅订阅")
+
+        print("=== 4) 倍率解析与 ipapi.is 正面 ISP 确认 ===")
+        rate_cases = [
+            ("vless://a@1.2.3.4:443#%E5%80%8D%E7%8E%87%3A3.5", 3.5),
+            ("vless://a@1.2.3.4:443#HK%20%7C%202.5x%20%7C%20Test", 2.5),
+            ("vless://a@1.2.3.4:443#rate%3D1.5", 1.5),
+            ("trojan://p@1.2.3.4:443#Normal-Node", None),
+        ]
+        check(all(mv.extract_node_rate(u) == exp for u, exp in rate_cases),
+              "倍率声明解析正确 (倍率:3.5 / 2.5x / rate=1.5 / 无声明)")
+        node = {"net_type": mv.RESIDENTIAL_SOFT,
+                "_audit_ipapi": {"hosting": False, "proxy": False, "mobile": False,
+                                 "isp": "Chunghwa Telecom", "org": "Chunghwa Telecom Co."}}
+        check(mv._isp_type_confirm(node, {"company_type": "isp", "asn_type": "isp"}),
+              "company.type/asn.type 均为 isp 时直接确认")
+        check(mv._isp_type_confirm(node, {"company": "Chunghwa Telecom Co., Ltd.",
+                                          "asn": "AS3462 Chunghwa Telecom"}),
+              "免费版双源民用运营商名称交叉确认")
+        check(not mv._isp_type_confirm(node, {"company": "TakeHost OU", "asn": "AS204785"}),
+              "ipapi.is 机房名称一票否决")
+        check(not mv._isp_type_confirm(node, {"company_type": "hosting", "asn_type": "hosting"}),
+              "hosting 类型一票否决")
 
     finally:
         mv.OUTPUT_DIR, mv.COUNTRY_DIR, mv.RESIDENTIAL_COUNTRY_DIR, mv.BASEDIR = old

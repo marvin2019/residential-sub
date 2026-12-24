@@ -4,6 +4,7 @@
 > **支持不同类型**：VLESS (Reality/Vision) · VMess · Trojan · Shadowsocks · Hysteria2 · TUIC · AnyTLS 全协议，同一批节点同时提供 Base64 / Clash YAML / sing-box JSON 三种订阅格式。
 > **真实测活**：由 `sing-box v1.14.2` 内核逐节点建立真实代理隧道，验证出口 IP、下载吞吐与 TLS 证书，排除断流 / MITM / 高危节点。
 > **定时更新**：每天 **北京时间 08:13（UTC 00:13）** 自动更新一次，也可在 Actions 页面手动触发。
+> **短订阅地址**：统一住宅订阅放在仓库根目录，`.../main/residential.txt` 即最短直链，`output/` 保留等价副本。
 
 ---
 
@@ -13,9 +14,9 @@
 
 | 客户端 / 格式 | 节点数 | Raw 直链（官方） | CDN 直链（国内加速） |
 | :--- | :---: | :--- | :--- |
-| ⚡ **V2RayN / Shadowrocket / Stash（Base64）** | `9` | [residential.txt](https://raw.githubusercontent.com/marvin2019/residential-sub/main/output/residential.txt) | [CDN 直链](https://cdn.jsdelivr.net/gh/marvin2019/residential-sub@main/output/residential.txt) |
-| 🚀 **Clash / Mihomo（YAML）** | `9` | [residential-clash.yaml](https://raw.githubusercontent.com/marvin2019/residential-sub/main/output/residential-clash.yaml) | [CDN 直链](https://cdn.jsdelivr.net/gh/marvin2019/residential-sub@main/output/residential-clash.yaml) |
-| 📦 **sing-box（JSON）** | `9` | [residential-singbox.json](https://raw.githubusercontent.com/marvin2019/residential-sub/main/output/residential-singbox.json) | [CDN 直链](https://cdn.jsdelivr.net/gh/marvin2019/residential-sub@main/output/residential-singbox.json) |
+| ⚡ **V2RayN / Shadowrocket / Stash（Base64）** | `9` | [residential.txt](https://raw.githubusercontent.com/marvin2019/residential-sub/main/residential.txt) | [CDN 直链](https://cdn.jsdelivr.net/gh/marvin2019/residential-sub@main/residential.txt) |
+| 🚀 **Clash / Mihomo（YAML）** | `9` | [residential-clash.yaml](https://raw.githubusercontent.com/marvin2019/residential-sub/main/residential-clash.yaml) | [CDN 直链](https://cdn.jsdelivr.net/gh/marvin2019/residential-sub@main/residential-clash.yaml) |
+| 📦 **sing-box（JSON）** | `9` | [residential-singbox.json](https://raw.githubusercontent.com/marvin2019/residential-sub/main/residential-singbox.json) | [CDN 直链](https://cdn.jsdelivr.net/gh/marvin2019/residential-sub@main/residential-singbox.json) |
 
 **客户端内住宅类型分组**（Clash / sing-box 已内置）：
 - `🏠 严格家宽`：ASN 白名单 / rDNS / 强家宽指纹命中的民用宽带
@@ -51,13 +52,15 @@
 
 1. **每日定时**：`.github/workflows/daily-update.yml` 每天 UTC 00:13（北京时间 08:13）执行，单轮约 25~45 分钟；支持 `workflow_dispatch` 手动运行。
 2. **抓源规模**：接入 57 个公开订阅源，单源失效自动跳过；全部测活失败时保留上一版订阅不清空。
-3. **测活流程**：端口预检 → sing-box 真实隧道 204 探测 → 出口 IP 穿透 → 限时下载测速（≥70KB/s）→ MITM 证书校验 → 住宅分类与风控复核。
+3. **测活流程**：端口预检 → sing-box 真实隧道 204 探测 → 出口 IP 穿透 → 限时下载测速（≥70KB/s）→ MITM 证书校验 → 倍率/延迟门槛 → 住宅分类与风控复核（含 ipapi.is 双源正面 ISP 确认）。
 4. **可调环境变量**（在 workflow `env` 中配置）：
    - `RES_INCLUDE_STRICT` / `RES_INCLUDE_MOBILE` / `RES_INCLUDE_SOFT`：是否把严格家宽 / 移动家宽 / 疑似家宽并入统一住宅订阅（默认全开 `1`）
    - `RES_MIN_CONFIDENCE`：住宅入库最低置信度（默认 `50`）
    - `MAX_RES_PER_IP`：同一出口 IP 最多保留节点数（默认 `3`）
    - `NODE_SUFFIX`：节点名后缀（默认 `Residential`）
    - `EXPORT_BY_COUNTRY`：是否额外生成按国家细分订阅（默认 `0` 关闭）
+   - `MAX_NODE_RATE`：节点备注声明倍率上限（默认 `3.0`，`0` 关闭）
+   - `MAX_NODE_DELAY_MS`：实测延迟上限（默认 `5000` ms，`0` 关闭）
    - `MAX_TEST_NODES`：单轮测活上限（默认 `14000`）
 
 ---

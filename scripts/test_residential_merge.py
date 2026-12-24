@@ -172,6 +172,8 @@ def main():
               "README 去除上游署名并保留致谢")
         check("ACL4SSR" in readme and "CLASH_ADBLOCK" in readme,
               "README 说明 Clash 内置去广告规则与开关")
+        check("精选通用订阅" in readme and "TOP_NODES" in readme and "AI 解锁" in readme,
+              "README 说明 TopN 精选与 AI 解锁评分")
 
         print("=== 3) 验证住宅 0 命中时保留上一版订阅 ===")
         before = open(p_txt, encoding="utf-8").read()
@@ -199,6 +201,32 @@ def main():
               "ipapi.is 机房名称一票否决")
         check(not mv._isp_type_confirm(node, {"company_type": "hosting", "asn_type": "hosting"}),
               "hosting 类型一票否决")
+
+        print("=== 5) 综合评分与 TopN 精选 ===")
+        base = {"net_type": "datacenter", "latency_ms": 1200, "speed_bps": 300 * 1024,
+                "confidence": 50, "fraud_score": 60, "ai_score": 0}
+        good = dict(base, net_type="residential", latency_ms=180,
+                    speed_bps=3 * 1024 * 1024, confidence=90, fraud_score=5, ai_score=3)
+        check(mv.node_quality_score(good) > mv.node_quality_score(base) + 40,
+              "AI解锁+高速+低延迟+家宽+低风险 综合分显著高于普通节点")
+        check(mv.node_quality_score(dict(base, ai_score=2)) > mv.node_quality_score(base) + 10,
+              "AI 解锁带来明确加分")
+        check(mv.node_quality_score(dict(base, fraud_score=95)) <
+              mv.node_quality_score(dict(base, fraud_score=5)), "低风险节点得分更高")
+
+        pool = [dict(base, raw="r1", server="1.1.1.1", port=443, exit_ip="9.9.9.1"),
+                dict(base, raw="r2", server="1.1.1.2", port=443, exit_ip="9.9.9.1"),
+                dict(base, raw="r3", server="2.2.2.2", port=443, exit_ip="9.9.9.2"),
+                dict(good, raw="r4", server="3.3.3.3", port=443, exit_ip="9.9.9.3"),
+                dict(base, raw="r5", server="4.4.4.4", port=443, exit_ip="9.9.9.4")]
+        res_only = [pool[3]]
+        top, top_res, top_non = mv.select_top_nodes(pool, res_only, pool[:3] + pool[4:], limit=3)
+        check(len(top) == 3 and top_res == [pool[3]], "TopN 截断且住宅节点优先保留")
+        check(len({n["exit_ip"] for n in top}) == 3, "同出口 IP 去重")
+        check(top[0] is pool[3], "综合分最高的住宅节点排第一")
+        check(all(x in top for x in top_res + top_non), "精选池与住宅/普通分区一致")
+        check(len(mv.select_top_nodes(pool, res_only, pool, limit=0)[0]) == len(pool),
+              "TOP_NODES=0 时保留全部节点")
 
     finally:
         mv.OUTPUT_DIR, mv.COUNTRY_DIR, mv.RESIDENTIAL_COUNTRY_DIR, mv.BASEDIR = old

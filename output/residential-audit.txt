@@ -1,6 +1,6 @@
 ==============================================================================
 统一住宅判定审计单 / Residential IP Audit (严格家宽 + 移动家宽 + 疑似家宽)
-生成时间: 2026-12-24 12:04:37 UTC
+生成时间: 2026-12-24 12:32:04 UTC
 ==============================================================================
 
 说明:
@@ -15,94 +15,6 @@
   · 复核建议 : 把 exit_ip 贴进 https://scamalytics.com/ip/<IP> 与
                https://bgp.he.net/ip/<IP> 看 ASN 归属是否真是民用运营商
 
-本轮家宽节点数: 9
+本轮家宽节点数: 0
 
-[1] US  严格家宽  置信度 70
-     exit_ip : 16.8.9.3
-     server  : 16.8.9.3:8443  (shadowsocks)
-     ASN     : -
-     ISP     : -
-     ORG     : -
-     ip-api  : hosting=None proxy=None mobile=None reverse=-
-     ipapi.is: company=- asn=-
-     fraud   : -1  (-1 = 未取到评分)
-
-[2] GB  严格家宽  置信度 60
-     exit_ip : 87.82.63.102
-     server  : 87.82.61.108:19999  (shadowsocks)
-     ASN     : -
-     ISP     : -
-     ORG     : -
-     ip-api  : hosting=None proxy=None mobile=None reverse=-
-     ipapi.is: company=- asn=-
-     fraud   : -1  (-1 = 未取到评分)
-
-[3] JP  严格家宽  置信度 70
-     exit_ip : 116.206.93.33
-     server  : 116.206.93.33:443  (vless)
-     ASN     : -
-     ISP     : -
-     ORG     : -
-     ip-api  : hosting=None proxy=None mobile=None reverse=-
-     ipapi.is: company=- asn=-
-     fraud   : -1  (-1 = 未取到评分)
-
-[4] VN  严格家宽  置信度 70
-     exit_ip : 123.31.38.177
-     server  : 123.31.38.177:19999  (shadowsocks)
-     ASN     : -
-     ISP     : -
-     ORG     : -
-     ip-api  : hosting=None proxy=None mobile=None reverse=-
-     ipapi.is: company=- asn=-
-     fraud   : -1  (-1 = 未取到评分)
-
-[5] SG  严格家宽  置信度 70
-     exit_ip : 142.249.63.51
-     server  : 142.249.63.51:443  (vless)
-     ASN     : -
-     ISP     : -
-     ORG     : -
-     ip-api  : hosting=None proxy=None mobile=None reverse=-
-     ipapi.is: company=- asn=-
-     fraud   : -1  (-1 = 未取到评分)
-
-[6] JP  严格家宽  置信度 82
-     exit_ip : 153.203.73.29
-     server  : 216.144.233.50:23103  (vless)
-     ASN     : -
-     ISP     : -
-     ORG     : -
-     ip-api  : hosting=None proxy=None mobile=None reverse=-
-     ipapi.is: company=- asn=-
-     fraud   : -1  (-1 = 未取到评分)
-
-[7] GB  严格家宽  置信度 60
-     exit_ip : 87.82.63.102
-     server  : 87.82.61.106:52014  (vless)
-     ASN     : -
-     ISP     : -
-     ORG     : -
-     ip-api  : hosting=None proxy=None mobile=None reverse=-
-     ipapi.is: company=- asn=-
-     fraud   : -1  (-1 = 未取到评分)
-
-[8] TW  严格家宽  置信度 82
-     exit_ip : 111.252.178.27
-     server  : iikk.j7qe.47mb.a.rros.cc:9444  (trojan)
-     ASN     : -
-     ISP     : -
-     ORG     : -
-     ip-api  : hosting=None proxy=None mobile=None reverse=-
-     ipapi.is: company=- asn=-
-     fraud   : -1  (-1 = 未取到评分)
-
-[9] KR  疑似家宽  置信度 55
-     exit_ip : 203.227.191.97
-     server  : 203.227.191.97:443  (vless)
-     ASN     : -
-     ISP     : -
-     ORG     : -
-     ip-api  : hosting=None proxy=None mobile=None reverse=-
-     ipapi.is: company=- asn=-
-     fraud   : -1  (-1 = 未取到评分)
+(本轮无节点通过家宽判定)

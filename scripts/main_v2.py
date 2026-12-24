@@ -217,6 +217,10 @@ CLASH_ADBLOCK_FILE = os.path.join(BASEDIR, "rulesets", "acl4ssr-adblock.txt")
 #   MAX_NODE_DELAY_MS: 丢弃实测延迟高于该值的节点 (0=不限制, 默认 5000ms)
 MAX_NODE_RATE      = float(os.environ.get("MAX_NODE_RATE", "3.0"))
 MAX_NODE_DELAY_MS  = int(os.environ.get("MAX_NODE_DELAY_MS", "5000"))
+#   全量订阅只保留综合评分最高的 TOP_NODES 个 (AI解锁/速率/延迟/家宽/低风险), 0=保留全部
+TOP_NODES          = int(os.environ.get("TOP_NODES", "50"))
+AI_UNLOCK_PROBE    = os.environ.get("AI_UNLOCK_PROBE", "1").strip() in ("1", "true")
+AI_PROBE_TIMEOUT   = float(os.environ.get("AI_PROBE_TIMEOUT", "4.0"))
 #   住宅类型展示顺序 / 分组名
 RES_TIER_ORDER     = {"residential": 0, "mobile": 1, RESIDENTIAL_SOFT: 2}
 RES_TIER_LABELS    = {
@@ -1417,6 +1421,44 @@ def print_once(key: str, msg: str):
         print(msg)
 
 
+AI_UNLOCK_ENDPOINTS = [
+    ("ChatGPT", "https://api.openai.com/v1/models"),
+    ("Claude", "https://api.anthropic.com/v1/messages"),
+    ("Gemini", "https://generativelanguage.googleapis.com/v1beta/models"),
+]
+
+
+def _ai_endpoint_ok(r) -> bool:
+    """API 端点是否已真正到达 (401/400/405 属正常未授权响应, 说明未被地区/Cloudflare 封锁)。"""
+    if r.status_code in (200, 400, 401, 404, 405, 429):
+        return True
+    if r.status_code == 403:
+        body = (getattr(r, "text", "") or "")[:400].lower()
+        # Google 无 key 请求也会回 403 但明确提示 API key, 属网络可达
+        return "api key" in body or "api_key" in body
+    return False
+
+
+def probe_ai_unlock(proxies: dict):
+    """通过当前代理隧道并发探测三大 AI 厂商 API 可达性。
+    返回 (通过的厂商列表, 通过数 0~3); 仅作质量加分, 不影响存活判定。"""
+    def _check(pair):
+        name, url = pair
+        try:
+            r = requests.get(url, proxies=proxies, timeout=AI_PROBE_TIMEOUT,
+                             allow_redirects=False, verify=True)
+            return name if _ai_endpoint_ok(r) else None
+        except Exception:
+            return None
+
+    try:
+        with ThreadPoolExecutor(max_workers=3) as ex:
+            ok = [x for x in ex.map(_check, AI_UNLOCK_ENDPOINTS) if x]
+        return ok, len(ok)
+    except Exception:
+        return [], 0
+
+
 def test_single_node(item, keep_alive_check=True):
     """返回 dict 或 None; 含: 活性/延迟/出口IP/国家/ASN/ISP/速度/MITM"""
     raw, outbound, server, port, proto = item
@@ -1627,6 +1669,11 @@ def test_single_node(item, keep_alive_check=True):
         # 断流判定: 连 70KB/s 都达不到 → 断流/极慢, 真实不可用
         is_stalled = speed_bps < SPEED_MIN_BYTES_PER_S
 
+        # --- 5) AI 解锁探测 (仅对非断流节点, 并发探测 ChatGPT/Claude/Gemini) ---
+        ai_providers, ai_score = ([], 0)
+        if not is_stalled and AI_UNLOCK_PROBE:
+            ai_providers, ai_score = probe_ai_unlock(proxies)
+
         result = {
             "raw": raw,
             "server": server,
@@ -1649,6 +1696,8 @@ def test_single_node(item, keep_alive_check=True):
             "is_warp": is_warp,
             "speed_bps": speed_bps,
             "is_stalled": is_stalled,
+            "ai_providers": ai_providers,
+            "ai_score": ai_score,
         }
         return result
     except Exception:
@@ -2548,6 +2597,72 @@ def fetch_vpngate_intel():
         return [], set()
 
 
+def node_quality_score(n: dict) -> float:
+    """综合质量分: AI 解锁 / 速率 / 延迟 / 家宽 / 风控 / 置信度。
+    分值仅用于全量订阅精选排序, 不改变住宅专区判定逻辑。"""
+    lat = int(n.get("latency_ms", 99999) or 99999)
+    s_lat = max(0.0, 30.0 * (1.0 - max(0, lat - 120) / 2880.0)) if lat < 99999 else 0.0
+    spd = max(0, int(n.get("speed_bps", 0) or 0))
+    s_spd = min(25.0, 25.0 * spd / (2 * 1024 * 1024))          # 2MB/s 满分
+    s_res = {"residential": 28.0, "mobile": 22.0,
+             RESIDENTIAL_SOFT: 14.0, "unknown": 2.0, "cdn": -4.0}.get(n.get("net_type"), 0.0)
+    s_ai = 8.0 * int(n.get("ai_score", 0) or 0)                 # ChatGPT/Claude/Gemini 各 8 分
+    fraud = int(n.get("fraud_score", -1))
+    s_risk = (-25.0 * max(0, fraud - 40) / 60.0) if fraud >= 0 else -5.0
+    s_conf = min(5.0, int(n.get("confidence", 0) or 0) / 20.0)
+    penalty = ((20.0 if n.get("mitm_risk") else 0.0) +
+               (20.0 if n.get("is_stalled") else 0.0) +
+               (8.0 if n.get("is_warp") else 0.0))
+    return round(s_lat + s_spd + s_res + s_ai + s_risk + s_conf - penalty, 2)
+
+
+def select_top_nodes(unique_nodes: list, residential: list, non_residential: list,
+                     limit: int = TOP_NODES):
+    """把全量订阅收敛到综合评分最高的 limit 个节点 (默认 50, 0=不限制)。
+    住宅节点优先入选, 并对同一出口 IP 去重, 避免 Top 列表被同源克隆节点占满。"""
+    if limit <= 0 or len(unique_nodes) <= limit:
+        return unique_nodes, residential, non_residential
+    scores = {id(n): node_quality_score(n) for n in unique_nodes}
+    ranked = sorted(unique_nodes,
+                    key=lambda n: (-scores[id(n)], int(n.get("latency_ms", 99999) or 99999)))
+    _key = lambda n: n.get("exit_ip") or (n.get("server", ""), n.get("port"))
+    res_ids = {id(n) for n in residential}
+    # 住宅节点稀缺且是核心资产, 优先全量保留 (不超过 limit)
+    picked = [n for n in ranked if id(n) in res_ids][:limit]
+    picked_ids = {id(n) for n in picked}
+    seen_ip = {_key(n) for n in picked}
+    for n in ranked:
+        if id(n) in picked_ids:
+            continue
+        key = _key(n)
+        if key in seen_ip:
+            continue
+        seen_ip.add(key)
+        picked_ids.add(id(n))
+        picked.append(n)
+        if len(picked) >= limit:
+            break
+    if len(picked) < limit:
+        for n in ranked:
+            if id(n) not in picked_ids:
+                picked_ids.add(id(n))
+                picked.append(n)
+                if len(picked) >= limit:
+                    break
+    picked.sort(key=lambda n: (-scores[id(n)], int(n.get("latency_ms", 99999) or 99999)))
+    picked_set = {id(x) for x in picked}
+    residential = [n for n in residential if id(n) in picked_set]
+    res_ids = {id(x) for x in residential}
+    non_residential = [n for n in picked if id(n) not in res_ids]
+    residential.sort(key=lambda n: (RES_TIER_ORDER.get(n["net_type"], 9), -scores[id(n)]))
+    for n in unique_nodes:
+        n["_score"] = scores[id(n)]
+    n_ai = sum(1 for n in picked if int(n.get("ai_score", 0) or 0) > 0)
+    print(f"[*] 全量订阅精选 Top{len(picked)} / {len(unique_nodes)} "
+          f"(住宅 {len(residential)} | AI解锁 {n_ai} | 按 AI解锁+速率+延迟+家宽+低风险 综合评分)")
+    return picked, residential, non_residential
+
+
 def classify_and_export(test_results: list):
     print("[*] 出口 IP 情报与分类 ...")
     # 收集全部出口 IP
@@ -2632,6 +2747,8 @@ def classify_and_export(test_results: list):
             "speed_bps": r["speed_bps"],
             "mitm_risk": r["mitm_risk"],
             "is_stalled": r["is_stalled"],
+            "ai_providers": r.get("ai_providers") or [],
+            "ai_score": int(r.get("ai_score") or 0),
         })
 
     if country_reader:
@@ -2862,6 +2979,10 @@ def classify_and_export(test_results: list):
             n["outbound"] = ob
         else:
             n["outbound"] = None
+
+    # 全量订阅精选 TopN (按 AI解锁/速率/延迟/家宽/低风险综合评分), 住宅订阅不受影响
+    unique_nodes, residential, non_residential = select_top_nodes(
+        unique_nodes, residential, non_residential)
 
     return unique_nodes, residential, non_residential
 
@@ -3259,15 +3380,18 @@ def update_readme(total_count, res_count):
 
 ---
 
-## 📌 全量节点订阅（含数据中心/CDN，共 `{total_count}` 个）
+## 📌 精选通用订阅（Top{total_count}，含家宽/高速机房节点）
+
+> 不做海量节点堆砌：从全部通过测活的节点中按**综合质量分**自动精选最多 `{TOP_NODES}` 个好用节点，住宅节点全部优先入选，同出口 IP 去重。
+> 评分维度：`ChatGPT / Claude / Gemini AI 解锁`（并发实测 API 可达性）+ `下载速率` + `实测延迟` + `家宽/移动网络加成` + `Scamalytics 低风险` + `判定置信度`；MITM、断流、WARP 套壳均扣分/剔除。
 
 | 客户端 / 格式 | Raw 直链 | CDN 直链 |
 | :--- | :--- | :--- |
 | V2RayN（Base64） | [v2ray.txt]({raw}/output/v2ray.txt) | [CDN 直链]({cdn}/output/v2ray.txt) |
-| Clash（YAML） | [clash.yaml]({raw}/output/clash.yaml) | [CDN 直链]({cdn}/output/clash.yaml) |
+| Clash（YAML，含去广告） | [clash.yaml]({raw}/output/clash.yaml) | [CDN 直链]({cdn}/output/clash.yaml) |
 | sing-box（JSON） | [singbox.json]({raw}/output/singbox.json) | [CDN 直链]({cdn}/output/singbox.json) |
 
-默认聚焦统一住宅订阅，不展开按国家细分文件；如需按国家订阅可设置 `EXPORT_BY_COUNTRY=1` 开启。
+默认聚焦统一住宅订阅，不展开按国家细分文件；如需按国家订阅可设置 `EXPORT_BY_COUNTRY=1` 开启，如需保留全部测活节点可设 `TOP_NODES=0`。
 
 ---
 
@@ -3275,7 +3399,7 @@ def update_readme(total_count, res_count):
 
 1. **每日定时**：`.github/workflows/daily-update.yml` 每天 UTC 00:13（北京时间 08:13）执行，单轮约 25~45 分钟；支持 `workflow_dispatch` 手动运行。
 2. **抓源规模**：接入 {len(SOURCE_URLS)} 个公开订阅源，单源失效自动跳过；全部测活失败时保留上一版订阅不清空。
-3. **测活流程**：端口预检 → sing-box 真实隧道 204 探测 → 出口 IP 穿透 → 限时下载测速（≥70KB/s）→ MITM 证书校验 → 倍率/延迟门槛 → 住宅分类与风控复核（含 ipapi.is 双源正面 ISP 确认）。
+3. **测活流程**：端口预检 → sing-box 真实隧道 204 探测 → 出口 IP 穿透 → 限时下载测速（≥70KB/s）→ MITM 证书校验 → 三大 AI API 解锁探测 → 倍率/延迟门槛 → 住宅分类与风控复核（含 ipapi.is 双源正面 ISP 确认）→ 综合评分精选 Top{total_count}。
 4. **可调环境变量**（在 workflow `env` 中配置）：
    - `RES_INCLUDE_STRICT` / `RES_INCLUDE_MOBILE` / `RES_INCLUDE_SOFT`：是否把严格家宽 / 移动家宽 / 疑似家宽并入统一住宅订阅（默认全开 `1`）
    - `RES_MIN_CONFIDENCE`：住宅入库最低置信度（默认 `50`）
@@ -3286,6 +3410,8 @@ def update_readme(total_count, res_count):
    - `MAX_NODE_RATE`：节点备注声明倍率上限（默认 `3.0`，`0` 关闭）
    - `MAX_NODE_DELAY_MS`：实测延迟上限（默认 `5000` ms，`0` 关闭）
    - `MAX_TEST_NODES`：单轮测活上限（默认 `14000`）
+   - `TOP_NODES`：全量订阅精选节点数（默认 `50`，`0` 保留全部）
+   - `AI_UNLOCK_PROBE` / `AI_PROBE_TIMEOUT`：是否探测 ChatGPT/Claude/Gemini 解锁并计入评分（默认 `1` / `4.0` 秒）
 
 ---
 

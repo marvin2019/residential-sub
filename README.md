@@ -38,15 +38,18 @@
 
 ---
 
-## 📌 全量节点订阅（含数据中心/CDN，共 `3464` 个）
+## 📌 精选通用订阅（Top50，含家宽/高速机房节点）
+
+> 不做海量节点堆砌：从全部通过测活的节点中按**综合质量分**自动精选最多 `50` 个好用节点，住宅节点全部优先入选，同出口 IP 去重。
+> 评分维度：`ChatGPT / Claude / Gemini AI 解锁`（并发实测 API 可达性）+ `下载速率` + `实测延迟` + `家宽/移动网络加成` + `Scamalytics 低风险` + `判定置信度`；MITM、断流、WARP 套壳均扣分/剔除。
 
 | 客户端 / 格式 | Raw 直链 | CDN 直链 |
 | :--- | :--- | :--- |
 | V2RayN（Base64） | [v2ray.txt](https://raw.githubusercontent.com/marvin2019/residential-sub/main/output/v2ray.txt) | [CDN 直链](https://cdn.jsdelivr.net/gh/marvin2019/residential-sub@main/output/v2ray.txt) |
-| Clash（YAML） | [clash.yaml](https://raw.githubusercontent.com/marvin2019/residential-sub/main/output/clash.yaml) | [CDN 直链](https://cdn.jsdelivr.net/gh/marvin2019/residential-sub@main/output/clash.yaml) |
+| Clash（YAML，含去广告） | [clash.yaml](https://raw.githubusercontent.com/marvin2019/residential-sub/main/output/clash.yaml) | [CDN 直链](https://cdn.jsdelivr.net/gh/marvin2019/residential-sub@main/output/clash.yaml) |
 | sing-box（JSON） | [singbox.json](https://raw.githubusercontent.com/marvin2019/residential-sub/main/output/singbox.json) | [CDN 直链](https://cdn.jsdelivr.net/gh/marvin2019/residential-sub@main/output/singbox.json) |
 
-默认聚焦统一住宅订阅，不展开按国家细分文件；如需按国家订阅可设置 `EXPORT_BY_COUNTRY=1` 开启。
+默认聚焦统一住宅订阅，不展开按国家细分文件；如需按国家订阅可设置 `EXPORT_BY_COUNTRY=1` 开启，如需保留全部测活节点可设 `TOP_NODES=0`。
 
 ---
 
@@ -54,7 +57,7 @@
 
 1. **每日定时**：`.github/workflows/daily-update.yml` 每天 UTC 00:13（北京时间 08:13）执行，单轮约 25~45 分钟；支持 `workflow_dispatch` 手动运行。
 2. **抓源规模**：接入 57 个公开订阅源，单源失效自动跳过；全部测活失败时保留上一版订阅不清空。
-3. **测活流程**：端口预检 → sing-box 真实隧道 204 探测 → 出口 IP 穿透 → 限时下载测速（≥70KB/s）→ MITM 证书校验 → 倍率/延迟门槛 → 住宅分类与风控复核（含 ipapi.is 双源正面 ISP 确认）。
+3. **测活流程**：端口预检 → sing-box 真实隧道 204 探测 → 出口 IP 穿透 → 限时下载测速（≥70KB/s）→ MITM 证书校验 → 三大 AI API 解锁探测 → 倍率/延迟门槛 → 住宅分类与风控复核（含 ipapi.is 双源正面 ISP 确认）→ 综合评分精选 Top50。
 4. **可调环境变量**（在 workflow `env` 中配置）：
    - `RES_INCLUDE_STRICT` / `RES_INCLUDE_MOBILE` / `RES_INCLUDE_SOFT`：是否把严格家宽 / 移动家宽 / 疑似家宽并入统一住宅订阅（默认全开 `1`）
    - `RES_MIN_CONFIDENCE`：住宅入库最低置信度（默认 `50`）
@@ -65,6 +68,8 @@
    - `MAX_NODE_RATE`：节点备注声明倍率上限（默认 `3.0`，`0` 关闭）
    - `MAX_NODE_DELAY_MS`：实测延迟上限（默认 `5000` ms，`0` 关闭）
    - `MAX_TEST_NODES`：单轮测活上限（默认 `14000`）
+   - `TOP_NODES`：全量订阅精选节点数（默认 `50`，`0` 保留全部）
+   - `AI_UNLOCK_PROBE` / `AI_PROBE_TIMEOUT`：是否探测 ChatGPT/Claude/Gemini 解锁并计入评分（默认 `1` / `4.0` 秒）
 
 ---
 

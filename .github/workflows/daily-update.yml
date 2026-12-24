@@ -41,6 +41,8 @@ jobs:
           NODE_SUFFIX: 'Residential'
           EXPORT_BY_COUNTRY: '0'
           CLASH_ADBLOCK: '1'
+          TOP_NODES: '50'
+          AI_UNLOCK_PROBE: '1'
           MAX_NODE_RATE: '3.0'
           MAX_NODE_DELAY_MS: '5000'
 

@@ -142,6 +142,14 @@ def main():
         sg = {o["tag"]: o.get("outbounds", []) for o in sb["outbounds"]}
         check(all(sg.get(t) == ns for t, ns in expected_groups.items()),
               "sing-box 住宅类型分组正确")
+        rules = clash["rules"]
+        check(len(rules) > 1000 and rules[-1] == "MATCH,PROXIES",
+              f"Clash 订阅末尾内嵌 ACL4SSR 去广告规则 ({len(rules)-1} 条)")
+        unban = next((i for i, r in enumerate(rules)
+                      if r.startswith("DOMAIN-SUFFIX,ol.epicgames.com,PROXIES")), -1)
+        ad = next((i for i, r in enumerate(rules)
+                   if r.startswith("DOMAIN-KEYWORD,admarvel,REJECT")), -1)
+        check(unban >= 0 and ad > unban, "去广告白名单优先于广告拦截规则")
 
         summary = json.load(open(p_sum, encoding="utf-8"))
         check(summary["total"] == 4 and summary["all_nodes_total"] == 5, "摘要总数正确")
@@ -162,6 +170,8 @@ def main():
               "README 说明每日定时更新")
         check("xiaohe" not in readme and "cheshi888/freesub-v2" in readme,
               "README 去除上游署名并保留致谢")
+        check("ACL4SSR" in readme and "CLASH_ADBLOCK" in readme,
+              "README 说明 Clash 内置去广告规则与开关")
 
         print("=== 3) 验证住宅 0 命中时保留上一版订阅 ===")
         before = open(p_txt, encoding="utf-8").read()

@@ -208,6 +208,9 @@ RES_MIN_CONFIDENCE = int(os.environ.get("RES_MIN_CONFIDENCE", "50"))
 NODE_SUFFIX        = os.environ.get("NODE_SUFFIX", "Residential").strip() or "Residential"
 #   默认不展开按国家细分的数百个订阅文件, 聚焦统一住宅订阅; 需要时设 EXPORT_BY_COUNTRY=1
 EXPORT_BY_COUNTRY  = os.environ.get("EXPORT_BY_COUNTRY", "0").strip() in ("1", "true")
+#   Clash 订阅末尾内嵌 ACL4SSR 去广告规则 (白名单 + 广告拦截 + 应用净化), 离线内嵌免外链
+CLASH_ADBLOCK      = os.environ.get("CLASH_ADBLOCK", "1").strip() in ("1", "true")
+CLASH_ADBLOCK_FILE = os.path.join(BASEDIR, "rulesets", "acl4ssr-adblock.txt")
 
 # --- 节点质量门槛 (借鉴 wzdnzd/aggregator 的倍率/延迟过滤) ---
 #   MAX_NODE_RATE: 丢弃 URI 备注中标注倍率高于该值的节点 (0=不限制, 默认 3.0)
@@ -3077,6 +3080,31 @@ def export_all(unique_nodes, residential, non_residential):
     return len(all_links), len(res_links)
 
 
+_ADBLOCK_RULES_CACHE = None
+
+
+def _load_clash_adblock_rules():
+    """读取仓库内离线内嵌的 ACL4SSR 去广告规则; 缺失时返回空列表不阻断导出。"""
+    global _ADBLOCK_RULES_CACHE
+    if _ADBLOCK_RULES_CACHE is not None:
+        return list(_ADBLOCK_RULES_CACHE)
+    rules = []
+    if os.path.exists(CLASH_ADBLOCK_FILE):
+        try:
+            with open(CLASH_ADBLOCK_FILE, "r", encoding="utf-8") as f:
+                for ln in f:
+                    ln = ln.strip()
+                    if not ln or ln.startswith("#"):
+                        continue
+                    parts = [x.strip() for x in ln.split(",")]
+                    if len(parts) >= 3 and parts[2] in ("REJECT", "PROXIES", "DIRECT"):
+                        rules.append(",".join(parts))
+        except Exception as e:
+            print(f"[!] 读取去广告规则失败, 跳过: {e}")
+    _ADBLOCK_RULES_CACHE = rules
+    return list(rules)
+
+
 def export_clash_yaml(clash_proxies, filepath, groups=None):
     """groups: [(分组名, [节点名...]), ...] —— 住宅订阅按类型分组。"""
     names = [p["name"] for p in clash_proxies]
@@ -3099,6 +3127,8 @@ def export_clash_yaml(clash_proxies, filepath, groups=None):
         ]
         for g, ns in valid_groups:
             proxy_groups.append({"name": g, "type": "select", "proxies": ns})
+    rules = _load_clash_adblock_rules() if CLASH_ADBLOCK else []
+    rules.append("MATCH,PROXIES")
     config = {
         "port": 7890,
         "socks-port": 7891,
@@ -3107,7 +3137,7 @@ def export_clash_yaml(clash_proxies, filepath, groups=None):
         "log-level": "info",
         "proxies": clash_proxies,
         "proxy-groups": proxy_groups,
-        "rules": ["MATCH,PROXIES"],
+        "rules": rules,
     }
     with open(filepath, "w", encoding="utf-8") as f:
         yaml.dump(config, f, allow_unicode=True, sort_keys=False, default_flow_style=False)
@@ -3217,6 +3247,8 @@ def update_readme(total_count, res_count):
 - `🔍 疑似家宽`：hosting=false 且 proxy=false 且具备弱阳性运营商信号的次级档位
 - `AUTO` / `PROXIES`：全部住宅节点自动测速与手动选择
 
+> **Clash 订阅自带去广告**：在 `rules:` 末尾内嵌 [ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) 的 `UnBan` 白名单 + `BanAD` 广告拦截 + `BanProgramAD` 应用净化共 1630 条规则（离线内置，导入即用，无需额外订阅去广告规则或外链 rule-provider），最后以 `MATCH,PROXIES` 兜底。可用 `CLASH_ADBLOCK=0` 关闭。
+
 ### 本轮住宅池统计（更新时间 `{updated_at}`）
 
 {stats_block}
@@ -3250,6 +3282,7 @@ def update_readme(total_count, res_count):
    - `MAX_RES_PER_IP`：同一出口 IP 最多保留节点数（默认 `3`）
    - `NODE_SUFFIX`：节点名后缀（默认 `Residential`）
    - `EXPORT_BY_COUNTRY`：是否额外生成按国家细分订阅（默认 `0` 关闭）
+   - `CLASH_ADBLOCK`：Clash 订阅是否内嵌 ACL4SSR 去广告规则（默认 `1` 开启，`0` 关闭）
    - `MAX_NODE_RATE`：节点备注声明倍率上限（默认 `3.0`，`0` 关闭）
    - `MAX_NODE_DELAY_MS`：实测延迟上限（默认 `5000` ms，`0` 关闭）
    - `MAX_TEST_NODES`：单轮测活上限（默认 `14000`）
@@ -3258,7 +3291,7 @@ def update_readme(total_count, res_count):
 
 ## 🙏 致谢
 
-基于 [cheshi888/freesub-v2](https://github.com/cheshi888/freesub-v2) 的测活与住宅甄选引擎优化，新增统一住宅合并订阅、客户端按类型分组、订阅摘要与每日定时调度。
+基于 [cheshi888/freesub-v2](https://github.com/cheshi888/freesub-v2) 的测活与住宅甄选引擎优化，新增统一住宅合并订阅、客户端按类型分组、订阅摘要与每日定时调度；Clash 去广告规则来自 [ACL4SSR](https://github.com/ACL4SSR/ACL4SSR)。
 """
     with open(os.path.join(BASEDIR, "README.md"), "w", encoding="utf-8") as f:
         f.write(readme)

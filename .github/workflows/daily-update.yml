@@ -40,6 +40,7 @@ jobs:
           MAX_RES_PER_IP: '3'
           NODE_SUFFIX: 'Residential'
           EXPORT_BY_COUNTRY: '0'
+          CLASH_ADBLOCK: '1'
           MAX_NODE_RATE: '3.0'
           MAX_NODE_DELAY_MS: '5000'
 

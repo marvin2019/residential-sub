@@ -24,6 +24,8 @@
 - `🔍 疑似家宽`：hosting=false 且 proxy=false 且具备弱阳性运营商信号的次级档位
 - `AUTO` / `PROXIES`：全部住宅节点自动测速与手动选择
 
+> **Clash 订阅自带去广告**：在 `rules:` 末尾内嵌 [ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) 的 `UnBan` 白名单 + `BanAD` 广告拦截 + `BanProgramAD` 应用净化共 1630 条规则（离线内置，导入即用，无需额外订阅去广告规则或外链 rule-provider），最后以 `MATCH,PROXIES` 兜底。可用 `CLASH_ADBLOCK=0` 关闭。
+
 ### 本轮住宅池统计（更新时间 `2026-12-24 12:04:37 UTC`）
 
 - 住宅类型：`🏠 严格家宽` 8 个 · `🔍 疑似家宽` 1 个
@@ -59,6 +61,7 @@
    - `MAX_RES_PER_IP`：同一出口 IP 最多保留节点数（默认 `3`）
    - `NODE_SUFFIX`：节点名后缀（默认 `Residential`）
    - `EXPORT_BY_COUNTRY`：是否额外生成按国家细分订阅（默认 `0` 关闭）
+   - `CLASH_ADBLOCK`：Clash 订阅是否内嵌 ACL4SSR 去广告规则（默认 `1` 开启，`0` 关闭）
    - `MAX_NODE_RATE`：节点备注声明倍率上限（默认 `3.0`，`0` 关闭）
    - `MAX_NODE_DELAY_MS`：实测延迟上限（默认 `5000` ms，`0` 关闭）
    - `MAX_TEST_NODES`：单轮测活上限（默认 `14000`）
@@ -67,4 +70,4 @@
 
 ## 🙏 致谢
 
-基于 [cheshi888/freesub-v2](https://github.com/cheshi888/freesub-v2) 的测活与住宅甄选引擎优化，新增统一住宅合并订阅、客户端按类型分组、订阅摘要与每日定时调度。
+基于 [cheshi888/freesub-v2](https://github.com/cheshi888/freesub-v2) 的测活与住宅甄选引擎优化，新增统一住宅合并订阅、客户端按类型分组、订阅摘要与每日定时调度；Clash 去广告规则来自 [ACL4SSR](https://github.com/ACL4SSR/ACL4SSR)。

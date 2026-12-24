@@ -10,13 +10,13 @@
 
 ## ⭐ 统一住宅订阅地址（选一个适合你客户端的格式即可）
 
-以下三个链接来自**同一批合并后的住宅节点**（当前 `9` 个），节点顺序与数量完全一致：
+以下三个链接来自**同一批合并后的住宅节点**（当前 `7` 个），节点顺序与数量完全一致：
 
 | 客户端 / 格式 | 节点数 | Raw 直链（官方） | CDN 直链（国内加速） |
 | :--- | :---: | :--- | :--- |
-| ⚡ **V2RayN / Shadowrocket / Stash（Base64）** | `9` | [residential.txt](https://raw.githubusercontent.com/marvin2019/residential-sub/main/residential.txt) | [CDN 直链](https://cdn.jsdelivr.net/gh/marvin2019/residential-sub@main/residential.txt) |
-| 🚀 **Clash / Mihomo（YAML）** | `9` | [residential-clash.yaml](https://raw.githubusercontent.com/marvin2019/residential-sub/main/residential-clash.yaml) | [CDN 直链](https://cdn.jsdelivr.net/gh/marvin2019/residential-sub@main/residential-clash.yaml) |
-| 📦 **sing-box（JSON）** | `9` | [residential-singbox.json](https://raw.githubusercontent.com/marvin2019/residential-sub/main/residential-singbox.json) | [CDN 直链](https://cdn.jsdelivr.net/gh/marvin2019/residential-sub@main/residential-singbox.json) |
+| ⚡ **V2RayN / Shadowrocket / Stash（Base64）** | `7` | [residential.txt](https://raw.githubusercontent.com/marvin2019/residential-sub/main/residential.txt) | [CDN 直链](https://cdn.jsdelivr.net/gh/marvin2019/residential-sub@main/residential.txt) |
+| 🚀 **Clash / Mihomo（YAML）** | `7` | [residential-clash.yaml](https://raw.githubusercontent.com/marvin2019/residential-sub/main/residential-clash.yaml) | [CDN 直链](https://cdn.jsdelivr.net/gh/marvin2019/residential-sub@main/residential-clash.yaml) |
+| 📦 **sing-box（JSON）** | `7` | [residential-singbox.json](https://raw.githubusercontent.com/marvin2019/residential-sub/main/residential-singbox.json) | [CDN 直链](https://cdn.jsdelivr.net/gh/marvin2019/residential-sub@main/residential-singbox.json) |
 
 **客户端内住宅类型分组**（Clash / sing-box 已内置）：
 - `🏠 严格家宽`：ASN 白名单 / rDNS / 强家宽指纹命中的民用宽带
@@ -26,11 +26,11 @@
 
 > **Clash 订阅自带去广告**：在 `rules:` 末尾内嵌 [ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) 的 `UnBan` 白名单 + `BanAD` 广告拦截 + `BanProgramAD` 应用净化共 1630 条规则（离线内置，导入即用，无需额外订阅去广告规则或外链 rule-provider），最后以 `MATCH,PROXIES` 兜底。可用 `CLASH_ADBLOCK=0` 关闭。
 
-### 本轮住宅池统计（更新时间 `2026-12-24 12:04:37 UTC`）
+### 本轮住宅池统计（更新时间 `2026-12-24 13:00:32 UTC`）
 
-- 住宅类型：`🏠 严格家宽` 8 个 · `🔍 疑似家宽` 1 个
-- 协议分布：`vless` 5 · `shadowsocks` 3 · `trojan` 1
-- 地区 Top： 🇬🇧 英国 (United Kingdom) 2 · 🇯🇵 日本 (Japan) 2 · 🇺🇸 美国 (United States) 1 · 🇻🇳 越南 (Vietnam) 1 · 🇸🇬 新加坡 (Singapore) 1 · 🇹🇼 中国台湾 (Taiwan) 1 · 🇰🇷 韩国 (South Korea) 1
+- 住宅类型：`🏠 严格家宽` 7 个
+- 协议分布：`vless` 3 · `shadowsocks` 3 · `trojan` 1
+- 地区 Top： 🇺🇸 美国 (United States) 2 · 🇬🇧 英国 (United Kingdom) 1 · 🇯🇵 日本 (Japan) 1 · 🇸🇬 新加坡 (Singapore) 1 · 🇻🇳 越南 (Vietnam) 1 · 🇹🇼 中国台湾 (Taiwan) 1
 
 > 机器可读摘要：[residential-summary.json](https://raw.githubusercontent.com/marvin2019/residential-sub/main/output/residential-summary.json) · 判定证据：[residential-audit.txt](https://raw.githubusercontent.com/marvin2019/residential-sub/main/output/residential-audit.txt)
 >

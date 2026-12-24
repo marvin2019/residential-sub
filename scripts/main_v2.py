@@ -211,6 +211,10 @@ EXPORT_BY_COUNTRY  = os.environ.get("EXPORT_BY_COUNTRY", "0").strip() in ("1", "
 #   Clash 订阅末尾内嵌 ACL4SSR 去广告规则 (白名单 + 广告拦截 + 应用净化), 离线内嵌免外链
 CLASH_ADBLOCK      = os.environ.get("CLASH_ADBLOCK", "1").strip() in ("1", "true")
 CLASH_ADBLOCK_FILE = os.path.join(BASEDIR, "rulesets", "acl4ssr-adblock.txt")
+#   iOS Stash / Clash.Meta 友好配置: 国内 DNS + Fake-IP + 关闭 IPv6 (避免蜂窝 IPv6 绕过代理)
+CLASH_STASH_DNS    = os.environ.get("CLASH_STASH_DNS", "1").strip() in ("1", "true")
+CLASH_HEALTHCHECK_URL = os.environ.get("CLASH_HEALTHCHECK_URL",
+                                       "https://www.apple.com/library/test/success.html")
 
 # --- 节点质量门槛 (借鉴 wzdnzd/aggregator 的倍率/延迟过滤) ---
 #   MAX_NODE_RATE: 丢弃 URI 备注中标注倍率高于该值的节点 (0=不限制, 默认 3.0)
@@ -3231,7 +3235,7 @@ def export_clash_yaml(clash_proxies, filepath, groups=None):
     names = [p["name"] for p in clash_proxies]
     proxy_groups = [
         {"name": "PROXIES", "type": "select", "proxies": ["AUTO"] + names},
-        {"name": "AUTO", "type": "url-test", "url": "https://www.gstatic.com/generate_204",
+        {"name": "AUTO", "type": "url-test", "url": CLASH_HEALTHCHECK_URL,
          "interval": 300, "proxies": names},
     ]
     if groups:
@@ -3243,16 +3247,25 @@ def export_clash_yaml(clash_proxies, filepath, groups=None):
             {"name": "PROXIES", "type": "select",
              "proxies": ["AUTO"] + [g for g, _ in valid_groups] + names},
             {"name": "AUTO", "type": "url-test",
-             "url": "https://www.gstatic.com/generate_204",
+             "url": CLASH_HEALTHCHECK_URL,
              "interval": 300, "proxies": names},
         ]
         for g, ns in valid_groups:
             proxy_groups.append({"name": g, "type": "select", "proxies": ns})
-    rules = _load_clash_adblock_rules() if CLASH_ADBLOCK else []
+    rules = [
+        "DOMAIN-SUFFIX,local,DIRECT",
+        "IP-CIDR,127.0.0.0/8,DIRECT,no-resolve",
+        "IP-CIDR,10.0.0.0/8,DIRECT,no-resolve",
+        "IP-CIDR,192.168.0.0/16,DIRECT,no-resolve",
+        "IP-CIDR,172.16.0.0/12,DIRECT,no-resolve",
+    ]
+    if CLASH_ADBLOCK:
+        rules += _load_clash_adblock_rules()
     rules.append("MATCH,PROXIES")
     config = {
         "port": 7890,
         "socks-port": 7891,
+        "mixed-port": 7890,
         "allow-lan": True,
         "mode": "rule",
         "log-level": "info",
@@ -3260,6 +3273,19 @@ def export_clash_yaml(clash_proxies, filepath, groups=None):
         "proxy-groups": proxy_groups,
         "rules": rules,
     }
+    if CLASH_STASH_DNS:
+        # iOS Stash 官方建议: 国内 DNS + Fake-IP; 关闭 IPv6 避免蜂窝 IPv6 绕过代理
+        config["ipv6"] = False
+        config["dns"] = {
+            "enable": True,
+            "ipv6": False,
+            "enhanced-mode": "fake-ip",
+            "fake-ip-range": "198.18.0.1/16",
+            "fake-ip-filter": ["*.lan", "*.local", "+.stun.*.*",
+                               "+.msftconnecttest.com", "+.msftncsi.com"],
+            "default-nameserver": ["223.5.5.5", "119.29.29.29"],
+            "nameserver": ["223.5.5.5", "119.29.29.29"],
+        }
     with open(filepath, "w", encoding="utf-8") as f:
         yaml.dump(config, f, allow_unicode=True, sort_keys=False, default_flow_style=False)
 
@@ -3369,6 +3395,7 @@ def update_readme(total_count, res_count):
 - `AUTO` / `PROXIES`：全部住宅节点自动测速与手动选择
 
 > **Clash 订阅自带去广告**：在 `rules:` 末尾内嵌 [ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) 的 `UnBan` 白名单 + `BanAD` 广告拦截 + `BanProgramAD` 应用净化共 1630 条规则（离线内置，导入即用，无需额外订阅去广告规则或外链 rule-provider），最后以 `MATCH,PROXIES` 兜底。可用 `CLASH_ADBLOCK=0` 关闭。
+> **适配 iOS Stash**：内置 `dns`（国内 DNS 223.5.5.5/119.29.29.29 + Fake-IP）、`ipv6: false`（避免蜂窝 IPv6 绕过代理）、LAN 直连规则与 `mixed-port`，健康检查地址采用国内 DNS 不污染的端点；如仍超时可在 Stash 覆写中关闭「自动测速」直接手动选节点。
 
 ### 本轮住宅池统计（更新时间 `{updated_at}`）
 
@@ -3407,6 +3434,7 @@ def update_readme(total_count, res_count):
    - `NODE_SUFFIX`：节点名后缀（默认 `Residential`）
    - `EXPORT_BY_COUNTRY`：是否额外生成按国家细分订阅（默认 `0` 关闭）
    - `CLASH_ADBLOCK`：Clash 订阅是否内嵌 ACL4SSR 去广告规则（默认 `1` 开启，`0` 关闭）
+   - `CLASH_STASH_DNS` / `CLASH_HEALTHCHECK_URL`：iOS Stash 友好的 DNS / Fake-IP / 关闭 IPv6 配置与 url-test 健康检查地址
    - `MAX_NODE_RATE`：节点备注声明倍率上限（默认 `3.0`，`0` 关闭）
    - `MAX_NODE_DELAY_MS`：实测延迟上限（默认 `5000` ms，`0` 关闭）
    - `MAX_TEST_NODES`：单轮测活上限（默认 `14000`）

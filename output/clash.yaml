@@ -1,5 +1,6 @@
 port: 7890
 socks-port: 7891
+mixed-port: 7890
 allow-lan: true
 mode: rule
 log-level: info
@@ -462,7 +463,7 @@ proxy-groups:
   - 🇺🇸 美国 (United States) 50 - Residential
 - name: AUTO
   type: url-test
-  url: https://www.gstatic.com/generate_204
+  url: https://www.apple.com/library/test/success.html
   interval: 300
   proxies:
   - 🇺🇸 美国 (United States) 01 (家宽) - Residential
@@ -516,6 +517,11 @@ proxy-groups:
   - 🇺🇸 美国 (United States) 49 - Residential
   - 🇺🇸 美国 (United States) 50 - Residential
 rules:
+- DOMAIN-SUFFIX,local,DIRECT
+- IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+- IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+- IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+- IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
 - DOMAIN-SUFFIX,ol.epicgames.com,PROXIES
 - DOMAIN-SUFFIX,dizhensubao.getui.com,PROXIES
 - DOMAIN,dl.google.com,PROXIES
@@ -2147,3 +2153,21 @@ rules:
 - DOMAIN-SUFFIX,tralog.ganji.com,REJECT
 - DOMAIN-SUFFIX,up.qingdaonews.com,REJECT
 - MATCH,PROXIES
+ipv6: false
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+  - '*.lan'
+  - '*.local'
+  - +.stun.*.*
+  - +.msftconnecttest.com
+  - +.msftncsi.com
+  default-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  nameserver:
+  - 223.5.5.5
+  - 119.29.29.29

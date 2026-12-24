@@ -25,6 +25,7 @@
 - `AUTO` / `PROXIES`：全部住宅节点自动测速与手动选择
 
 > **Clash 订阅自带去广告**：在 `rules:` 末尾内嵌 [ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) 的 `UnBan` 白名单 + `BanAD` 广告拦截 + `BanProgramAD` 应用净化共 1630 条规则（离线内置，导入即用，无需额外订阅去广告规则或外链 rule-provider），最后以 `MATCH,PROXIES` 兜底。可用 `CLASH_ADBLOCK=0` 关闭。
+> **适配 iOS Stash**：内置 `dns`（国内 DNS 223.5.5.5/119.29.29.29 + Fake-IP）、`ipv6: false`（避免蜂窝 IPv6 绕过代理）、LAN 直连规则与 `mixed-port`，健康检查地址采用国内 DNS 不污染的端点；如仍超时可在 Stash 覆写中关闭「自动测速」直接手动选节点。
 
 ### 本轮住宅池统计（更新时间 `2026-12-24 13:00:32 UTC`）
 
@@ -65,6 +66,7 @@
    - `NODE_SUFFIX`：节点名后缀（默认 `Residential`）
    - `EXPORT_BY_COUNTRY`：是否额外生成按国家细分订阅（默认 `0` 关闭）
    - `CLASH_ADBLOCK`：Clash 订阅是否内嵌 ACL4SSR 去广告规则（默认 `1` 开启，`0` 关闭）
+   - `CLASH_STASH_DNS` / `CLASH_HEALTHCHECK_URL`：iOS Stash 友好的 DNS / Fake-IP / 关闭 IPv6 配置与 url-test 健康检查地址
    - `MAX_NODE_RATE`：节点备注声明倍率上限（默认 `3.0`，`0` 关闭）
    - `MAX_NODE_DELAY_MS`：实测延迟上限（默认 `5000` ms，`0` 关闭）
    - `MAX_TEST_NODES`：单轮测活上限（默认 `14000`）

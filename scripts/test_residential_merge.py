@@ -150,6 +150,12 @@ def main():
         ad = next((i for i, r in enumerate(rules)
                    if r.startswith("DOMAIN-KEYWORD,admarvel,REJECT")), -1)
         check(unban >= 0 and ad > unban, "去广告白名单优先于广告拦截规则")
+        check(clash.get("dns", {}).get("enhanced-mode") == "fake-ip" and
+              clash.get("ipv6") is False and "mixed-port" in clash and
+              "223.5.5.5" in clash["dns"].get("nameserver", []),
+              "Clash 配置适配 iOS Stash (Fake-IP/国内DNS/关闭IPv6)")
+        check("gstatic" not in clash["proxy-groups"][1]["url"],
+              "健康检查 URL 改为国内 DNS 不污染的端点")
 
         summary = json.load(open(p_sum, encoding="utf-8"))
         check(summary["total"] == 4 and summary["all_nodes_total"] == 5, "摘要总数正确")

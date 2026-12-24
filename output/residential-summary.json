@@ -1,0 +1,29 @@
+{
+  "updated_at": "2026-12-24 12:04:37 UTC",
+  "repo": "marvin2019/residential-sub",
+  "total": 9,
+  "all_nodes_total": 0,
+  "by_type": {
+    "residential": 8,
+    "residential_soft": 1
+  },
+  "by_protocol": {
+    "vless": 5,
+    "shadowsocks": 3,
+    "trojan": 1
+  },
+  "by_country": {
+    "GB": 2,
+    "JP": 2,
+    "US": 1,
+    "VN": 1,
+    "SG": 1,
+    "TW": 1,
+    "KR": 1
+  },
+  "subscription": {
+    "v2ray_base64": "https://raw.githubusercontent.com/marvin2019/residential-sub/main/output/residential.txt",
+    "clash_yaml": "https://raw.githubusercontent.com/marvin2019/residential-sub/main/output/residential-clash.yaml",
+    "singbox_json": "https://raw.githubusercontent.com/marvin2019/residential-sub/main/output/residential-singbox.json"
+  }
+}

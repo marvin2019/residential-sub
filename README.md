@@ -1,0 +1,67 @@
+# 🏠 统一住宅节点订阅 (Residential Subscription)
+
+> **所有住宅节点已合并到一个订阅地址**：严格家宽、移动家宽、疑似家宽统一入库，按可信档位排序，并在 Clash / sing-box 客户端内按住宅类型分组。
+> **支持不同类型**：VLESS (Reality/Vision) · VMess · Trojan · Shadowsocks · Hysteria2 · TUIC · AnyTLS 全协议，同一批节点同时提供 Base64 / Clash YAML / sing-box JSON 三种订阅格式。
+> **真实测活**：由 `sing-box v1.14.2` 内核逐节点建立真实代理隧道，验证出口 IP、下载吞吐与 TLS 证书，排除断流 / MITM / 高危节点。
+> **定时更新**：每天 **北京时间 08:13（UTC 00:13）** 自动更新一次，也可在 Actions 页面手动触发。
+
+---
+
+## ⭐ 统一住宅订阅地址（选一个适合你客户端的格式即可）
+
+以下三个链接来自**同一批合并后的住宅节点**（当前 `9` 个），节点顺序与数量完全一致：
+
+| 客户端 / 格式 | 节点数 | Raw 直链（官方） | CDN 直链（国内加速） |
+| :--- | :---: | :--- | :--- |
+| ⚡ **V2RayN / Shadowrocket / Stash（Base64）** | `9` | [residential.txt](https://raw.githubusercontent.com/marvin2019/residential-sub/main/output/residential.txt) | [CDN 直链](https://cdn.jsdelivr.net/gh/marvin2019/residential-sub@main/output/residential.txt) |
+| 🚀 **Clash / Mihomo（YAML）** | `9` | [residential-clash.yaml](https://raw.githubusercontent.com/marvin2019/residential-sub/main/output/residential-clash.yaml) | [CDN 直链](https://cdn.jsdelivr.net/gh/marvin2019/residential-sub@main/output/residential-clash.yaml) |
+| 📦 **sing-box（JSON）** | `9` | [residential-singbox.json](https://raw.githubusercontent.com/marvin2019/residential-sub/main/output/residential-singbox.json) | [CDN 直链](https://cdn.jsdelivr.net/gh/marvin2019/residential-sub@main/output/residential-singbox.json) |
+
+**客户端内住宅类型分组**（Clash / sing-box 已内置）：
+- `🏠 严格家宽`：ASN 白名单 / rDNS / 强家宽指纹命中的民用宽带
+- `📱 移动家宽`：ip-api 判定为移动网络的民用出口
+- `🔍 疑似家宽`：hosting=false 且 proxy=false 且具备弱阳性运营商信号的次级档位
+- `AUTO` / `PROXIES`：全部住宅节点自动测速与手动选择
+
+### 本轮住宅池统计（更新时间 `2026-12-24 12:04:37 UTC`）
+
+- 住宅类型：`🏠 严格家宽` 8 个 · `🔍 疑似家宽` 1 个
+- 协议分布：`vless` 5 · `shadowsocks` 3 · `trojan` 1
+- 地区 Top： 🇬🇧 英国 (United Kingdom) 2 · 🇯🇵 日本 (Japan) 2 · 🇺🇸 美国 (United States) 1 · 🇻🇳 越南 (Vietnam) 1 · 🇸🇬 新加坡 (Singapore) 1 · 🇹🇼 中国台湾 (Taiwan) 1 · 🇰🇷 韩国 (South Korea) 1
+
+> 机器可读摘要：[residential-summary.json](https://raw.githubusercontent.com/marvin2019/residential-sub/main/output/residential-summary.json) · 判定证据：[residential-audit.txt](https://raw.githubusercontent.com/marvin2019/residential-sub/main/output/residential-audit.txt)
+>
+> **关于家宽数量**：免费公开池里真正的住宅 IP 非常稀少，判定依据是 sing-box 实测穿透后的**真实出口 IP**（而非 URI 中可能是 CDN 反代的入口地址）。所有节点均经 ipapi.is 交叉核验、Scamalytics 风控分与链式双跳复测把关；`疑似家宽` 仅基于弱信号，可能混入小型 IDC。需要稳定且大量的真家宽请接入付费住宅代理上游。
+
+---
+
+## 📌 全量节点订阅（含数据中心/CDN，共 `3464` 个）
+
+| 客户端 / 格式 | Raw 直链 | CDN 直链 |
+| :--- | :--- | :--- |
+| V2RayN（Base64） | [v2ray.txt](https://raw.githubusercontent.com/marvin2019/residential-sub/main/output/v2ray.txt) | [CDN 直链](https://cdn.jsdelivr.net/gh/marvin2019/residential-sub@main/output/v2ray.txt) |
+| Clash（YAML） | [clash.yaml](https://raw.githubusercontent.com/marvin2019/residential-sub/main/output/clash.yaml) | [CDN 直链](https://cdn.jsdelivr.net/gh/marvin2019/residential-sub@main/output/clash.yaml) |
+| sing-box（JSON） | [singbox.json](https://raw.githubusercontent.com/marvin2019/residential-sub/main/output/singbox.json) | [CDN 直链](https://cdn.jsdelivr.net/gh/marvin2019/residential-sub@main/output/singbox.json) |
+
+默认聚焦统一住宅订阅，不展开按国家细分文件；如需按国家订阅可设置 `EXPORT_BY_COUNTRY=1` 开启。
+
+---
+
+## 🛠️ 运行机制与自定义
+
+1. **每日定时**：`.github/workflows/daily-update.yml` 每天 UTC 00:13（北京时间 08:13）执行，单轮约 25~45 分钟；支持 `workflow_dispatch` 手动运行。
+2. **抓源规模**：接入 57 个公开订阅源，单源失效自动跳过；全部测活失败时保留上一版订阅不清空。
+3. **测活流程**：端口预检 → sing-box 真实隧道 204 探测 → 出口 IP 穿透 → 限时下载测速（≥70KB/s）→ MITM 证书校验 → 住宅分类与风控复核。
+4. **可调环境变量**（在 workflow `env` 中配置）：
+   - `RES_INCLUDE_STRICT` / `RES_INCLUDE_MOBILE` / `RES_INCLUDE_SOFT`：是否把严格家宽 / 移动家宽 / 疑似家宽并入统一住宅订阅（默认全开 `1`）
+   - `RES_MIN_CONFIDENCE`：住宅入库最低置信度（默认 `50`）
+   - `MAX_RES_PER_IP`：同一出口 IP 最多保留节点数（默认 `3`）
+   - `NODE_SUFFIX`：节点名后缀（默认 `Residential`）
+   - `EXPORT_BY_COUNTRY`：是否额外生成按国家细分订阅（默认 `0` 关闭）
+   - `MAX_TEST_NODES`：单轮测活上限（默认 `14000`）
+
+---
+
+## 🙏 致谢
+
+基于 [cheshi888/freesub-v2](https://github.com/cheshi888/freesub-v2) 的测活与住宅甄选引擎优化，新增统一住宅合并订阅、客户端按类型分组、订阅摘要与每日定时调度。

@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""离线单元自测: 统一住宅订阅合并 + 三格式一致性 + 客户端类型分组。
+
+不依赖网络与 sing-box 内核, 可在本地或 CI 快速运行:
+    python scripts/test_residential_merge.py
+"""
+import os
+import sys
+import json
+import base64
+import shutil
+import tempfile
+import urllib.parse
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import main_v2 as mv
+import yaml
+
+FAIL = []
+
+
+def check(cond, msg):
+    if cond:
+        print(f"  [OK] {msg}")
+    else:
+        print(f"  [FAIL] {msg}")
+        FAIL.append(msg)
+
+
+def make_node(net_type, proto, cc, ip, idx, confidence):
+    ob = {
+        "type": proto,
+        "server": ip,
+        "server_port": 443 + idx,
+        "uuid": "b831381d-6324-4d53-ad4f-8cda48b30811",
+    }
+    if proto == "shadowsocks":
+        ob = {"type": "shadowsocks", "server": ip,
+              "server_port": 443 + idx, "method": "aes-256-gcm",
+              "password": "test-password"}
+    elif proto == "trojan":
+        ob = {"type": "trojan", "server": ip,
+              "server_port": 443 + idx, "password": "test-password"}
+    return {
+        "raw": f"{proto}://test@{ip}:{443 + idx}#Node{idx}",
+        "server": ip,
+        "port": 443 + idx,
+        "proto": proto,
+        "outbound": ob,
+        "country": cc,
+        "net_type": net_type,
+        "confidence": confidence,
+        "exit_ip": ip,
+        "asn": 12345,
+        "org": "Test ISP",
+        "isp": "Test ISP",
+        "latency_ms": 100 + idx,
+        "speed_bps": 5_000_000,
+        "mitm_risk": False,
+        "is_stalled": False,
+        "fraud_score": 5,
+    }
+
+
+def main():
+    tmp = tempfile.mkdtemp(prefix="res_merge_test_")
+    old = (mv.OUTPUT_DIR, mv.COUNTRY_DIR, mv.RESIDENTIAL_COUNTRY_DIR, mv.BASEDIR)
+    try:
+        mv.OUTPUT_DIR = os.path.join(tmp, "output")
+        mv.COUNTRY_DIR = os.path.join(mv.OUTPUT_DIR, "by-country")
+        mv.RESIDENTIAL_COUNTRY_DIR = os.path.join(mv.OUTPUT_DIR, "residential-by-country")
+        mv.BASEDIR = tmp
+        os.makedirs(mv.OUTPUT_DIR, exist_ok=True)
+        os.environ["GITHUB_REPOSITORY"] = "marvin2019/residential-sub"
+
+        print("=== 1) 构造三类住宅节点 + 机房节点, 验证合并与分组 ===")
+        residential = [
+            make_node("residential", "vless", "US", "16.8.9.3", 1, 82),
+            make_node("mobile", "trojan", "JP", "153.203.73.29", 2, 85),
+            make_node(mv.RESIDENTIAL_SOFT, "shadowsocks", "SG", "142.249.63.51", 3, 55),
+            make_node("residential", "vmess", "GB", "87.82.63.102", 4, 70),
+        ]
+        # 模拟 classify_and_export 的排序规则
+        residential.sort(key=lambda x: (mv.RES_TIER_ORDER.get(x["net_type"], 9),
+                                        x["latency_ms"]))
+        normal = [make_node("datacenter", "vless", "DE", "1.2.3.4", 5, 90)]
+        unique = residential + normal
+
+        total, res = mv.export_all(unique, residential, normal)
+        check(total == 5 and res == 4, f"导出数量正确: 全量 {total}, 统一住宅 {res}")
+
+        p_txt = os.path.join(mv.OUTPUT_DIR, "residential.txt")
+        p_clash = os.path.join(mv.OUTPUT_DIR, "residential-clash.yaml")
+        p_sb = os.path.join(mv.OUTPUT_DIR, "residential-singbox.json")
+        p_sum = os.path.join(mv.OUTPUT_DIR, "residential-summary.json")
+        for p in (p_txt, p_clash, p_sb, p_sum):
+            check(os.path.exists(p), f"文件已生成: {os.path.basename(p)}")
+
+        links = [x for x in base64.b64decode(open(p_txt, encoding="utf-8").read()).decode().splitlines() if x.strip()]
+        def link_name(uri):
+            if uri.startswith("vmess://"):
+                return json.loads(base64.b64decode(uri[8:]).decode())["ps"]
+            return urllib.parse.unquote(uri.split("#", 1)[1]) if "#" in uri else uri
+        names = [link_name(x) for x in links]
+        clash = yaml.safe_load(open(p_clash, encoding="utf-8"))
+        clash_names = [p["name"] for p in clash["proxies"]]
+        sb = json.load(open(p_sb, encoding="utf-8"))
+        sb_tags = [o["tag"] for o in sb["outbounds"] if o.get("type") in
+                   ("vless", "vmess", "trojan", "shadowsocks", "hysteria2", "tuic", "anytls", "ssh")]
+        check(len(links) == 4, f"Base64 住宅订阅节点数 = 4 (实际 {len(links)})")
+        check(clash_names == names, "Clash 与 Base64 节点顺序/名称完全一致")
+        check(sb_tags == names, "sing-box 与 Base64 节点顺序/名称完全一致")
+        check(all(" - " + mv.NODE_SUFFIX in n for n in names), "节点名使用可配置后缀")
+
+        def tier_of(name):
+            if "(移动家宽)" in name:
+                return "📱 移动家宽"
+            if "(疑似家宽)" in name:
+                return "🔍 疑似家宽"
+            if "(家宽)" in name:
+                return "🏠 严格家宽"
+            return "?"
+
+        tiers = [tier_of(n) for n in names]
+        check(tiers == ["🏠 严格家宽", "🏠 严格家宽", "📱 移动家宽", "🔍 疑似家宽"],
+              f"节点名标注住宅类型且按可信档位排序 ({tiers})")
+        expected_groups = {t: [n for n, x in zip(names, tiers) if x == t]
+                           for t in ("🏠 严格家宽", "📱 移动家宽", "🔍 疑似家宽")}
+        groups = {g["name"]: g.get("proxies", []) for g in clash["proxy-groups"]}
+        check(all(groups.get(t) == ns for t, ns in expected_groups.items()),
+              "Clash 按住宅类型分组正确")
+        check("🏠 严格家宽" in groups["PROXIES"] and "auto" in
+              [o["tag"] for o in sb["outbounds"]], "总入口包含类型分组与自动测速")
+        sg = {o["tag"]: o.get("outbounds", []) for o in sb["outbounds"]}
+        check(all(sg.get(t) == ns for t, ns in expected_groups.items()),
+              "sing-box 住宅类型分组正确")
+
+        summary = json.load(open(p_sum, encoding="utf-8"))
+        check(summary["total"] == 4 and summary["all_nodes_total"] == 5, "摘要总数正确")
+        check(summary["by_type"].get("residential") == 2 and
+              summary["by_type"].get("mobile") == 1 and
+              summary["by_type"].get(mv.RESIDENTIAL_SOFT) == 1, "摘要按住宅类型统计正确")
+        check(summary["by_protocol"].get("vless") == 1 and
+              summary["by_protocol"].get("shadowsocks") == 1, "摘要按协议统计正确")
+        check(summary["subscription"]["v2ray_base64"].endswith("/residential.txt"),
+              "摘要订阅地址正确")
+
+        print("=== 2) 验证 README 突出统一住宅订阅与每日定时 ===")
+        mv.update_readme(total, res)
+        readme = open(os.path.join(tmp, "README.md"), encoding="utf-8").read()
+        check("统一住宅订阅地址" in readme and "residential-clash.yaml" in readme,
+              "README 包含统一住宅订阅入口")
+        check("北京时间 08:13" in readme and "daily-update.yml" in readme,
+              "README 说明每日定时更新")
+        check("xiaohe" not in readme and "cheshi888/freesub-v2" in readme,
+              "README 去除上游署名并保留致谢")
+
+        print("=== 3) 验证住宅 0 命中时保留上一版订阅 ===")
+        before = open(p_txt, encoding="utf-8").read()
+        mv.export_all(normal, [], normal)
+        check(open(p_txt, encoding="utf-8").read() == before, "0 命中不清空上一版住宅订阅")
+
+    finally:
+        mv.OUTPUT_DIR, mv.COUNTRY_DIR, mv.RESIDENTIAL_COUNTRY_DIR, mv.BASEDIR = old
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    print("=" * 60)
+    if FAIL:
+        print(f"测试失败: {len(FAIL)} 项")
+        sys.exit(1)
+    print("全部离线测试通过 ✓")
+
+
+if __name__ == "__main__":
+    main()

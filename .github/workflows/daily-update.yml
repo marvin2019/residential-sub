@@ -1,0 +1,82 @@
+name: Daily Residential Subscription Update
+
+on:
+  schedule:
+    # 每天 UTC 00:13 (北京时间 08:13) 更新一次; 避开整点拥堵
+    - cron: '13 0 * * *'
+  workflow_dispatch: # 支持在 Actions 页面手动触发
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    # 单轮实测 25~45 分钟, 120 分钟上限留足余量
+    timeout-minutes: 120
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+          cache-dependency-path: scripts/requirements.txt
+
+      - name: Install Dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Run Real-Prober & Unified Residential Merge
+        run: python scripts/main_v2.py
+        env:
+          PYTHONUNBUFFERED: '1'
+          # 所有住宅类型合并进同一订阅 (严格家宽 + 移动家宽 + 疑似家宽)
+          RES_INCLUDE_STRICT: '1'
+          RES_INCLUDE_MOBILE: '1'
+          RES_INCLUDE_SOFT: '1'
+          RES_MIN_CONFIDENCE: '50'
+          MAX_RES_PER_IP: '3'
+          NODE_SUFFIX: 'Residential'
+          EXPORT_BY_COUNTRY: '0'
+
+      - name: Offline Merge Consistency Test (gate)
+        run: python scripts/test_residential_merge.py
+        env:
+          PYTHONUNBUFFERED: '1'
+
+      - name: Parser & Residential Classifier Health Check
+        continue-on-error: true
+        run: |
+          python scripts/test_parsers.py
+          python scripts/test_residential.py
+        env:
+          PYTHONUNBUFFERED: '1'
+
+      - name: Commit and Push Results
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A output/ README.md
+          if git diff --staged --quiet; then
+            echo "本轮无节点变动。"
+          else
+            git commit -m "Daily Update: $(date -u '+%Y-%m-%d %H:%M:%S') UTC"
+            git push
+          fi
+
+      - name: Purge jsDelivr CDN
+        if: success()
+        run: |
+          REPO="${GITHUB_REPOSITORY}"
+          for f in residential.txt residential-clash.yaml residential-singbox.json \
+                   residential-summary.json residential-audit.txt \
+                   v2ray.txt clash.yaml singbox.json README.md; do
+            if [ "$f" = "README.md" ]; then
+              curl -s -o /dev/null "https://purge.jsdelivr.net/gh/${REPO}@main/${f}" || true
+            else
+              curl -s -o /dev/null "https://purge.jsdelivr.net/gh/${REPO}@main/output/${f}" || true
+            fi
+          done
+          echo "[+] jsDelivr CDN purge done"

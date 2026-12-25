@@ -10,13 +10,13 @@
 
 ## ⭐ 统一住宅订阅地址（选一个适合你客户端的格式即可）
 
-以下三个链接来自**同一批合并后的住宅节点**（当前 `7` 个），节点顺序与数量完全一致：
+以下三个链接来自**同一批合并后的住宅节点**（当前 `6` 个），节点顺序与数量完全一致：
 
 | 客户端 / 格式 | 节点数 | Raw 直链（官方） | CDN 直链（国内加速） |
 | :--- | :---: | :--- | :--- |
-| ⚡ **V2RayN / Shadowrocket / Stash（Base64）** | `7` | [residential.txt](https://raw.githubusercontent.com/marvin2019/residential-sub/main/residential.txt) | [CDN 直链](https://cdn.jsdelivr.net/gh/marvin2019/residential-sub@main/residential.txt) |
-| 🚀 **Clash / Mihomo（YAML）** | `7` | [residential-clash.yaml](https://raw.githubusercontent.com/marvin2019/residential-sub/main/residential-clash.yaml) | [CDN 直链](https://cdn.jsdelivr.net/gh/marvin2019/residential-sub@main/residential-clash.yaml) |
-| 📦 **sing-box（JSON）** | `7` | [residential-singbox.json](https://raw.githubusercontent.com/marvin2019/residential-sub/main/residential-singbox.json) | [CDN 直链](https://cdn.jsdelivr.net/gh/marvin2019/residential-sub@main/residential-singbox.json) |
+| ⚡ **V2RayN / Shadowrocket / Stash（Base64）** | `6` | [residential.txt](https://raw.githubusercontent.com/marvin2019/residential-sub/main/residential.txt) | [CDN 直链](https://cdn.jsdelivr.net/gh/marvin2019/residential-sub@main/residential.txt) |
+| 🚀 **Clash / Mihomo（YAML）** | `6` | [residential-clash.yaml](https://raw.githubusercontent.com/marvin2019/residential-sub/main/residential-clash.yaml) | [CDN 直链](https://cdn.jsdelivr.net/gh/marvin2019/residential-sub@main/residential-clash.yaml) |
+| 📦 **sing-box（JSON）** | `6` | [residential-singbox.json](https://raw.githubusercontent.com/marvin2019/residential-sub/main/residential-singbox.json) | [CDN 直链](https://cdn.jsdelivr.net/gh/marvin2019/residential-sub@main/residential-singbox.json) |
 
 **客户端内住宅类型分组**（Clash / sing-box 已内置）：
 - `🏠 严格家宽`：ASN 白名单 / rDNS / 强家宽指纹命中的民用宽带
@@ -27,11 +27,11 @@
 > **Clash 订阅自带去广告**：在 `rules:` 末尾内嵌 [ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) 的 `UnBan` 白名单 + `BanAD` 广告拦截 + `BanProgramAD` 应用净化共 1630 条规则（离线内置，导入即用，无需额外订阅去广告规则或外链 rule-provider），最后以 `MATCH,PROXIES` 兜底。可用 `CLASH_ADBLOCK=0` 关闭。
 > **适配 iOS Stash**：内置 `dns`（国内 DNS 223.5.5.5/119.29.29.29 + Fake-IP）、`ipv6: false`（避免蜂窝 IPv6 绕过代理）、LAN 直连规则与 `mixed-port`，健康检查地址采用国内 DNS 不污染的端点；如仍超时可在 Stash 覆写中关闭「自动测速」直接手动选节点。
 
-### 本轮住宅池统计（更新时间 `2026-12-24 13:00:32 UTC`）
+### 本轮住宅池统计（更新时间 `2026-12-25 06:23:21 UTC`）
 
-- 住宅类型：`🏠 严格家宽` 7 个
-- 协议分布：`vless` 3 · `shadowsocks` 3 · `trojan` 1
-- 地区 Top： 🇺🇸 美国 (United States) 2 · 🇬🇧 英国 (United Kingdom) 1 · 🇯🇵 日本 (Japan) 1 · 🇸🇬 新加坡 (Singapore) 1 · 🇻🇳 越南 (Vietnam) 1 · 🇹🇼 中国台湾 (Taiwan) 1
+- 住宅类型：`🏠 严格家宽` 6 个
+- 协议分布：`shadowsocks` 3 · `vless` 2 · `trojan` 1
+- 地区 Top： 🇺🇸 美国 (United States) 1 · 🇸🇬 新加坡 (Singapore) 1 · 🇬🇧 英国 (United Kingdom) 1 · 🇹🇼 中国台湾 (Taiwan) 1 · 🇻🇳 越南 (Vietnam) 1 · 🇯🇵 日本 (Japan) 1
 
 > 机器可读摘要：[residential-summary.json](https://raw.githubusercontent.com/marvin2019/residential-sub/main/output/residential-summary.json) · 判定证据：[residential-audit.txt](https://raw.githubusercontent.com/marvin2019/residential-sub/main/output/residential-audit.txt)
 >
@@ -54,11 +54,9 @@
 
 ---
 
-## 📶 联通 / 移动 Wi-Fi 专线订阅（Cloudflare 443 + TLS + WebSocket）
+## 📶 联通 / 移动 Wi-Fi 专线订阅（Cloudflare + WebSocket）
 
-> **分层诊断结论**：联通 Wi-Fi 下 TCP 三次握手到 Cloudflare 边缘能成功，但代理 CONNECT / WS Upgrade 阶段超时。原因是非标准端口（`2052` 明文 WS、`8443`）上的 HTTP Upgrade / 代理握手被静默丢包，且原 `8443` 的 4 个 VMess 节点后端已失效（实测返回 `404`）。节点本身在清白网络下实测正常（2052 出口德国住宅 IP）。
->
-> **修正方案**：本订阅改为**标准 `443` 端口 + TLS + WebSocket** 形态（与普通 HTTPS 流量完全一致），从 43794 个原始节点中筛出 1931 个 Cloudflare 443 TLS WS 候选 → 798 组去重 → 27 组 TLS/WS `101` 握手通过 → 5 个真实隧道出网验证通过，VLESS / VMess / Trojan 三种协议均覆盖，证书有效。Clash 版内嵌 ACL4SSR 去广告与 Stash 适配 DNS。联通 / 移动网络下请优先导入这一组（此为补充快照，上方主订阅每日自动更新）。
+> 实测联通 Wi-Fi 会阻断 Reality / 裸 TCP / Shadowsocks / Trojan / Hysteria2，且**仅放行 Cloudflare 入口的 WebSocket 节点**（同为非 Cloudflare 的 WS 也超时；Cloudflare 的 VLESS/VMess + WS 实测 `259~304ms` 稳定可用）。此订阅只保留 Cloudflare 入口 + WebSocket 传输的 9 个节点（前 6 个经联通 Wi-Fi 亲测可用），Clash 版内嵌 ACL4SSR 去广告与 Stash 适配 DNS。联通 / 移动网络下请优先导入这一组（此为补充快照，上方主订阅每日自动更新）。
 
 | 客户端 / 格式 | Raw 直链 | CDN 直链 |
 | :--- | :--- | :--- |

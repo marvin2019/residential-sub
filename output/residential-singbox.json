@@ -4,37 +4,8 @@
   },
   "outbounds": [
     {
-      "type": "vless",
+      "type": "shadowsocks",
       "tag": "🇺🇸 美国 (United States) 01 (家宽) - Residential",
-      "server": "16.8.9.3",
-      "server_port": 443,
-      "uuid": "9e447387-9824-4e06-8ae9-f4d8c8bd9fe7",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "addons.mozilla.org",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "nYxRHXyZIZaZrKJvXPLGgN1tk2Xdjq7C9mFHMAIUTXQ",
-          "short_id": "0b65f810089fdb11"
-        }
-      }
-    },
-    {
-      "type": "shadowsocks",
-      "tag": "🇬🇧 英国 (United Kingdom) 02 (家宽) - Residential",
-      "server": "87.82.61.108",
-      "server_port": 19999,
-      "method": "aes-256-gcm",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    },
-    {
-      "type": "shadowsocks",
-      "tag": "🇺🇸 美国 (United States) 03 (家宽) - Residential",
       "server": "16.8.9.3",
       "server_port": 8443,
       "method": "aes-256-gcm",
@@ -42,28 +13,7 @@
     },
     {
       "type": "vless",
-      "tag": "🇯🇵 日本 (Japan) 04 (家宽) - Residential",
-      "server": "116.206.93.33",
-      "server_port": 443,
-      "uuid": "6860a77e-bade-46f9-a014-07a9d5403e1f",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.apple.com",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "QoCCSRIMj631OMBMek7rWkL8MiZgHbhzjqwVObkLPwI",
-          "short_id": "9b395e284c122848"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇸🇬 新加坡 (Singapore) 05 (家宽) - Residential",
+      "tag": "🇸🇬 新加坡 (Singapore) 02 (家宽) - Residential",
       "server": "142.249.63.51",
       "server_port": 443,
       "uuid": "e627a516-1933-4eb0-aab9-8bc5083ddc7c",
@@ -73,7 +23,7 @@
         "server_name": "www.apple.com",
         "utls": {
           "enabled": true,
-          "fingerprint": "chrome"
+          "fingerprint": "firefox"
         },
         "reality": {
           "enabled": true,
@@ -84,15 +34,15 @@
     },
     {
       "type": "shadowsocks",
-      "tag": "🇻🇳 越南 (Vietnam) 06 (家宽) - Residential",
-      "server": "123.31.38.177",
+      "tag": "🇬🇧 英国 (United Kingdom) 03 (家宽) - Residential",
+      "server": "87.82.61.108",
       "server_port": 19999,
       "method": "aes-256-gcm",
       "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     },
     {
       "type": "trojan",
-      "tag": "🇹🇼 中国台湾 (Taiwan) 07 (家宽) - Residential",
+      "tag": "🇹🇼 中国台湾 (Taiwan) 04 (家宽) - Residential",
       "server": "iikk.j7qe.47mb.a.rros.cc",
       "server_port": 9444,
       "password": "V9uirQlKS-ZRd4jw9MbQI9HsMQbyeMo4VHWtfXIj6sk",
@@ -103,18 +53,46 @@
       }
     },
     {
+      "type": "shadowsocks",
+      "tag": "🇻🇳 越南 (Vietnam) 05 (家宽) - Residential",
+      "server": "123.31.38.177",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    },
+    {
+      "type": "vless",
+      "tag": "🇯🇵 日本 (Japan) 06 (家宽) - Residential",
+      "server": "216.144.233.50",
+      "server_port": 23103,
+      "uuid": "1b777abb-e104-408e-b2a0-db3a38f433e4",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.bing.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "8DXCULqdASe-VnpQUvrlqiHUg6O272H0Xj3NUxmk1Qw",
+          "short_id": "68fe8b46be07cec2"
+        }
+      }
+    },
+    {
       "type": "selector",
       "tag": "select",
       "outbounds": [
         "auto",
         "🏠 严格家宽",
         "🇺🇸 美国 (United States) 01 (家宽) - Residential",
-        "🇬🇧 英国 (United Kingdom) 02 (家宽) - Residential",
-        "🇺🇸 美国 (United States) 03 (家宽) - Residential",
-        "🇯🇵 日本 (Japan) 04 (家宽) - Residential",
-        "🇸🇬 新加坡 (Singapore) 05 (家宽) - Residential",
-        "🇻🇳 越南 (Vietnam) 06 (家宽) - Residential",
-        "🇹🇼 中国台湾 (Taiwan) 07 (家宽) - Residential"
+        "🇸🇬 新加坡 (Singapore) 02 (家宽) - Residential",
+        "🇬🇧 英国 (United Kingdom) 03 (家宽) - Residential",
+        "🇹🇼 中国台湾 (Taiwan) 04 (家宽) - Residential",
+        "🇻🇳 越南 (Vietnam) 05 (家宽) - Residential",
+        "🇯🇵 日本 (Japan) 06 (家宽) - Residential"
       ]
     },
     {
@@ -122,12 +100,11 @@
       "tag": "auto",
       "outbounds": [
         "🇺🇸 美国 (United States) 01 (家宽) - Residential",
-        "🇬🇧 英国 (United Kingdom) 02 (家宽) - Residential",
-        "🇺🇸 美国 (United States) 03 (家宽) - Residential",
-        "🇯🇵 日本 (Japan) 04 (家宽) - Residential",
-        "🇸🇬 新加坡 (Singapore) 05 (家宽) - Residential",
-        "🇻🇳 越南 (Vietnam) 06 (家宽) - Residential",
-        "🇹🇼 中国台湾 (Taiwan) 07 (家宽) - Residential"
+        "🇸🇬 新加坡 (Singapore) 02 (家宽) - Residential",
+        "🇬🇧 英国 (United Kingdom) 03 (家宽) - Residential",
+        "🇹🇼 中国台湾 (Taiwan) 04 (家宽) - Residential",
+        "🇻🇳 越南 (Vietnam) 05 (家宽) - Residential",
+        "🇯🇵 日本 (Japan) 06 (家宽) - Residential"
       ],
       "url": "https://www.gstatic.com/generate_204"
     },
@@ -136,12 +113,11 @@
       "tag": "🏠 严格家宽",
       "outbounds": [
         "🇺🇸 美国 (United States) 01 (家宽) - Residential",
-        "🇬🇧 英国 (United Kingdom) 02 (家宽) - Residential",
-        "🇺🇸 美国 (United States) 03 (家宽) - Residential",
-        "🇯🇵 日本 (Japan) 04 (家宽) - Residential",
-        "🇸🇬 新加坡 (Singapore) 05 (家宽) - Residential",
-        "🇻🇳 越南 (Vietnam) 06 (家宽) - Residential",
-        "🇹🇼 中国台湾 (Taiwan) 07 (家宽) - Residential"
+        "🇸🇬 新加坡 (Singapore) 02 (家宽) - Residential",
+        "🇬🇧 英国 (United Kingdom) 03 (家宽) - Residential",
+        "🇹🇼 中国台湾 (Taiwan) 04 (家宽) - Residential",
+        "🇻🇳 越南 (Vietnam) 05 (家宽) - Residential",
+        "🇯🇵 日本 (Japan) 06 (家宽) - Residential"
       ]
     },
     {

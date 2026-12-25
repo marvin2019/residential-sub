@@ -7,45 +7,12 @@ log-level: info
 proxies:
 - name: 🇺🇸 美国 (United States) 01 (家宽) - Residential
   server: 16.8.9.3
-  port: 443
-  udp: true
-  type: vless
-  uuid: 9e447387-9824-4e06-8ae9-f4d8c8bd9fe7
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: nYxRHXyZIZaZrKJvXPLGgN1tk2Xdjq7C9mFHMAIUTXQ
-    short-id: 0b65f810089fdb11
-  servername: addons.mozilla.org
-  client-fingerprint: chrome
-- name: 🇬🇧 英国 (United Kingdom) 02 (家宽) - Residential
-  server: 87.82.61.108
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇺🇸 美国 (United States) 03 (家宽) - Residential
-  server: 16.8.9.3
   port: 8443
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: m13uRzJs5YfZXFkaPTuxYdI8Ee+4nvvg
-- name: 🇯🇵 日本 (Japan) 04 (家宽) - Residential
-  server: 116.206.93.33
-  port: 443
-  udp: true
-  type: vless
-  uuid: 6860a77e-bade-46f9-a014-07a9d5403e1f
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: QoCCSRIMj631OMBMek7rWkL8MiZgHbhzjqwVObkLPwI
-    short-id: 9b395e284c122848
-  servername: www.apple.com
-  client-fingerprint: chrome
-- name: 🇸🇬 新加坡 (Singapore) 05 (家宽) - Residential
+- name: 🇸🇬 新加坡 (Singapore) 02 (家宽) - Residential
   server: 142.249.63.51
   port: 443
   udp: true
@@ -57,15 +24,15 @@ proxies:
     public-key: 0D-2QEVYRsETU6kMLm5O89Y01P8hiXqCaaOGxvzyeD4
     short-id: 75f8e8aa8cebf3d9
   servername: www.apple.com
-  client-fingerprint: chrome
-- name: 🇻🇳 越南 (Vietnam) 06 (家宽) - Residential
-  server: 123.31.38.177
+  client-fingerprint: firefox
+- name: 🇬🇧 英国 (United Kingdom) 03 (家宽) - Residential
+  server: 87.82.61.108
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇹🇼 中国台湾 (Taiwan) 07 (家宽) - Residential
+- name: 🇹🇼 中国台湾 (Taiwan) 04 (家宽) - Residential
   server: iikk.j7qe.47mb.a.rros.cc
   port: 9444
   udp: true
@@ -73,6 +40,26 @@ proxies:
   password: V9uirQlKS-ZRd4jw9MbQI9HsMQbyeMo4VHWtfXIj6sk
   sni: iikk.j7qe.47mb.a.rros.cc
   skip-cert-verify: true
+- name: 🇻🇳 越南 (Vietnam) 05 (家宽) - Residential
+  server: 123.31.38.177
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇯🇵 日本 (Japan) 06 (家宽) - Residential
+  server: 216.144.233.50
+  port: 23103
+  udp: true
+  type: vless
+  uuid: 1b777abb-e104-408e-b2a0-db3a38f433e4
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 8DXCULqdASe-VnpQUvrlqiHUg6O272H0Xj3NUxmk1Qw
+    short-id: 68fe8b46be07cec2
+  servername: www.bing.com
+  client-fingerprint: chrome
 proxy-groups:
 - name: PROXIES
   type: select
@@ -80,34 +67,31 @@ proxy-groups:
   - AUTO
   - 🏠 严格家宽
   - 🇺🇸 美国 (United States) 01 (家宽) - Residential
-  - 🇬🇧 英国 (United Kingdom) 02 (家宽) - Residential
-  - 🇺🇸 美国 (United States) 03 (家宽) - Residential
-  - 🇯🇵 日本 (Japan) 04 (家宽) - Residential
-  - 🇸🇬 新加坡 (Singapore) 05 (家宽) - Residential
-  - 🇻🇳 越南 (Vietnam) 06 (家宽) - Residential
-  - 🇹🇼 中国台湾 (Taiwan) 07 (家宽) - Residential
+  - 🇸🇬 新加坡 (Singapore) 02 (家宽) - Residential
+  - 🇬🇧 英国 (United Kingdom) 03 (家宽) - Residential
+  - 🇹🇼 中国台湾 (Taiwan) 04 (家宽) - Residential
+  - 🇻🇳 越南 (Vietnam) 05 (家宽) - Residential
+  - 🇯🇵 日本 (Japan) 06 (家宽) - Residential
 - name: AUTO
   type: url-test
   url: https://www.apple.com/library/test/success.html
   interval: 300
   proxies:
   - 🇺🇸 美国 (United States) 01 (家宽) - Residential
-  - 🇬🇧 英国 (United Kingdom) 02 (家宽) - Residential
-  - 🇺🇸 美国 (United States) 03 (家宽) - Residential
-  - 🇯🇵 日本 (Japan) 04 (家宽) - Residential
-  - 🇸🇬 新加坡 (Singapore) 05 (家宽) - Residential
-  - 🇻🇳 越南 (Vietnam) 06 (家宽) - Residential
-  - 🇹🇼 中国台湾 (Taiwan) 07 (家宽) - Residential
+  - 🇸🇬 新加坡 (Singapore) 02 (家宽) - Residential
+  - 🇬🇧 英国 (United Kingdom) 03 (家宽) - Residential
+  - 🇹🇼 中国台湾 (Taiwan) 04 (家宽) - Residential
+  - 🇻🇳 越南 (Vietnam) 05 (家宽) - Residential
+  - 🇯🇵 日本 (Japan) 06 (家宽) - Residential
 - name: 🏠 严格家宽
   type: select
   proxies:
   - 🇺🇸 美国 (United States) 01 (家宽) - Residential
-  - 🇬🇧 英国 (United Kingdom) 02 (家宽) - Residential
-  - 🇺🇸 美国 (United States) 03 (家宽) - Residential
-  - 🇯🇵 日本 (Japan) 04 (家宽) - Residential
-  - 🇸🇬 新加坡 (Singapore) 05 (家宽) - Residential
-  - 🇻🇳 越南 (Vietnam) 06 (家宽) - Residential
-  - 🇹🇼 中国台湾 (Taiwan) 07 (家宽) - Residential
+  - 🇸🇬 新加坡 (Singapore) 02 (家宽) - Residential
+  - 🇬🇧 英国 (United Kingdom) 03 (家宽) - Residential
+  - 🇹🇼 中国台湾 (Taiwan) 04 (家宽) - Residential
+  - 🇻🇳 越南 (Vietnam) 05 (家宽) - Residential
+  - 🇯🇵 日本 (Japan) 06 (家宽) - Residential
 rules:
 - DOMAIN-SUFFIX,local,DIRECT
 - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve

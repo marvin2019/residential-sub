@@ -1,22 +1,23 @@
 # VPNGate 高纯净家宽 IP 情报
-# 生成时间: 2026-12-25T05:50:52.181830+00:00
+# 生成时间: 2026-12-26T05:43:38.912930+00:00
 # 来源: VPNGate 志愿者 VPN 中继 (http://www.vpngate.net/api/iphone/)
 # 注意: 这些是 OpenVPN/L2TP 端点 IP, 非代理订阅节点; 用途 = ASN 白名单回填 + 人工备查
 # 判定标准: 与主池严格家宽同一套 classify_network_type (仅 residential 入选)
-# 本轮验证通过: 15 个
+# 本轮验证通过: 16 个
 #
-71.28.37.107  US  AS7029  DSL Pool - Dahlonega  conf=70
-2.50.168.139  AE  AS5384  Etisalat  conf=82
-121.131.206.225  KR  AS4766  Korea Telecom  conf=82
-222.111.230.9  KR  AS4766  Korea Telecom  conf=82
-222.105.213.28  KR  AS4766  Korea Telecom  conf=82
-126.200.176.161  JP  AS17676  SOFTBANK Corp  conf=82
-183.99.25.231  KR  AS4766  Korea Telecom  conf=82
-121.128.143.221  KR  AS4766  Korea Telecom  conf=82
-180.53.88.29  JP  AS4713  Open Computer Network  conf=82
-59.31.179.213  KR  AS4766  Kornet  conf=82
-119.192.49.188  KR  AS4766  Korea Telecom  conf=82
-114.199.51.176  KR  AS9781  Green Cable Television Station  conf=70
-121.174.4.94  KR  AS4766  Kornet  conf=82
-118.38.91.66  KR  AS4766  Korea Telecom  conf=82
-218.228.233.73  JP  AS17511  K-Opticom Corporation  conf=82
+60.99.101.110  JP  AS17676  Japan Nation-wide Network of Softbank Corp.  conf=82
+220.218.41.108  JP  AS17506  Japan Network Information Center  conf=60
+60.103.48.50  JP  AS17676  Japan Nation-wide Network of Softbank Corp.  conf=82
+122.132.7.212  JP  AS2518  BIGLOBE  conf=82
+14.42.117.133  KR  AS4766  Kornet  conf=82
+153.217.160.85  JP  AS4713  Open Computer Network  conf=82
+121.181.155.35  KR  AS4766  Korea Telecom  conf=82
+121.129.61.138  KR  AS4766  Korea Telecom  conf=82
+183.80.218.11  VN  AS18403  Vietnam Internet Network Information Center  conf=82
+183.80.218.11  VN  AS18403  Vietnam Internet Network Information Center  conf=82
+150.246.239.234  JP  AS2527  Sony Network Communications Inc.  conf=60
+183.80.218.11  VN  AS18403  Vietnam Internet Network Information Center  conf=82
+183.80.218.11  VN  AS18403  Vietnam Internet Network Information Center  conf=82
+183.80.218.11  VN  AS18403  Vietnam Internet Network Information Center  conf=82
+183.80.218.11  VN  AS18403  Vietnam Internet Network Information Center  conf=82
+183.81.1.160  VN  AS18403  Vietnam Internet Network Information Center  conf=82

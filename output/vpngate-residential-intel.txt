@@ -1,29 +1,23 @@
 # VPNGate 高纯净家宽 IP 情报
-# 生成时间: 2026-12-28T06:10:14.702529+00:00
+# 生成时间: 2026-12-29T06:58:19.804096+00:00
 # 来源: VPNGate 志愿者 VPN 中继 (http://www.vpngate.net/api/iphone/)
 # 注意: 这些是 OpenVPN/L2TP 端点 IP, 非代理订阅节点; 用途 = ASN 白名单回填 + 人工备查
 # 判定标准: 与主池严格家宽同一套 classify_network_type (仅 residential 入选)
-# 本轮验证通过: 22 个
+# 本轮验证通过: 16 个
 #
+135.135.212.212  US  AS4181  TDS TELECOM  conf=60
+101.142.68.112  JP  AS17511  K-Opticom Corporation  conf=82
 121.102.145.28  JP  AS2497  Internet Initiative Japan Inc.  conf=82
-126.124.246.43  JP  AS17676  SOFTBANK Corp  conf=82
-133.218.182.132  JP  AS2497  Rikei Corporation  conf=82
-223.134.126.236  JP  AS2527  So-net Entertainment Corporation  conf=70
-61.76.11.83  KR  AS4766  Kornet  conf=82
-133.218.38.202  JP  AS2497  Rikei Corporation  conf=82
-126.59.94.17  JP  AS17676  SOFTBANK Corp  conf=82
+27.130.190.29  TH  AS133481  Triple T Broadband Public Company Limited  conf=70
+221.29.9.12  JP  AS17676  Japan Nation-wide Network of Softbank Corp.  conf=82
+118.222.200.243  KR  AS9318  broadNnet  conf=82
+126.57.190.139  JP  AS17676  SOFTBANK Corp  conf=82
+180.183.154.195  TH  AS138524  Advanced Wireless Network Company Limited  conf=60
 60.96.219.14  JP  AS17676  Japan Nation-wide Network of Softbank Corp.  conf=82
-115.91.247.100  KR  AS3786  LG Uplus  conf=82
-126.108.81.140  JP  AS17676  SOFTBANK Corp  conf=82
-121.113.49.35  JP  AS4713  NTT Communications Corporation  conf=82
-27.130.186.50  TH  AS133481  Triple T Broadband Public Company Limited  conf=70
-153.180.74.157  JP  AS4713  Open Computer Network  conf=82
-153.180.74.157  JP  AS4713  Open Computer Network  conf=82
-218.154.111.237  KR  AS4766  Kornet  conf=82
-1.52.150.145  VN  AS18403  FPTDYNAMICIP  conf=82
-113.158.224.228  JP  AS2516  KDDI  conf=82
-27.130.193.217  TH  AS133481  Triple T Broadband Public Company Limited  conf=70
-126.15.26.142  JP  AS17676  SOFTBANK Corp  conf=82
-218.110.245.248  JP  AS2527  Sony Communication Network Corporation  conf=60
-153.170.49.78  JP  AS4713  Open Computer Network  conf=82
-126.103.147.43  JP  AS17676  SOFTBANK Corp  conf=82
+119.195.245.195  KR  AS4766  Sudogwonseobubonbu  conf=82
+131.213.90.186  JP  AS2527  Sony Network Communications Inc.  conf=60
+27.130.170.176  TH  AS133481  Triple T Broadband Public Company Limited  conf=70
+125.101.93.66  JP  AS17506  UCOM Corporation  conf=60
+220.126.82.49  KR  AS4766  Kornet  conf=82
+58.230.85.253  KR  AS9318  broadNnet  conf=82
+114.170.118.252  JP  AS4713  Open Computer Network  conf=82

@@ -1,23 +1,22 @@
 # VPNGate 高纯净家宽 IP 情报
-# 生成时间: 2026-12-29T06:58:19.804096+00:00
+# 生成时间: 2026-12-30T06:07:18.003697+00:00
 # 来源: VPNGate 志愿者 VPN 中继 (http://www.vpngate.net/api/iphone/)
 # 注意: 这些是 OpenVPN/L2TP 端点 IP, 非代理订阅节点; 用途 = ASN 白名单回填 + 人工备查
 # 判定标准: 与主池严格家宽同一套 classify_network_type (仅 residential 入选)
-# 本轮验证通过: 16 个
+# 本轮验证通过: 15 个
 #
-135.135.212.212  US  AS4181  TDS TELECOM  conf=60
-101.142.68.112  JP  AS17511  K-Opticom Corporation  conf=82
-121.102.145.28  JP  AS2497  Internet Initiative Japan Inc.  conf=82
-27.130.190.29  TH  AS133481  Triple T Broadband Public Company Limited  conf=70
-221.29.9.12  JP  AS17676  Japan Nation-wide Network of Softbank Corp.  conf=82
-118.222.200.243  KR  AS9318  broadNnet  conf=82
-126.57.190.139  JP  AS17676  SOFTBANK Corp  conf=82
-180.183.154.195  TH  AS138524  Advanced Wireless Network Company Limited  conf=60
-60.96.219.14  JP  AS17676  Japan Nation-wide Network of Softbank Corp.  conf=82
-119.195.245.195  KR  AS4766  Sudogwonseobubonbu  conf=82
-131.213.90.186  JP  AS2527  Sony Network Communications Inc.  conf=60
-27.130.170.176  TH  AS133481  Triple T Broadband Public Company Limited  conf=70
+50.53.241.118  US  AS20055  Ziply Fiber  conf=70
+100.10.78.138  US  AS701  Verizon Business  conf=82
+59.136.199.164  JP  AS2516  KDDI  conf=82
+1.55.207.213  VN  AS18403  Vietnam Internet Network Information Center  conf=82
+126.129.163.110  JP  AS17676  SOFTBANK Corp  conf=82
+220.124.16.160  KR  AS4766  Kornet  conf=82
+222.109.32.160  KR  AS4766  Korea Telecom  conf=82
+122.132.22.60  JP  AS2518  BIGLOBE  conf=82
+14.48.81.237  KR  AS4766  Jeonnambonbujang  conf=82
 125.101.93.66  JP  AS17506  UCOM Corporation  conf=60
-220.126.82.49  KR  AS4766  Kornet  conf=82
-58.230.85.253  KR  AS9318  broadNnet  conf=82
-114.170.118.252  JP  AS4713  Open Computer Network  conf=82
+59.135.172.223  JP  AS2516  KDDI  conf=82
+14.33.143.153  KR  AS4766  Kornet  conf=82
+126.131.77.25  JP  AS17676  SOFTBANK Corp  conf=82
+42.146.120.125  JP  AS9824  JCOM Co., Ltd  conf=70
+59.138.8.190  JP  AS2516  KDDI  conf=82

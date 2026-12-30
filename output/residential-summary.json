@@ -1,18 +1,21 @@
 {
-  "updated_at": "2026-12-29 07:31:13 UTC",
+  "updated_at": "2026-12-30 06:32:26 UTC",
   "repo": "marvin2019/residential-sub",
-  "total": 3,
+  "total": 6,
   "all_nodes_total": 50,
   "by_type": {
-    "residential": 2,
+    "residential": 5,
     "mobile": 1
   },
   "by_protocol": {
-    "vless": 2,
+    "vless": 4,
+    "vmess": 1,
     "shadowsocks": 1
   },
   "by_country": {
-    "JP": 1,
+    "JP": 2,
+    "HK": 1,
+    "SG": 1,
     "GB": 1,
     "PL": 1
   },

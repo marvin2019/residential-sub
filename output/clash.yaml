@@ -5,20 +5,7 @@ allow-lan: true
 mode: rule
 log-level: info
 proxies:
-- name: 🇯🇵 日本 (Japan) 01 (家宽) - Residential
-  server: 116.206.93.33
-  port: 443
-  udp: true
-  type: vless
-  uuid: 6860a77e-bade-46f9-a014-07a9d5403e1f
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: QoCCSRIMj631OMBMek7rWkL8MiZgHbhzjqwVObkLPwI
-    short-id: 9b395e284c122848
-  servername: www.apple.com
-  client-fingerprint: chrome
-- name: 🇭🇰 中国香港 (Hong Kong) 02 (家宽) - Residential
+- name: 🇭🇰 中国香港 (Hong Kong) 01 (家宽) - Residential
   server: 42.200.230.114
   port: 443
   udp: true
@@ -31,6 +18,19 @@ proxies:
     short-id: f3d8f175622f37
   servername: fastcdn.hoyoverse.com
   client-fingerprint: ios
+- name: 🇯🇵 日本 (Japan) 02 (家宽) - Residential
+  server: 116.206.93.33
+  port: 443
+  udp: true
+  type: vless
+  uuid: 6860a77e-bade-46f9-a014-07a9d5403e1f
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: QoCCSRIMj631OMBMek7rWkL8MiZgHbhzjqwVObkLPwI
+    short-id: 9b395e284c122848
+  servername: www.apple.com
+  client-fingerprint: safari
 - name: 🇸🇬 新加坡 (Singapore) 03 (家宽) - Residential
   server: 142.249.63.51
   port: 443
@@ -44,136 +44,113 @@ proxies:
     short-id: 75f8e8aa8cebf3d9
   servername: www.apple.com
   client-fingerprint: chrome
-- name: 🇯🇵 日本 (Japan) 04 (家宽) - Residential
-  server: 126.25.69.241
-  port: 2082
-  udp: true
-  type: vmess
-  uuid: 3b819471-cb38-41a8-ad11-81325bc16ee3
-  alterId: 0
-  cipher: auto
-  network: ws
-  ws-opts:
-    path: /3b819471-cb38-41a8-ad11-81325bc16ee3-vm
-- name: 🇬🇧 英国 (United Kingdom) 05 (家宽) - Residential
+- name: 🇬🇧 英国 (United Kingdom) 04 (家宽) - Residential
   server: 87.82.61.108
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇺🇸 美国 (United States) 06 - Residential
-  server: 173.244.56.9
-  port: 443
-  udp: true
-  type: ss
-  cipher: aes-128-gcm
-  password: shadowsocks
-- name: 🇺🇸 美国 (United States) 07 - Residential
-  server: 173.244.56.6
-  port: 443
-  udp: true
-  type: ss
-  cipher: aes-128-gcm
-  password: shadowsocks
-- name: 🇺🇸 美国 (United States) 08 - Residential
-  server: 23.238.110.6
-  port: 443
-  udp: true
-  type: vless
-  uuid: 052ff513-0ecd-42cd-b724-190fb42c67b4
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: 1_CSS7nA3U8kSSv58ByLZ00QiWviEabgHdH6KpjwBTs
-    short-id: b53f8b8c
-  servername: apple.com
-  client-fingerprint: firefox
-- name: 🇺🇸 美国 (United States) 09 - Residential
-  server: 195.123.240.202
-  port: 443
-  udp: true
-  type: vless
-  uuid: 4bd9a50d-204f-4df6-a8a8-120f4c4d0e61
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: aHhylDmJKn--tWe46ToBKG37oQcAIkK1LEqMUv271ls
-    short-id: b62a206e928f79e5
-  servername: www.ubuntu.com
-  client-fingerprint: chrome
-- name: 🇺🇸 美国 (United States) 10 - Residential
-  server: 38.145.220.193
-  port: 443
-  udp: true
-  type: vless
-  uuid: 07a4351f-f5c8-4739-b70a-f76c08c9c9a0
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: vVI2d7f6Kor_qq5G9dj9Mgl3uzN0aN9EVndPbP3y5GY
-    short-id: 446efed1ff571486
-  servername: www.cloudflare.com
-  client-fingerprint: chrome
-- name: 🇺🇸 美国 (United States) 11 - Residential
-  server: 54.148.89.32
-  port: 443
-  udp: true
-  type: vless
-  uuid: 535dc4e2-6a46-423e-9dd8-256fbd31d1c6
-  tls: true
-  servername: aws27-a0b2.ir-learn.com
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /Cpanel/Api/Logs/key=qy790m4udxr3zizd2jr4b3wit3n2cvwa7oqpyvn4a43sojmxeggxy1s1m0x1si60
-- name: 🇺🇸 美国 (United States) 12 - Residential
-  server: 140.174.60.5
-  port: 443
-  udp: true
-  type: vless
-  uuid: 1fc77a9a-def5-4dd1-8700-d588f630190a
-  tls: true
-  reality-opts:
-    public-key: yDDYTYtkbUzQX8ednwVfTzTr82b4ZyAumHxXO9rHRRI
-    short-id: 203a26ad1f416a64
-  servername: www.cloudflare.com
-  client-fingerprint: chrome
-- name: 🇺🇸 美国 (United States) 13 - Residential
-  server: 67.220.73.247
+- name: 🇺🇸 美国 (United States) 05 - Residential
+  server: 108.181.133.138
   port: 443
   udp: true
   type: ss
   cipher: chacha20-ietf-poly1305
-  password: DGjtV63aPW3E
-- name: 🇺🇸 美国 (United States) 14 - Residential
-  server: 193.42.38.158
+  password: H12pAAJYL
+- name: 🇺🇸 美国 (United States) 06 - Residential
+  server: 38.107.232.36
+  port: 80
+  udp: true
+  type: vless
+  uuid: 18cf8db1-9f86-43f7-baa0-382efb7f2dfa
+  network: ws
+  ws-opts:
+    path: /vless/
+- name: 🇺🇸 美国 (United States) 07 - Residential
+  server: 5.161.16.83
   port: 443
   udp: true
   type: vless
-  uuid: 224e5387-a8b9-43e1-b3ae-eef73fe1945c
-  flow: xtls-rprx-vision
+  uuid: d2147855-9cea-445e-9e04-16e29f5cdbdb
   tls: true
   reality-opts:
-    public-key: 9v1RU3Tryalm3GfYhAVUZYrX1o6PPdoorUAzz0Nvigs
-    short-id: 2bbf564be527e2ca
-  servername: www.ubuntu.com
-  client-fingerprint: chrome
-- name: 🇵🇱 波兰 (Poland) 15 (移动家宽) - Residential
-  server: 91.108.249.147
-  port: 8080
+    public-key: LnZaCOjY8aYSxSHKUiXzZ7gOZPbl4QqDFsJ9KELcQC4
+    short-id: bec997b2f7
+  servername: www.oracle.com
+  client-fingerprint: firefox
+- name: 🇺🇸 美国 (United States) 08 - Residential
+  server: 15.204.247.244
+  port: 443
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: pKEW8JPByTVTLtM
+- name: 🇺🇸 美国 (United States) 09 - Residential
+  server: 5.161.29.23
+  port: 443
   udp: true
   type: vless
-  uuid: 62042f4d-edda-48f7-9988-6e4e99c2ee2b
+  uuid: cdb5ab76-8610-45d9-b22d-dbb351e2b135
   flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: rK1-GO3M7h-87QfV7vTL8RrlyAH9YJbYQgAx-czi-gs
-    short-id: 4cc13b9ea2272f0e
-  servername: igra.njservice.ru
+    public-key: IYPQm99cxRVVB_mrSBDHwfcuuCLBN0VtBmVf7Ad8Gjk
+    short-id: f79125b987dc2e81
+  servername: www.python.org
+  client-fingerprint: firefox
+- name: 🇺🇸 美国 (United States) 10 - Residential
+  server: 154.40.137.87
+  port: 443
+  udp: true
+  type: vless
+  uuid: 48b0e993-c3a4-4f7e-a771-36c64095fb0e
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 6f45-R8BVMbqU6BUjTTw-edUuD-Ec3IFVu9jlL-f-ng
+    short-id: 93923204863bd5bd
+  servername: www.apple.com
+  client-fingerprint: safari
+- name: 🇨🇦 加拿大 (Canada) 11 - Residential
+  server: 66.70.179.198
+  port: 2053
+  udp: true
+  type: vless
+  uuid: 05d8f66a-f739-4a4d-9ce3-d769b8f8ec93
+  tls: true
+  reality-opts:
+    public-key: M4KMy1H25lBtgDaONRFg-p9bdDieF8a_8EruTljF5yU
+    short-id: d9706edfd06bbdd1
+  servername: www.google.com
   client-fingerprint: chrome
-- name: 🇺🇸 美国 (United States) 16 - Residential
+- name: 🇨🇦 加拿大 (Canada) 12 - Residential
+  server: 3.97.54.16
+  port: 443
+  udp: true
+  type: vless
+  uuid: f08dd7d5-13d4-4bfa-9796-248feb4d1796
+  tls: true
+  servername: aws21-d83b.ir-learn.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /Cpanel/Api/Logs/key=42hmzzz2v1kyfm8bfyhl8vmo8g4969y3upt3qkqvxzbv7lots91lap980apo24b2
+- name: 🇺🇸 美国 (United States) 13 - Residential
+  server: aws25-1c33.ir-learn.com
+  port: 443
+  udp: true
+  type: vless
+  uuid: a3a26b69-84b3-4355-af99-64962794f5e3
+  tls: true
+  servername: aws25-1c33.ir-learn.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /Cpanel/Api/Logs/key=k8cw23t17jcly5pszjw7f1uf073k8cvpihnbfbxftsvaludehjobffxeuqnebd9s
+- name: 🇺🇸 美国 (United States) 14 - Residential
   server: 74.208.55.79
   port: 2053
   udp: true
@@ -185,46 +162,35 @@ proxies:
     short-id: 792f4a18f25a3fdb
   servername: www.apple.com
   client-fingerprint: chrome
+- name: 🇺🇸 美国 (United States) 15 - Residential
+  server: 108.181.9.202
+  port: 443
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: G5p6ww4o67HB
+- name: 🇹🇼 中国台湾 (Taiwan) 16 (家宽) - Residential
+  server: ercefigyhlynzpzaax.ffssslsonline.buzz
+  port: 443
+  udp: true
+  type: vless
+  uuid: 6fd67056-b936-4e7c-bf43-fc4b69c965d8
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: zgkTzXOw0NXuaQVKrsWDyMf63cnJ8vuXSctDRDWIYxg
+    short-id: 586d97f1697041
+  servername: fastcdn.hoyoverse.com
+  client-fingerprint: ios
 - name: 🇺🇸 美国 (United States) 17 - Residential
-  server: 23.157.40.70
+  server: 16.216.65.131
   port: 8443
   udp: true
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: adfstat.yandex.ru
-  client-fingerprint: random
+  type: hysteria2
+  password: 2EeD-bWmZtzgHNfxBnUGWwwBOhPym0NjGkYVqOn8dvEIuTy6
+  sni: 'off'
+  skip-cert-verify: true
 - name: 🇺🇸 美国 (United States) 18 - Residential
-  server: 79.110.54.6
-  port: 8443
-  udp: true
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: adfstat.yandex.ru
-  client-fingerprint: random
-- name: 🇺🇸 美国 (United States) 19 - Residential
-  server: 107.158.254.10
-  port: 8443
-  udp: true
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: adfstat.yandex.ru
-  client-fingerprint: random
-- name: 🇺🇸 美国 (United States) 20 - Residential
   server: 38.107.226.172
   port: 8443
   udp: true
@@ -237,7 +203,13 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   servername: adfstat.yandex.ru
   client-fingerprint: random
-- name: 🇺🇸 美国 (United States) 21 - Residential
+- name: 🇬🇧 英国 (United Kingdom) 19 - Residential
+  server: 57.129.131.200
+  port: 4443
+  udp: true
+  type: vless
+  uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
+- name: 🇺🇸 美国 (United States) 20 - Residential
   server: 67.220.95.49
   port: 8443
   udp: true
@@ -250,28 +222,7 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   servername: adfstat.yandex.ru
   client-fingerprint: random
-- name: 🇯🇵 日本 (Japan) 22 - Residential
-  server: 129.225.181.46
-  port: 8443
-  udp: true
-  type: hysteria2
-  password: oracle_hy2_pass_2026
-  sni: 'off'
-  skip-cert-verify: true
-- name: 🇺🇸 美国 (United States) 23 - Residential
-  server: 142.214.215.218
-  port: 8443
-  udp: true
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: adfstat.yandex.ru
-  client-fingerprint: random
-- name: 🇺🇸 美国 (United States) 24 - Residential
+- name: 🇺🇸 美国 (United States) 21 - Residential
   server: 38.107.226.5
   port: 8443
   udp: true
@@ -284,8 +235,8 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   servername: adfstat.yandex.ru
   client-fingerprint: chrome
-- name: 🇺🇸 美国 (United States) 25 - Residential
-  server: 209.133.221.242
+- name: 🇺🇸 美国 (United States) 22 - Residential
+  server: 216.106.178.169
   port: 8443
   udp: true
   type: vless
@@ -297,52 +248,7 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   servername: adfstat.yandex.ru
   client-fingerprint: random
-- name: 🇺🇸 美国 (United States) 26 - Residential
-  server: 66.163.125.120
-  port: 8443
-  udp: true
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: adfstat.yandex.ru
-  client-fingerprint: random
-- name: 🇺🇸 美国 (United States) 27 - Residential
-  server: 79.110.53.169
-  port: 8080
-  udp: true
-  type: ss
-  cipher: rc4-md5
-  password: 14fFPrbezE3HDZzsMOr6
-- name: 🇨🇦 加拿大 (Canada) 28 - Residential
-  server: 148.113.196.75
-  port: 8443
-  udp: true
-  type: vless
-  uuid: 08f96221-9b7b-4e6f-8ffe-aee8b9c9b504
-  tls: true
-  servername: ov-canada1.09vpn.com
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /vless/
-- name: 🇺🇸 美国 (United States) 29 - Residential
-  server: 138.199.42.68
-  port: 8080
-  udp: true
-  type: ss
-  cipher: rc4-md5
-  password: 14fFPrbezE3HDZzsMOr6
-- name: 🇬🇧 英国 (United Kingdom) 30 - Residential
-  server: 57.129.131.200
-  port: 4443
-  udp: true
-  type: vless
-  uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
-- name: 🇳🇱 荷兰 (Netherlands) 31 - Residential
+- name: 🇳🇱 荷兰 (Netherlands) 23 - Residential
   server: 147.45.149.88
   port: 8443
   udp: true
@@ -352,37 +258,59 @@ proxies:
   skip-cert-verify: false
   obfs: salamander
   obfs-password: SalamanderNL2026
-- name: 🇪🇸 西班牙 (Spain) 32 - Residential
-  server: 212.227.235.66
-  port: 2053
+- name: 🇺🇸 美国 (United States) 24 - Residential
+  server: 142.214.215.218
+  port: 8443
   udp: true
   type: vless
-  uuid: 6d93b47d-0731-4d7c-b9fe-6936dc0a7f52
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: vXr6yPHRK6IKYGTf5sKTBAbdQg3OJWeDFemYUFYXlTU
-    short-id: 385366c80310403d
-  servername: www.apple.com
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: adfstat.yandex.ru
+  client-fingerprint: random
+- name: 🇺🇸 美国 (United States) 25 - Residential
+  server: 152.233.5.178
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: adfstat.yandex.ru
   client-fingerprint: chrome
-- name: 🇨🇦 加拿大 (Canada) 33 - Residential
-  server: 137.184.174.93
-  port: 8080
+- name: 🇺🇸 美国 (United States) 26 - Residential
+  server: 67.219.151.14
+  port: 8443
   udp: true
-  type: ss
-  cipher: rc4-md5
-  password: 14fFPrbezE3HDZzsMOr6
-- name: 🇯🇵 日本 (Japan) 34 - Residential
-  server: 161.33.20.255
-  port: 8880
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: adfstat.yandex.ru
+  client-fingerprint: firefox
+- name: 🇺🇸 美国 (United States) 27 - Residential
+  server: 79.110.54.6
+  port: 8443
   udp: true
-  type: vmess
-  uuid: e0856508-d693-450a-a099-455091dc4f25
-  alterId: 0
-  cipher: auto
-  network: ws
-  ws-opts:
-    path: /e0856508-d693-450a-a099-455091dc4f25-vm
-- name: 🇩🇪 德国 (Germany) 35 - Residential
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: adfstat.yandex.ru
+  client-fingerprint: random
+- name: 🇩🇪 德国 (Germany) 28 - Residential
   server: 89.163.239.238
   port: 2053
   udp: true
@@ -394,16 +322,103 @@ proxies:
     short-id: 2fa414c6dd1189db
   servername: www.apple.com
   client-fingerprint: chrome
-- name: 🇩🇪 德国 (Germany) 36 - Residential
-  server: 91.107.169.224
-  port: 80
+- name: 🇫🇷 法国 (France) 29 - Residential
+  server: 172.99.189.190
+  port: 8443
   udp: true
-  type: vmess
-  uuid: 014f8bf6-9221-4f99-838f-4c16ca90334f
-  alterId: 0
-  cipher: auto
-  network: httpupgrade
-- name: 🇫🇷 法国 (France) 37 - Residential
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: adfstat.yandex.ru
+  client-fingerprint: random
+- name: 🇫🇷 法国 (France) 30 - Residential
+  server: 172.99.189.110
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: adfstat.yandex.ru
+  client-fingerprint: firefox
+- name: 🇺🇸 美国 (United States) 31 - Residential
+  server: 138.199.42.68
+  port: 8080
+  udp: true
+  type: ss
+  cipher: rc4-md5
+  password: 14fFPrbezE3HDZzsMOr6
+- name: 🇨🇦 加拿大 (Canada) 32 - Residential
+  server: 138.197.141.58
+  port: 8080
+  udp: true
+  type: ss
+  cipher: rc4-md5
+  password: 14fFPrbezE3HDZzsMOr6
+- name: 🇺🇸 美国 (United States) 33 - Residential
+  server: 107.155.57.11
+  port: 8080
+  udp: true
+  type: ss
+  cipher: rc4-md5
+  password: 14fFPrbezE3HDZzsMOr6
+- name: 🇺🇸 美国 (United States) 34 - Residential
+  server: 98.98.79.198
+  port: 8080
+  udp: true
+  type: ss
+  cipher: rc4-md5
+  password: 14fFPrbezE3HDZzsMOr6
+- name: 🇺🇸 美国 (United States) 35 - Residential
+  server: 107.151.182.197
+  port: 8080
+  udp: true
+  type: ss
+  cipher: rc4-md5
+  password: 14fFPrbezE3HDZzsMOr6
+- name: 🇺🇸 美国 (United States) 36 - Residential
+  server: 107.151.182.253
+  port: 8080
+  udp: true
+  type: ss
+  cipher: rc4-md5
+  password: 14fFPrbezE3HDZzsMOr6
+- name: 🇺🇸 美国 (United States) 37 - Residential
+  server: 79.110.54.250
+  port: 8080
+  udp: true
+  type: ss
+  cipher: rc4-md5
+  password: 14fFPrbezE3HDZzsMOr6
+- name: 🇺🇸 美国 (United States) 38 - Residential
+  server: 79.110.53.169
+  port: 8080
+  udp: true
+  type: ss
+  cipher: rc4-md5
+  password: 14fFPrbezE3HDZzsMOr6
+- name: 🇳🇱 荷兰 (Netherlands) 39 - Residential
+  server: leviko-nl6222.shopingggg.ir
+  port: 8080
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+- name: 🇳🇱 荷兰 (Netherlands) 40 - Residential
+  server: 82.38.31.46
+  port: 8080
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+- name: 🇫🇷 法国 (France) 41 - Residential
   server: 54.37.136.194
   port: 2053
   udp: true
@@ -415,208 +430,207 @@ proxies:
     short-id: c11f8da39d01266b
   servername: www.apple.com
   client-fingerprint: chrome
-- name: 🇳🇱 荷兰 (Netherlands) 38 - Residential
-  server: 82.38.31.39
-  port: 8080
+- name: 🇩🇪 德国 (Germany) 42 - Residential
+  server: 91.107.169.224
+  port: 80
   udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: oZIoA69Q8yhcQV8ka3Pa3A
-- name: 🇳🇱 荷兰 (Netherlands) 39 - Residential
-  server: 82.38.31.217
-  port: 8080
+  type: vmess
+  uuid: 014f8bf6-9221-4f99-838f-4c16ca90334f
+  alterId: 0
+  cipher: auto
+  network: httpupgrade
+- name: 🇩🇪 德国 (Germany) 43 - Residential
+  server: 91.107.247.173
+  port: 2083
   udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-- name: 🇳🇱 荷兰 (Netherlands) 40 - Residential
-  server: 82.38.31.183
-  port: 8080
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-- name: 🇳🇱 荷兰 (Netherlands) 41 - Residential
-  server: 82.38.31.189
-  port: 8080
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-- name: 🇳🇱 荷兰 (Netherlands) 42 - Residential
-  server: 193.29.139.132
-  port: 8080
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-- name: 🇸🇬 新加坡 (Singapore) 43 - Residential
-  server: 86.38.247.109
-  port: 2087
-  udp: true
-  type: trojan
-  password: sshs8_6481354771
-  sni: ul-singapore1.09vpn.com
+  type: vless
+  uuid: c05d3961-78e2-4f9a-c80b-700b2d297d7d
+  tls: true
+  servername: sino.bestsellers1.site
   skip-cert-verify: false
-- name: 🇬🇧 英国 (United Kingdom) 44 - Residential
-  server: 146.70.61.37
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /
+- name: 🇨🇦 加拿大 (Canada) 44 - Residential
+  server: 137.184.174.93
   port: 8080
   udp: true
   type: ss
   cipher: rc4-md5
   password: 14fFPrbezE3HDZzsMOr6
-- name: 🇳🇱 荷兰 (Netherlands) 45 - Residential
-  server: 82.38.31.48
+- name: 🇺🇸 美国 (United States) 45 - Residential
+  server: 107.155.57.51
   port: 8080
   udp: true
   type: ss
-  cipher: chacha20-ietf-poly1305
-  password: oZIoA69Q8yhcQV8ka3Pa3A
-- name: 🇳🇱 荷兰 (Netherlands) 46 - Residential
-  server: 193.29.139.234
-  port: 8080
+  cipher: rc4-md5
+  password: 14fFPrbezE3HDZzsMOr6
+- name: 🇪🇸 西班牙 (Spain) 46 - Residential
+  server: 212.227.235.66
+  port: 2053
   udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: 4a2rfixophdjffa8KVA4Aa
-- name: 🇺🇸 美国 (United States) 47 - Residential
-  server: 167.88.61.95
+  type: vless
+  uuid: 6d93b47d-0731-4d7c-b9fe-6936dc0a7f52
+  tls: true
+  reality-opts:
+    public-key: vXr6yPHRK6IKYGTf5sKTBAbdQg3OJWeDFemYUFYXlTU
+    short-id: 385366c80310403d
+  servername: www.apple.com
+  client-fingerprint: chrome
+- name: 🇻🇳 越南 (Vietnam) 47 (家宽) - Residential
+  server: 123.31.38.177
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇺🇸 美国 (United States) 48 - Residential
-  server: 172.252.128.45
-  port: 19999
+- name: 🇫🇮 芬兰 (Finland) 48 - Residential
+  server: s.vnexjet.ir
+  port: 9443
   udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇺🇸 美国 (United States) 49 - Residential
-  server: 167.88.61.143
-  port: 19999
+  type: vless
+  uuid: VnexVpn
+  tls: true
+  servername: s.vnexjet.ir
+  skip-cert-verify: false
+  client-fingerprint: chrome
+- name: 🇭🇰 中国香港 (Hong Kong) 49 (家宽) - Residential
+  server: 103.225.22.54
+  port: 56780
   udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇺🇸 美国 (United States) 50 - Residential
-  server: 169.197.142.136
-  port: 19999
+  type: vmess
+  uuid: 17e42a50-debe-461d-91ea-0fca3b99fb9f
+  alterId: 0
+  cipher: auto
+  network: ws
+  ws-opts:
+    path: /17e42a50-debe-461d-91ea-0fca3b99fb9f-vm
+    headers:
+      Host: www.bing.com
+- name: 🇯🇵 日本 (Japan) 50 (家宽) - Residential
+  server: 126.25.69.241
+  port: 2082
   udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  type: vmess
+  uuid: 3b819471-cb38-41a8-ad11-81325bc16ee3
+  alterId: 0
+  cipher: auto
+  network: ws
+  ws-opts:
+    path: /3b819471-cb38-41a8-ad11-81325bc16ee3-vm
+    headers:
+      Host: www.bing.com
 proxy-groups:
 - name: PROXIES
   type: select
   proxies:
   - AUTO
-  - 🇯🇵 日本 (Japan) 01 (家宽) - Residential
-  - 🇭🇰 中国香港 (Hong Kong) 02 (家宽) - Residential
+  - 🇭🇰 中国香港 (Hong Kong) 01 (家宽) - Residential
+  - 🇯🇵 日本 (Japan) 02 (家宽) - Residential
   - 🇸🇬 新加坡 (Singapore) 03 (家宽) - Residential
-  - 🇯🇵 日本 (Japan) 04 (家宽) - Residential
-  - 🇬🇧 英国 (United Kingdom) 05 (家宽) - Residential
+  - 🇬🇧 英国 (United Kingdom) 04 (家宽) - Residential
+  - 🇺🇸 美国 (United States) 05 - Residential
   - 🇺🇸 美国 (United States) 06 - Residential
   - 🇺🇸 美国 (United States) 07 - Residential
   - 🇺🇸 美国 (United States) 08 - Residential
   - 🇺🇸 美国 (United States) 09 - Residential
   - 🇺🇸 美国 (United States) 10 - Residential
-  - 🇺🇸 美国 (United States) 11 - Residential
-  - 🇺🇸 美国 (United States) 12 - Residential
+  - 🇨🇦 加拿大 (Canada) 11 - Residential
+  - 🇨🇦 加拿大 (Canada) 12 - Residential
   - 🇺🇸 美国 (United States) 13 - Residential
   - 🇺🇸 美国 (United States) 14 - Residential
-  - 🇵🇱 波兰 (Poland) 15 (移动家宽) - Residential
-  - 🇺🇸 美国 (United States) 16 - Residential
+  - 🇺🇸 美国 (United States) 15 - Residential
+  - 🇹🇼 中国台湾 (Taiwan) 16 (家宽) - Residential
   - 🇺🇸 美国 (United States) 17 - Residential
   - 🇺🇸 美国 (United States) 18 - Residential
-  - 🇺🇸 美国 (United States) 19 - Residential
+  - 🇬🇧 英国 (United Kingdom) 19 - Residential
   - 🇺🇸 美国 (United States) 20 - Residential
   - 🇺🇸 美国 (United States) 21 - Residential
-  - 🇯🇵 日本 (Japan) 22 - Residential
-  - 🇺🇸 美国 (United States) 23 - Residential
+  - 🇺🇸 美国 (United States) 22 - Residential
+  - 🇳🇱 荷兰 (Netherlands) 23 - Residential
   - 🇺🇸 美国 (United States) 24 - Residential
   - 🇺🇸 美国 (United States) 25 - Residential
   - 🇺🇸 美国 (United States) 26 - Residential
   - 🇺🇸 美国 (United States) 27 - Residential
-  - 🇨🇦 加拿大 (Canada) 28 - Residential
-  - 🇺🇸 美国 (United States) 29 - Residential
-  - 🇬🇧 英国 (United Kingdom) 30 - Residential
-  - 🇳🇱 荷兰 (Netherlands) 31 - Residential
-  - 🇪🇸 西班牙 (Spain) 32 - Residential
-  - 🇨🇦 加拿大 (Canada) 33 - Residential
-  - 🇯🇵 日本 (Japan) 34 - Residential
-  - 🇩🇪 德国 (Germany) 35 - Residential
-  - 🇩🇪 德国 (Germany) 36 - Residential
-  - 🇫🇷 法国 (France) 37 - Residential
-  - 🇳🇱 荷兰 (Netherlands) 38 - Residential
+  - 🇩🇪 德国 (Germany) 28 - Residential
+  - 🇫🇷 法国 (France) 29 - Residential
+  - 🇫🇷 法国 (France) 30 - Residential
+  - 🇺🇸 美国 (United States) 31 - Residential
+  - 🇨🇦 加拿大 (Canada) 32 - Residential
+  - 🇺🇸 美国 (United States) 33 - Residential
+  - 🇺🇸 美国 (United States) 34 - Residential
+  - 🇺🇸 美国 (United States) 35 - Residential
+  - 🇺🇸 美国 (United States) 36 - Residential
+  - 🇺🇸 美国 (United States) 37 - Residential
+  - 🇺🇸 美国 (United States) 38 - Residential
   - 🇳🇱 荷兰 (Netherlands) 39 - Residential
   - 🇳🇱 荷兰 (Netherlands) 40 - Residential
-  - 🇳🇱 荷兰 (Netherlands) 41 - Residential
-  - 🇳🇱 荷兰 (Netherlands) 42 - Residential
-  - 🇸🇬 新加坡 (Singapore) 43 - Residential
-  - 🇬🇧 英国 (United Kingdom) 44 - Residential
-  - 🇳🇱 荷兰 (Netherlands) 45 - Residential
-  - 🇳🇱 荷兰 (Netherlands) 46 - Residential
-  - 🇺🇸 美国 (United States) 47 - Residential
-  - 🇺🇸 美国 (United States) 48 - Residential
-  - 🇺🇸 美国 (United States) 49 - Residential
-  - 🇺🇸 美国 (United States) 50 - Residential
+  - 🇫🇷 法国 (France) 41 - Residential
+  - 🇩🇪 德国 (Germany) 42 - Residential
+  - 🇩🇪 德国 (Germany) 43 - Residential
+  - 🇨🇦 加拿大 (Canada) 44 - Residential
+  - 🇺🇸 美国 (United States) 45 - Residential
+  - 🇪🇸 西班牙 (Spain) 46 - Residential
+  - 🇻🇳 越南 (Vietnam) 47 (家宽) - Residential
+  - 🇫🇮 芬兰 (Finland) 48 - Residential
+  - 🇭🇰 中国香港 (Hong Kong) 49 (家宽) - Residential
+  - 🇯🇵 日本 (Japan) 50 (家宽) - Residential
 - name: AUTO
   type: url-test
   url: https://www.apple.com/library/test/success.html
   interval: 300
   proxies:
-  - 🇯🇵 日本 (Japan) 01 (家宽) - Residential
-  - 🇭🇰 中国香港 (Hong Kong) 02 (家宽) - Residential
+  - 🇭🇰 中国香港 (Hong Kong) 01 (家宽) - Residential
+  - 🇯🇵 日本 (Japan) 02 (家宽) - Residential
   - 🇸🇬 新加坡 (Singapore) 03 (家宽) - Residential
-  - 🇯🇵 日本 (Japan) 04 (家宽) - Residential
-  - 🇬🇧 英国 (United Kingdom) 05 (家宽) - Residential
+  - 🇬🇧 英国 (United Kingdom) 04 (家宽) - Residential
+  - 🇺🇸 美国 (United States) 05 - Residential
   - 🇺🇸 美国 (United States) 06 - Residential
   - 🇺🇸 美国 (United States) 07 - Residential
   - 🇺🇸 美国 (United States) 08 - Residential
   - 🇺🇸 美国 (United States) 09 - Residential
   - 🇺🇸 美国 (United States) 10 - Residential
-  - 🇺🇸 美国 (United States) 11 - Residential
-  - 🇺🇸 美国 (United States) 12 - Residential
+  - 🇨🇦 加拿大 (Canada) 11 - Residential
+  - 🇨🇦 加拿大 (Canada) 12 - Residential
   - 🇺🇸 美国 (United States) 13 - Residential
   - 🇺🇸 美国 (United States) 14 - Residential
-  - 🇵🇱 波兰 (Poland) 15 (移动家宽) - Residential
-  - 🇺🇸 美国 (United States) 16 - Residential
+  - 🇺🇸 美国 (United States) 15 - Residential
+  - 🇹🇼 中国台湾 (Taiwan) 16 (家宽) - Residential
   - 🇺🇸 美国 (United States) 17 - Residential
   - 🇺🇸 美国 (United States) 18 - Residential
-  - 🇺🇸 美国 (United States) 19 - Residential
+  - 🇬🇧 英国 (United Kingdom) 19 - Residential
   - 🇺🇸 美国 (United States) 20 - Residential
   - 🇺🇸 美国 (United States) 21 - Residential
-  - 🇯🇵 日本 (Japan) 22 - Residential
-  - 🇺🇸 美国 (United States) 23 - Residential
+  - 🇺🇸 美国 (United States) 22 - Residential
+  - 🇳🇱 荷兰 (Netherlands) 23 - Residential
   - 🇺🇸 美国 (United States) 24 - Residential
   - 🇺🇸 美国 (United States) 25 - Residential
   - 🇺🇸 美国 (United States) 26 - Residential
   - 🇺🇸 美国 (United States) 27 - Residential
-  - 🇨🇦 加拿大 (Canada) 28 - Residential
-  - 🇺🇸 美国 (United States) 29 - Residential
-  - 🇬🇧 英国 (United Kingdom) 30 - Residential
-  - 🇳🇱 荷兰 (Netherlands) 31 - Residential
-  - 🇪🇸 西班牙 (Spain) 32 - Residential
-  - 🇨🇦 加拿大 (Canada) 33 - Residential
-  - 🇯🇵 日本 (Japan) 34 - Residential
-  - 🇩🇪 德国 (Germany) 35 - Residential
-  - 🇩🇪 德国 (Germany) 36 - Residential
-  - 🇫🇷 法国 (France) 37 - Residential
-  - 🇳🇱 荷兰 (Netherlands) 38 - Residential
+  - 🇩🇪 德国 (Germany) 28 - Residential
+  - 🇫🇷 法国 (France) 29 - Residential
+  - 🇫🇷 法国 (France) 30 - Residential
+  - 🇺🇸 美国 (United States) 31 - Residential
+  - 🇨🇦 加拿大 (Canada) 32 - Residential
+  - 🇺🇸 美国 (United States) 33 - Residential
+  - 🇺🇸 美国 (United States) 34 - Residential
+  - 🇺🇸 美国 (United States) 35 - Residential
+  - 🇺🇸 美国 (United States) 36 - Residential
+  - 🇺🇸 美国 (United States) 37 - Residential
+  - 🇺🇸 美国 (United States) 38 - Residential
   - 🇳🇱 荷兰 (Netherlands) 39 - Residential
   - 🇳🇱 荷兰 (Netherlands) 40 - Residential
-  - 🇳🇱 荷兰 (Netherlands) 41 - Residential
-  - 🇳🇱 荷兰 (Netherlands) 42 - Residential
-  - 🇸🇬 新加坡 (Singapore) 43 - Residential
-  - 🇬🇧 英国 (United Kingdom) 44 - Residential
-  - 🇳🇱 荷兰 (Netherlands) 45 - Residential
-  - 🇳🇱 荷兰 (Netherlands) 46 - Residential
-  - 🇺🇸 美国 (United States) 47 - Residential
-  - 🇺🇸 美国 (United States) 48 - Residential
-  - 🇺🇸 美国 (United States) 49 - Residential
-  - 🇺🇸 美国 (United States) 50 - Residential
+  - 🇫🇷 法国 (France) 41 - Residential
+  - 🇩🇪 德国 (Germany) 42 - Residential
+  - 🇩🇪 德国 (Germany) 43 - Residential
+  - 🇨🇦 加拿大 (Canada) 44 - Residential
+  - 🇺🇸 美国 (United States) 45 - Residential
+  - 🇪🇸 西班牙 (Spain) 46 - Residential
+  - 🇻🇳 越南 (Vietnam) 47 (家宽) - Residential
+  - 🇫🇮 芬兰 (Finland) 48 - Residential
+  - 🇭🇰 中国香港 (Hong Kong) 49 (家宽) - Residential
+  - 🇯🇵 日本 (Japan) 50 (家宽) - Residential
 rules:
 - DOMAIN-SUFFIX,local,DIRECT
 - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve

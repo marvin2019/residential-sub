@@ -5,7 +5,49 @@
   "outbounds": [
     {
       "type": "vless",
-      "tag": "🇭🇰 中国香港 (Hong Kong) 01 (家宽) - Residential",
+      "tag": "🇹🇼 中国台湾 (Taiwan) 01 (家宽) - Residential",
+      "server": "154.9.247.40",
+      "server_port": 443,
+      "uuid": "3963f2bd-4aea-4461-b8e5-d485c76de9ce",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.cloudflare.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "5m097eI1NG5Dp1moupuIcsLaBKUJt9EQfk_nW0Qn51I",
+          "short_id": "67e88077ab331caa"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇭🇰 中国香港 (Hong Kong) 02 (家宽) - Residential",
+      "server": "209.9.201.184",
+      "server_port": 443,
+      "uuid": "6fd67056-b936-4e7c-bf43-fc4b69c965d8",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "fastcdn.hoyoverse.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "ios"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "k3nlGRWkGBxBsj97xuUU2n50Z2tcSpwVwp343h-6f3A",
+          "short_id": "e9d638b375f67e5b"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇭🇰 中国香港 (Hong Kong) 03 (家宽) - Residential",
       "server": "42.200.230.114",
       "server_port": 443,
       "uuid": "6fd67056-b936-4e7c-bf43-fc4b69c965d8",
@@ -25,8 +67,16 @@
       }
     },
     {
+      "type": "shadowsocks",
+      "tag": "🇬🇧 英国 (United Kingdom) 04 (家宽) - Residential",
+      "server": "87.82.61.108",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    },
+    {
       "type": "vless",
-      "tag": "🇯🇵 日本 (Japan) 02 (家宽) - Residential",
+      "tag": "🇯🇵 日本 (Japan) 05 (家宽) - Residential",
       "server": "116.206.93.33",
       "server_port": 443,
       "uuid": "6860a77e-bade-46f9-a014-07a9d5403e1f",
@@ -47,7 +97,28 @@
     },
     {
       "type": "vless",
-      "tag": "🇸🇬 新加坡 (Singapore) 03 (家宽) - Residential",
+      "tag": "🇹🇼 中国台湾 (Taiwan) 06 (家宽) - Residential",
+      "server": "1.165.0.22",
+      "server_port": 443,
+      "uuid": "6fd67056-b936-4e7c-bf43-fc4b69c965d8",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "fastcdn.hoyoverse.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "ios"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "zgkTzXOw0NXuaQVKrsWDyMf63cnJ8vuXSctDRDWIYxg",
+          "short_id": "586d97f1697041"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇸🇬 新加坡 (Singapore) 07 (家宽) - Residential",
       "server": "142.249.63.51",
       "server_port": 443,
       "uuid": "e627a516-1933-4eb0-aab9-8bc5083ddc7c",
@@ -68,36 +139,7 @@
     },
     {
       "type": "shadowsocks",
-      "tag": "🇬🇧 英国 (United Kingdom) 04 (家宽) - Residential",
-      "server": "87.82.61.108",
-      "server_port": 19999,
-      "method": "aes-256-gcm",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    },
-    {
-      "type": "vless",
-      "tag": "🇹🇼 中国台湾 (Taiwan) 05 (家宽) - Residential",
-      "server": "ercefigyhlynzpzaax.ffssslsonline.buzz",
-      "server_port": 443,
-      "uuid": "6fd67056-b936-4e7c-bf43-fc4b69c965d8",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "fastcdn.hoyoverse.com",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "ios"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "zgkTzXOw0NXuaQVKrsWDyMf63cnJ8vuXSctDRDWIYxg",
-          "short_id": "586d97f1697041"
-        }
-      }
-    },
-    {
-      "type": "shadowsocks",
-      "tag": "🇻🇳 越南 (Vietnam) 06 (家宽) - Residential",
+      "tag": "🇻🇳 越南 (Vietnam) 08 (家宽) - Residential",
       "server": "123.31.38.177",
       "server_port": 19999,
       "method": "aes-256-gcm",
@@ -105,7 +147,7 @@
     },
     {
       "type": "vmess",
-      "tag": "🇭🇰 中国香港 (Hong Kong) 07 (家宽) - Residential",
+      "tag": "🇭🇰 中国香港 (Hong Kong) 09 (家宽) - Residential",
       "server": "103.225.22.54",
       "server_port": 56780,
       "uuid": "17e42a50-debe-461d-91ea-0fca3b99fb9f",
@@ -119,19 +161,12 @@
       }
     },
     {
-      "type": "vmess",
-      "tag": "🇯🇵 日本 (Japan) 08 (家宽) - Residential",
-      "server": "126.25.69.241",
-      "server_port": 2082,
-      "uuid": "3b819471-cb38-41a8-ad11-81325bc16ee3",
-      "security": "auto",
-      "transport": {
-        "type": "ws",
-        "path": "/3b819471-cb38-41a8-ad11-81325bc16ee3-vm",
-        "headers": {
-          "Host": "www.bing.com"
-        }
-      }
+      "type": "shadowsocks",
+      "tag": "🇻🇳 越南 (Vietnam) 10 (家宽) - Residential",
+      "server": "171.244.3.121",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     },
     {
       "type": "selector",
@@ -139,28 +174,32 @@
       "outbounds": [
         "auto",
         "🏠 严格家宽",
-        "🇭🇰 中国香港 (Hong Kong) 01 (家宽) - Residential",
-        "🇯🇵 日本 (Japan) 02 (家宽) - Residential",
-        "🇸🇬 新加坡 (Singapore) 03 (家宽) - Residential",
+        "🇹🇼 中国台湾 (Taiwan) 01 (家宽) - Residential",
+        "🇭🇰 中国香港 (Hong Kong) 02 (家宽) - Residential",
+        "🇭🇰 中国香港 (Hong Kong) 03 (家宽) - Residential",
         "🇬🇧 英国 (United Kingdom) 04 (家宽) - Residential",
-        "🇹🇼 中国台湾 (Taiwan) 05 (家宽) - Residential",
-        "🇻🇳 越南 (Vietnam) 06 (家宽) - Residential",
-        "🇭🇰 中国香港 (Hong Kong) 07 (家宽) - Residential",
-        "🇯🇵 日本 (Japan) 08 (家宽) - Residential"
+        "🇯🇵 日本 (Japan) 05 (家宽) - Residential",
+        "🇹🇼 中国台湾 (Taiwan) 06 (家宽) - Residential",
+        "🇸🇬 新加坡 (Singapore) 07 (家宽) - Residential",
+        "🇻🇳 越南 (Vietnam) 08 (家宽) - Residential",
+        "🇭🇰 中国香港 (Hong Kong) 09 (家宽) - Residential",
+        "🇻🇳 越南 (Vietnam) 10 (家宽) - Residential"
       ]
     },
     {
       "type": "urltest",
       "tag": "auto",
       "outbounds": [
-        "🇭🇰 中国香港 (Hong Kong) 01 (家宽) - Residential",
-        "🇯🇵 日本 (Japan) 02 (家宽) - Residential",
-        "🇸🇬 新加坡 (Singapore) 03 (家宽) - Residential",
+        "🇹🇼 中国台湾 (Taiwan) 01 (家宽) - Residential",
+        "🇭🇰 中国香港 (Hong Kong) 02 (家宽) - Residential",
+        "🇭🇰 中国香港 (Hong Kong) 03 (家宽) - Residential",
         "🇬🇧 英国 (United Kingdom) 04 (家宽) - Residential",
-        "🇹🇼 中国台湾 (Taiwan) 05 (家宽) - Residential",
-        "🇻🇳 越南 (Vietnam) 06 (家宽) - Residential",
-        "🇭🇰 中国香港 (Hong Kong) 07 (家宽) - Residential",
-        "🇯🇵 日本 (Japan) 08 (家宽) - Residential"
+        "🇯🇵 日本 (Japan) 05 (家宽) - Residential",
+        "🇹🇼 中国台湾 (Taiwan) 06 (家宽) - Residential",
+        "🇸🇬 新加坡 (Singapore) 07 (家宽) - Residential",
+        "🇻🇳 越南 (Vietnam) 08 (家宽) - Residential",
+        "🇭🇰 中国香港 (Hong Kong) 09 (家宽) - Residential",
+        "🇻🇳 越南 (Vietnam) 10 (家宽) - Residential"
       ],
       "url": "https://www.gstatic.com/generate_204"
     },
@@ -168,14 +207,16 @@
       "type": "selector",
       "tag": "🏠 严格家宽",
       "outbounds": [
-        "🇭🇰 中国香港 (Hong Kong) 01 (家宽) - Residential",
-        "🇯🇵 日本 (Japan) 02 (家宽) - Residential",
-        "🇸🇬 新加坡 (Singapore) 03 (家宽) - Residential",
+        "🇹🇼 中国台湾 (Taiwan) 01 (家宽) - Residential",
+        "🇭🇰 中国香港 (Hong Kong) 02 (家宽) - Residential",
+        "🇭🇰 中国香港 (Hong Kong) 03 (家宽) - Residential",
         "🇬🇧 英国 (United Kingdom) 04 (家宽) - Residential",
-        "🇹🇼 中国台湾 (Taiwan) 05 (家宽) - Residential",
-        "🇻🇳 越南 (Vietnam) 06 (家宽) - Residential",
-        "🇭🇰 中国香港 (Hong Kong) 07 (家宽) - Residential",
-        "🇯🇵 日本 (Japan) 08 (家宽) - Residential"
+        "🇯🇵 日本 (Japan) 05 (家宽) - Residential",
+        "🇹🇼 中国台湾 (Taiwan) 06 (家宽) - Residential",
+        "🇸🇬 新加坡 (Singapore) 07 (家宽) - Residential",
+        "🇻🇳 越南 (Vietnam) 08 (家宽) - Residential",
+        "🇭🇰 中国香港 (Hong Kong) 09 (家宽) - Residential",
+        "🇻🇳 越南 (Vietnam) 10 (家宽) - Residential"
       ]
     },
     {

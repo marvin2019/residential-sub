@@ -47,7 +47,36 @@
     },
     {
       "type": "vless",
-      "tag": "🇭🇰 中国香港 (Hong Kong) 03 (家宽) - Residential",
+      "tag": "🇯🇵 日本 (Japan) 03 (家宽) - Residential",
+      "server": "116.206.93.33",
+      "server_port": 443,
+      "uuid": "6860a77e-bade-46f9-a014-07a9d5403e1f",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.apple.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "QoCCSRIMj631OMBMek7rWkL8MiZgHbhzjqwVObkLPwI",
+          "short_id": "9b395e284c122848"
+        }
+      }
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "🇬🇧 英国 (United Kingdom) 04 (家宽) - Residential",
+      "server": "87.82.61.108",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    },
+    {
+      "type": "vless",
+      "tag": "🇭🇰 中国香港 (Hong Kong) 05 (家宽) - Residential",
       "server": "42.200.230.114",
       "server_port": 443,
       "uuid": "6fd67056-b936-4e7c-bf43-fc4b69c965d8",
@@ -63,35 +92,6 @@
           "enabled": true,
           "public_key": "9yekigKaUTSYpxtiZ0LFCP7Axfy9s-TCHhX4wY0lZGA",
           "short_id": "f3d8f175622f37"
-        }
-      }
-    },
-    {
-      "type": "shadowsocks",
-      "tag": "🇬🇧 英国 (United Kingdom) 04 (家宽) - Residential",
-      "server": "87.82.61.108",
-      "server_port": 19999,
-      "method": "aes-256-gcm",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    },
-    {
-      "type": "vless",
-      "tag": "🇯🇵 日本 (Japan) 05 (家宽) - Residential",
-      "server": "116.206.93.33",
-      "server_port": 443,
-      "uuid": "6860a77e-bade-46f9-a014-07a9d5403e1f",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.apple.com",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "safari"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "QoCCSRIMj631OMBMek7rWkL8MiZgHbhzjqwVObkLPwI",
-          "short_id": "9b395e284c122848"
         }
       }
     },
@@ -117,58 +117,50 @@
       }
     },
     {
-      "type": "vless",
-      "tag": "🇸🇬 新加坡 (Singapore) 07 (家宽) - Residential",
-      "server": "142.249.63.51",
+      "type": "shadowsocks",
+      "tag": "🇺🇸 美国 (United States) 07 - Residential",
+      "server": "108.181.88.2",
       "server_port": 443,
-      "uuid": "e627a516-1933-4eb0-aab9-8bc5083ddc7c",
-      "flow": "xtls-rprx-vision",
+      "method": "chacha20-ietf-poly1305",
+      "password": "6yzcGxLalx0T"
+    },
+    {
+      "type": "vless",
+      "tag": "🇺🇸 美国 (United States) 08 - Residential",
+      "server": "5.161.16.83",
+      "server_port": 443,
+      "uuid": "d2147855-9cea-445e-9e04-16e29f5cdbdb",
       "tls": {
         "enabled": true,
-        "server_name": "www.apple.com",
+        "server_name": "www.oracle.com",
         "utls": {
           "enabled": true,
-          "fingerprint": "chrome"
+          "fingerprint": "firefox"
         },
         "reality": {
           "enabled": true,
-          "public_key": "0D-2QEVYRsETU6kMLm5O89Y01P8hiXqCaaOGxvzyeD4",
-          "short_id": "75f8e8aa8cebf3d9"
+          "public_key": "LnZaCOjY8aYSxSHKUiXzZ7gOZPbl4QqDFsJ9KELcQC4",
+          "short_id": "bec997b2f7"
         }
       }
     },
     {
-      "type": "vless",
-      "tag": "🇨🇦 加拿大 (Canada) 08 - Residential",
-      "server": "3.96.230.43",
+      "type": "shadowsocks",
+      "tag": "🇺🇸 美国 (United States) 09 - Residential",
+      "server": "15.204.247.244",
       "server_port": 443,
-      "uuid": "01a020fd-22a3-4684-9022-3df41b6b17ef",
-      "tls": {
-        "enabled": true,
-        "server_name": "aws93-89e0.ir-learn.com",
-        "insecure": false,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/Cpanel/Api/Logs/key=tb3icqwbp0sb5edcfc6u6ggbsvq4hlzpfearwptb5u5gzjkzkvtc2qqd9ymsnftc",
-        "headers": {
-          "Host": "aws93-89e0.ir-learn.com"
-        }
-      }
+      "method": "aes-256-gcm",
+      "password": "pKEW8JPByTVTLtM"
     },
     {
       "type": "vless",
-      "tag": "🇨🇦 加拿大 (Canada) 09 - Residential",
-      "server": "3.97.54.16",
+      "tag": "🇺🇸 美国 (United States) 10 - Residential",
+      "server": "aws26-31bb.ir-learn.com",
       "server_port": 443,
-      "uuid": "f08dd7d5-13d4-4bfa-9796-248feb4d1796",
+      "uuid": "61d7b154-0477-475c-9a3c-bb5947ffad55",
       "tls": {
         "enabled": true,
-        "server_name": "aws21-d83b.ir-learn.com",
+        "server_name": "aws26-31bb.ir-learn.com",
         "insecure": false,
         "alpn": [
           "http/1.1"
@@ -180,130 +172,94 @@
       },
       "transport": {
         "type": "ws",
-        "path": "/Cpanel/Api/Logs/key=42hmzzz2v1kyfm8bfyhl8vmo8g4969y3upt3qkqvxzbv7lots91lap980apo24b2"
+        "path": "/Cpanel/Api/Logs/key=liodfjh5z6sct8q5vtfstmyphcbpugn4luykgiyf4c9sah378e4egolt19xu3o5g"
       }
     },
     {
       "type": "vless",
-      "tag": "🇮🇱 以色列 (Israel) 10 - Residential",
-      "server": "185.95.231.156",
+      "tag": "🇸🇨 塞舌尔 (Seychelles) 11 - Residential",
+      "server": "156.238.231.248",
       "server_port": 443,
-      "uuid": "1f8cf47a-b66a-4916-979f-26edfcf44eea",
+      "uuid": "7ce6f3d9-7925-4f73-a955-1c8237132a10",
       "flow": "xtls-rprx-vision",
       "tls": {
         "enabled": true,
-        "server_name": "www.apple.com",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "8eXftARun6KH38UZhuqIfPR1VF2DLS9RMBZEnF5k6To",
-          "short_id": "a3a578ab"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇨🇦 加拿大 (Canada) 11 - Residential",
-      "server": "66.70.179.198",
-      "server_port": 2053,
-      "uuid": "05d8f66a-f739-4a4d-9ce3-d769b8f8ec93",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.google.com",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "M4KMy1H25lBtgDaONRFg-p9bdDieF8a_8EruTljF5yU",
-          "short_id": "d9706edfd06bbdd1"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇺🇸 美国 (United States) 12 - Residential",
-      "server": "144.225.240.85",
-      "server_port": 443,
-      "uuid": "755fc463-e20f-40ee-88c6-2783f85da778",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "fin.linkroute.ru",
+        "server_name": "www.adobe.com",
         "utls": {
           "enabled": true,
           "fingerprint": "firefox"
         },
         "reality": {
           "enabled": true,
-          "public_key": "eDY1YyoxhNWwBG3upVuAGL0XbaJTrRId_ZVktZDDfT4",
-          "short_id": "a1b2c3d4e5f6"
+          "public_key": "x742W3HEvZw2bnech3JR9NnKa4sz1Ub9KCeaN86Sryw",
+          "short_id": "b6ef5cbb70fb4d13"
         }
       }
     },
     {
-      "type": "shadowsocks",
-      "tag": "🇺🇸 美国 (United States) 13 - Residential",
-      "server": "67.220.73.247",
-      "server_port": 443,
-      "method": "chacha20-ietf-poly1305",
-      "password": "DGjtV63aPW3E"
+      "type": "vmess",
+      "tag": "🇺🇸 美国 (United States) 12 - Residential",
+      "server": "66.154.101.91",
+      "server_port": 2083,
+      "uuid": "e0b310f1-df35-4b2a-8953-0e49e661ecb8",
+      "security": "auto"
     },
     {
       "type": "vless",
-      "tag": "🇨🇦 加拿大 (Canada) 14 - Residential",
-      "server": "185.206.170.102",
+      "tag": "🇺🇸 美国 (United States) 13 - Residential",
+      "server": "2.27.197.1",
       "server_port": 443,
-      "uuid": "da0c11c7-d837-4727-a018-ee7ae38be7bd",
+      "uuid": "3835ddf1-0858-47f9-9bf4-38e6b9db5aa2",
+      "tls": {
+        "enabled": true,
+        "server_name": "1.1.1.1",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "fNfokzklCF4l_c8k8PciOCjm5ecNoF_sNLjEtaO-xzI",
+          "short_id": "db04ce8bdb8900f1"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇺🇸 美国 (United States) 14 - Residential",
+      "server": "38.145.220.193",
+      "server_port": 443,
+      "uuid": "07a4351f-f5c8-4739-b70a-f76c08c9c9a0",
       "flow": "xtls-rprx-vision",
       "tls": {
         "enabled": true,
-        "server_name": "www.ubuntu.com",
+        "server_name": "www.cloudflare.com",
         "utls": {
           "enabled": true,
           "fingerprint": "chrome"
         },
         "reality": {
           "enabled": true,
-          "public_key": "dKE4kAMr8YkxL_kSwgzLKu0QGU8C8iPrfgb09zRhfg8",
-          "short_id": "bf073f62c1c2f9d3"
+          "public_key": "vVI2d7f6Kor_qq5G9dj9Mgl3uzN0aN9EVndPbP3y5GY",
+          "short_id": "446efed1ff571486"
         }
       }
     },
     {
-      "type": "vless",
+      "type": "hysteria2",
       "tag": "🇺🇸 美国 (United States) 15 - Residential",
-      "server": "74.208.55.79",
-      "server_port": 2053,
-      "uuid": "0e7dac83-381e-45d7-8029-a016b4023581",
+      "server": "16.216.65.131",
+      "server_port": 8443,
+      "password": "2EeD-bWmZtzgHNfxBnUGWwwBOhPym0NjGkYVqOn8dvEIuTy6",
       "tls": {
         "enabled": true,
-        "server_name": "www.apple.com",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "uJFFIQoLQDAx8qUhwptf0Z1ZyO6qukNTo9b1asj1Wk0",
-          "short_id": "792f4a18f25a3fdb"
-        }
+        "server_name": "off",
+        "insecure": true
       }
     },
     {
       "type": "vless",
-      "tag": "🇬🇧 英国 (United Kingdom) 16 - Residential",
-      "server": "57.129.131.200",
-      "server_port": 4443,
-      "uuid": "d300b913-0df9-47f9-a3eb-fec6bb879872"
-    },
-    {
-      "type": "vless",
-      "tag": "🇺🇸 美国 (United States) 17 - Residential",
+      "tag": "🇺🇸 美国 (United States) 16 - Residential",
       "server": "23.94.48.228",
       "server_port": 2053,
       "uuid": "c85fdb03-cfe5-465e-9e94-07d65ccbe50d",
@@ -323,156 +279,50 @@
       }
     },
     {
-      "type": "hysteria2",
-      "tag": "🇳🇱 荷兰 (Netherlands) 18 - Residential",
-      "server": "147.45.149.88",
-      "server_port": 8443,
-      "password": "NL2026hy",
+      "type": "vless",
+      "tag": "🇺🇸 美国 (United States) 17 - Residential",
+      "server": "38.246.235.82",
+      "server_port": 2053,
+      "uuid": "8e034402-8c46-486f-97fd-51d90b1e1fdd",
+      "flow": "xtls-rprx-vision",
       "tls": {
         "enabled": true,
-        "server_name": "nl.nobelchat.ru",
-        "insecure": false
-      },
-      "obfs": {
-        "type": "salamander",
-        "password": "SalamanderNL2026"
+        "server_name": "www.microsoft.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "W43MrIotT8mjxafOuCParPf_eScQl4yBhHLo7eYhFVE",
+          "short_id": "f8296be629de3832"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇺🇸 美国 (United States) 18 - Residential",
+      "server": "38.91.100.69",
+      "server_port": 8443,
+      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "adfstat.yandex.ru",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "random"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+          "short_id": "d4b7e8c1a9f2b3e5"
+        }
       }
     },
     {
       "type": "vless",
       "tag": "🇺🇸 美国 (United States) 19 - Residential",
-      "server": "67.220.95.49",
-      "server_port": 8443,
-      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "adfstat.yandex.ru",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "random"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
-          "short_id": "d4b7e8c1a9f2b3e5"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇺🇸 美国 (United States) 20 - Residential",
-      "server": "38.107.226.5",
-      "server_port": 8443,
-      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "adfstat.yandex.ru",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
-          "short_id": "d4b7e8c1a9f2b3e5"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇺🇸 美国 (United States) 21 - Residential",
-      "server": "38.107.226.172",
-      "server_port": 8443,
-      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "adfstat.yandex.ru",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "random"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
-          "short_id": "d4b7e8c1a9f2b3e5"
-        }
-      }
-    },
-    {
-      "type": "vmess",
-      "tag": "🇩🇪 德国 (Germany) 22 - Residential",
-      "server": "91.107.169.224",
-      "server_port": 80,
-      "uuid": "014f8bf6-9221-4f99-838f-4c16ca90334f",
-      "security": "auto",
-      "transport": {
-        "type": "httpupgrade",
-        "path": "/",
-        "host": "google.whatsapp.snapp.torob.basalam.dns-look.space."
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇫🇷 法国 (France) 23 - Residential",
-      "server": "51.77.217.70",
-      "server_port": 2053,
-      "uuid": "8d4b09cb-8b42-43d6-b875-7d0970a76b32",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.cloudflare.com",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "ekzDelSQeyL_mkDLybS2AbFV4Iw5zA632HfEmAUnSHA",
-          "short_id": "a20cbc598110b179"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇪🇸 西班牙 (Spain) 24 - Residential",
-      "server": "212.227.235.66",
-      "server_port": 2053,
-      "uuid": "6d93b47d-0731-4d7c-b9fe-6936dc0a7f52",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.apple.com",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "vXr6yPHRK6IKYGTf5sKTBAbdQg3OJWeDFemYUFYXlTU",
-          "short_id": "385366c80310403d"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇺🇸 美国 (United States) 25 - Residential",
-      "server": "usamoqtaim.gufu.ir",
-      "server_port": 2087,
-      "uuid": "99c20047-7bd2-46ad-9fc3-d357a88372ab",
-      "tls": {
-        "enabled": true,
-        "server_name": "panelpasar.fxfast.site",
-        "insecure": false,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇺🇸 美国 (United States) 26 - Residential",
       "server": "38.86.135.158",
       "server_port": 8443,
       "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
@@ -493,49 +343,8 @@
     },
     {
       "type": "vless",
-      "tag": "🇩🇪 德国 (Germany) 27 - Residential",
-      "server": "89.163.239.238",
-      "server_port": 2053,
-      "uuid": "05b5ec53-db24-43a5-8630-009cca125b43",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.apple.com",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "vZmTxEoOhD-VAACucx2KmzWaKlYyXdkkUUv0RzlDsgo",
-          "short_id": "2fa414c6dd1189db"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇺🇸 美国 (United States) 28 - Residential",
-      "server": "38.246.235.82",
-      "server_port": 2053,
-      "uuid": "8e034402-8c46-486f-97fd-51d90b1e1fdd",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.microsoft.com",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "W43MrIotT8mjxafOuCParPf_eScQl4yBhHLo7eYhFVE",
-          "short_id": "f8296be629de3832"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇫🇷 法国 (France) 29 - Residential",
-      "server": "167.17.64.182",
+      "tag": "🇺🇸 美国 (United States) 20 - Residential",
+      "server": "67.220.95.49",
       "server_port": 8443,
       "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
       "flow": "xtls-rprx-vision",
@@ -555,112 +364,14 @@
     },
     {
       "type": "vless",
-      "tag": "🇫🇷 法国 (France) 30 - Residential",
-      "server": "172.99.189.167",
-      "server_port": 8443,
-      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "adfstat.yandex.ru",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "random"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
-          "short_id": "d4b7e8c1a9f2b3e5"
-        }
-      }
+      "tag": "🇬🇧 英国 (United Kingdom) 21 - Residential",
+      "server": "57.129.131.200",
+      "server_port": 4443,
+      "uuid": "d300b913-0df9-47f9-a3eb-fec6bb879872"
     },
     {
       "type": "vless",
-      "tag": "🇫🇷 法国 (France) 31 - Residential",
-      "server": "172.99.189.192",
-      "server_port": 8443,
-      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "adfstat.yandex.ru",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "random"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
-          "short_id": "d4b7e8c1a9f2b3e5"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇺🇸 美国 (United States) 32 - Residential",
-      "server": "66.163.125.120",
-      "server_port": 8443,
-      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "adfstat.yandex.ru",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "random"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
-          "short_id": "d4b7e8c1a9f2b3e5"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇫🇷 法国 (France) 33 - Residential",
-      "server": "167.17.64.176",
-      "server_port": 8443,
-      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "adfstat.yandex.ru",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
-          "short_id": "d4b7e8c1a9f2b3e5"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇫🇷 法国 (France) 34 - Residential",
-      "server": "172.99.189.219",
-      "server_port": 8443,
-      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "adfstat.yandex.ru",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "random"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
-          "short_id": "d4b7e8c1a9f2b3e5"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇺🇸 美国 (United States) 35 - Residential",
+      "tag": "🇺🇸 美国 (United States) 22 - Residential",
       "server": "216.106.178.169",
       "server_port": 8443,
       "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
@@ -681,17 +392,328 @@
     },
     {
       "type": "vless",
-      "tag": "🇩🇪 德国 (Germany) 36 - Residential",
-      "server": "48.102.236.10",
+      "tag": "🇺🇸 美国 (United States) 23 - Residential",
+      "server": "38.107.226.5",
+      "server_port": 8443,
+      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "adfstat.yandex.ru",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+          "short_id": "d4b7e8c1a9f2b3e5"
+        }
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "🇳🇱 荷兰 (Netherlands) 24 - Residential",
+      "server": "147.45.149.88",
+      "server_port": 8443,
+      "password": "NL2026hy",
+      "tls": {
+        "enabled": true,
+        "server_name": "nl.nobelchat.ru",
+        "insecure": false
+      },
+      "obfs": {
+        "type": "salamander",
+        "password": "SalamanderNL2026"
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇺🇸 美国 (United States) 25 - Residential",
+      "server": "38.107.226.172",
+      "server_port": 8443,
+      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "adfstat.yandex.ru",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "random"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+          "short_id": "d4b7e8c1a9f2b3e5"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇺🇸 美国 (United States) 26 - Residential",
+      "server": "152.233.5.178",
+      "server_port": 8443,
+      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "adfstat.yandex.ru",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+          "short_id": "d4b7e8c1a9f2b3e5"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇺🇸 美国 (United States) 27 - Residential",
+      "server": "67.219.151.14",
+      "server_port": 8443,
+      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "adfstat.yandex.ru",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+          "short_id": "d4b7e8c1a9f2b3e5"
+        }
+      }
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "🇺🇸 美国 (United States) 28 - Residential",
+      "server": "107.151.182.253",
+      "server_port": 8080,
+      "method": "rc4-md5",
+      "password": "14fFPrbezE3HDZzsMOr6"
+    },
+    {
+      "type": "vless",
+      "tag": "🇺🇸 美国 (United States) 29 - Residential",
+      "server": "66.163.125.120",
+      "server_port": 8443,
+      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "adfstat.yandex.ru",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "random"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+          "short_id": "d4b7e8c1a9f2b3e5"
+        }
+      }
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "🇨🇦 加拿大 (Canada) 30 - Residential",
+      "server": "138.197.141.58",
+      "server_port": 8080,
+      "method": "rc4-md5",
+      "password": "14fFPrbezE3HDZzsMOr6"
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "🇨🇦 加拿大 (Canada) 31 - Residential",
+      "server": "137.184.174.93",
+      "server_port": 8080,
+      "method": "rc4-md5",
+      "password": "14fFPrbezE3HDZzsMOr6"
+    },
+    {
+      "type": "vless",
+      "tag": "🇺🇸 美国 (United States) 32 - Residential",
+      "server": "142.214.215.218",
+      "server_port": 8443,
+      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "adfstat.yandex.ru",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "random"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+          "short_id": "d4b7e8c1a9f2b3e5"
+        }
+      }
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "🇺🇸 美国 (United States) 33 - Residential",
+      "server": "138.199.42.68",
+      "server_port": 8080,
+      "method": "rc4-md5",
+      "password": "14fFPrbezE3HDZzsMOr6"
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "🇺🇸 美国 (United States) 34 - Residential",
+      "server": "79.110.54.250",
+      "server_port": 8080,
+      "method": "rc4-md5",
+      "password": "14fFPrbezE3HDZzsMOr6"
+    },
+    {
+      "type": "vmess",
+      "tag": "🇫🇷 法国 (France) 35 - Residential",
+      "server": "145.239.55.210",
+      "server_port": 80,
+      "uuid": "9315d5cd-56fd-40c9-83c8-d5a26aaded8f",
+      "security": "auto",
+      "transport": {
+        "type": "ws",
+        "path": "/",
+        "headers": {
+          "Host": "google.whatsapp.snapp.torob.basalam.fortresshost.ir."
+        }
+      }
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "🇺🇸 美国 (United States) 36 - Residential",
+      "server": "79.110.53.169",
+      "server_port": 8080,
+      "method": "rc4-md5",
+      "password": "14fFPrbezE3HDZzsMOr6"
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "🇺🇸 美国 (United States) 37 - Residential",
+      "server": "107.155.57.51",
+      "server_port": 8080,
+      "method": "rc4-md5",
+      "password": "14fFPrbezE3HDZzsMOr6"
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "🇺🇸 美国 (United States) 38 - Residential",
+      "server": "138.199.43.159",
+      "server_port": 8080,
+      "method": "rc4-md5",
+      "password": "14fFPrbezE3HDZzsMOr6"
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "🇺🇸 美国 (United States) 39 - Residential",
+      "server": "23.251.121.242",
+      "server_port": 8080,
+      "method": "rc4-md5",
+      "password": "14fFPrbezE3HDZzsMOr6"
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "🇺🇸 美国 (United States) 40 - Residential",
+      "server": "107.151.182.197",
+      "server_port": 8080,
+      "method": "rc4-md5",
+      "password": "14fFPrbezE3HDZzsMOr6"
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "🇺🇸 美国 (United States) 41 - Residential",
+      "server": "107.155.57.11",
+      "server_port": 8080,
+      "method": "rc4-md5",
+      "password": "14fFPrbezE3HDZzsMOr6"
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "🇻🇳 越南 (Vietnam) 42 (家宽) - Residential",
+      "server": "123.31.38.177",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    },
+    {
+      "type": "vless",
+      "tag": "🇬🇧 英国 (United Kingdom) 43 - Residential",
+      "server": "brit.veranet.ir",
+      "server_port": 8080,
+      "uuid": "b528f290-f36d-4725-b147-a03133231b7a",
+      "tls": {
+        "enabled": true,
+        "server_name": "play.google.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "3WnHdv9A0tNParChTLxPnDteRD841h8thOGR7MBgAhY",
+          "short_id": ""
+        }
+      }
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "🇺🇸 美国 (United States) 44 - Residential",
+      "server": "201.11.239.224",
+      "server_port": 1443,
+      "method": "chacha20-ietf-poly1305",
+      "password": "52d94ade1836ec4024f7b6abb6765a00"
+    },
+    {
+      "type": "vless",
+      "tag": "🇨🇿 捷克 (Czech) 45 - Residential",
+      "server": "153.76.190.31",
       "server_port": 2083,
-      "uuid": "e0e7d2a0-e6a7-4d36-9d47-9c294ee7f072",
+      "uuid": "d6eb8a46-e6a4-4891-b22e-dfaa609c6afd",
       "tls": {
         "enabled": true,
         "server_name": "speedtestmark.com",
         "insecure": false,
-        "alpn": [
-          "http/1.1"
-        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "ios"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/vless-ws"
+      }
+    },
+    {
+      "type": "vmess",
+      "tag": "🇩🇪 德国 (Germany) 46 - Residential",
+      "server": "91.107.169.224",
+      "server_port": 80,
+      "uuid": "014f8bf6-9221-4f99-838f-4c16ca90334f",
+      "security": "auto",
+      "transport": {
+        "type": "httpupgrade",
+        "path": "/",
+        "host": "google.whatsapp.snapp.torob.basalam.dns-look.space."
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇪🇪 爱沙尼亚 (Estonia) 47 - Residential",
+      "server": "141.0.187.216",
+      "server_port": 2083,
+      "uuid": "71b9b927-f2bd-4443-bd61-85518410be69",
+      "tls": {
+        "enabled": true,
+        "server_name": "speedtestmark.com",
+        "insecure": false,
         "utls": {
           "enabled": true,
           "fingerprint": "chrome"
@@ -704,86 +726,31 @@
     },
     {
       "type": "vless",
-      "tag": "🇫🇷 法国 (France) 37 - Residential",
-      "server": "54.37.136.194",
-      "server_port": 2053,
-      "uuid": "371e3b92-fffd-425f-9184-4da999e4d87f",
+      "tag": "🇪🇪 爱沙尼亚 (Estonia) 48 - Residential",
+      "server": "141.0.187.228",
+      "server_port": 2083,
+      "uuid": "71b9b927-f2bd-4443-bd61-85518410be69",
       "tls": {
         "enabled": true,
-        "server_name": "www.apple.com",
+        "server_name": "speedtestmark.com",
+        "insecure": false,
         "utls": {
           "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "pm3ipyg_kGjvoIz3_y1nm4BnrknM6JevsjKPv9kgWw8",
-          "short_id": "c11f8da39d01266b"
+          "fingerprint": "firefox"
         }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/vless-ws"
       }
     },
     {
-      "type": "shadowsocks",
-      "tag": "🇨🇦 加拿大 (Canada) 38 - Residential",
-      "server": "137.184.174.93",
-      "server_port": 8080,
-      "method": "rc4-md5",
-      "password": "14fFPrbezE3HDZzsMOr6"
-    },
-    {
-      "type": "shadowsocks",
-      "tag": "🇺🇸 美国 (United States) 39 - Residential",
-      "server": "98.98.79.198",
-      "server_port": 8080,
-      "method": "rc4-md5",
-      "password": "14fFPrbezE3HDZzsMOr6"
-    },
-    {
-      "type": "shadowsocks",
-      "tag": "🇺🇸 美国 (United States) 40 - Residential",
-      "server": "138.199.42.68",
-      "server_port": 8080,
-      "method": "rc4-md5",
-      "password": "14fFPrbezE3HDZzsMOr6"
-    },
-    {
-      "type": "shadowsocks",
-      "tag": "🇨🇦 加拿大 (Canada) 41 - Residential",
-      "server": "138.197.141.58",
-      "server_port": 8080,
-      "method": "rc4-md5",
-      "password": "14fFPrbezE3HDZzsMOr6"
-    },
-    {
-      "type": "shadowsocks",
-      "tag": "🇺🇸 美国 (United States) 42 - Residential",
-      "server": "23.251.121.242",
-      "server_port": 8080,
-      "method": "rc4-md5",
-      "password": "14fFPrbezE3HDZzsMOr6"
-    },
-    {
-      "type": "shadowsocks",
-      "tag": "🇺🇸 美国 (United States) 43 - Residential",
-      "server": "79.110.54.250",
-      "server_port": 8080,
-      "method": "rc4-md5",
-      "password": "14fFPrbezE3HDZzsMOr6"
-    },
-    {
-      "type": "shadowsocks",
-      "tag": "🇺🇸 美国 (United States) 44 - Residential",
-      "server": "107.151.182.253",
-      "server_port": 8080,
-      "method": "rc4-md5",
-      "password": "14fFPrbezE3HDZzsMOr6"
-    },
-    {
       "type": "vless",
-      "tag": "🇮🇹 意大利 (Italy) 45 - Residential",
-      "server": "57.131.38.163",
+      "tag": "🇯🇵 日本 (Japan) 49 - Residential",
+      "server": "129.225.216.246",
       "server_port": 2053,
-      "uuid": "7fb0baf4-7f65-4fc5-b670-ea19876cf5b2",
+      "uuid": "bbeb1d86-f4a6-46c3-adcb-e67290d95ad7",
+      "flow": "xtls-rprx-vision",
       "tls": {
         "enabled": true,
         "server_name": "www.cloudflare.com",
@@ -793,38 +760,14 @@
         },
         "reality": {
           "enabled": true,
-          "public_key": "r0dikfj3S7_pyyxCvciNVDIlCHhM3JUgWbqCOOeAIVI",
-          "short_id": "26add55edd7d1e11"
+          "public_key": "zRYILDpfkddIbXYu10kE3d-NouoDNvQR_Rq9UPx-lyM",
+          "short_id": "4cec9735d61bb53e"
         }
       }
     },
     {
-      "type": "shadowsocks",
-      "tag": "🇳🇱 荷兰 (Netherlands) 46 - Residential",
-      "server": "193.29.139.147",
-      "server_port": 8080,
-      "method": "chacha20-ietf-poly1305",
-      "password": "k1dBOmOB4oqi7Ump37a1bQ"
-    },
-    {
-      "type": "shadowsocks",
-      "tag": "🇺🇸 美国 (United States) 47 - Residential",
-      "server": "107.155.57.51",
-      "server_port": 8080,
-      "method": "rc4-md5",
-      "password": "14fFPrbezE3HDZzsMOr6"
-    },
-    {
-      "type": "shadowsocks",
-      "tag": "🇻🇳 越南 (Vietnam) 48 (家宽) - Residential",
-      "server": "123.31.38.177",
-      "server_port": 19999,
-      "method": "aes-256-gcm",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    },
-    {
       "type": "vmess",
-      "tag": "🇭🇰 中国香港 (Hong Kong) 49 (家宽) - Residential",
+      "tag": "🇭🇰 中国香港 (Hong Kong) 50 (家宽) - Residential",
       "server": "103.225.22.54",
       "server_port": 56780,
       "uuid": "17e42a50-debe-461d-91ea-0fca3b99fb9f",
@@ -838,68 +781,60 @@
       }
     },
     {
-      "type": "shadowsocks",
-      "tag": "🇻🇳 越南 (Vietnam) 50 (家宽) - Residential",
-      "server": "171.244.3.121",
-      "server_port": 19999,
-      "method": "aes-256-gcm",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    },
-    {
       "type": "selector",
       "tag": "select",
       "outbounds": [
         "auto",
         "🇹🇼 中国台湾 (Taiwan) 01 (家宽) - Residential",
         "🇭🇰 中国香港 (Hong Kong) 02 (家宽) - Residential",
-        "🇭🇰 中国香港 (Hong Kong) 03 (家宽) - Residential",
+        "🇯🇵 日本 (Japan) 03 (家宽) - Residential",
         "🇬🇧 英国 (United Kingdom) 04 (家宽) - Residential",
-        "🇯🇵 日本 (Japan) 05 (家宽) - Residential",
+        "🇭🇰 中国香港 (Hong Kong) 05 (家宽) - Residential",
         "🇹🇼 中国台湾 (Taiwan) 06 (家宽) - Residential",
-        "🇸🇬 新加坡 (Singapore) 07 (家宽) - Residential",
-        "🇨🇦 加拿大 (Canada) 08 - Residential",
-        "🇨🇦 加拿大 (Canada) 09 - Residential",
-        "🇮🇱 以色列 (Israel) 10 - Residential",
-        "🇨🇦 加拿大 (Canada) 11 - Residential",
+        "🇺🇸 美国 (United States) 07 - Residential",
+        "🇺🇸 美国 (United States) 08 - Residential",
+        "🇺🇸 美国 (United States) 09 - Residential",
+        "🇺🇸 美国 (United States) 10 - Residential",
+        "🇸🇨 塞舌尔 (Seychelles) 11 - Residential",
         "🇺🇸 美国 (United States) 12 - Residential",
         "🇺🇸 美国 (United States) 13 - Residential",
-        "🇨🇦 加拿大 (Canada) 14 - Residential",
+        "🇺🇸 美国 (United States) 14 - Residential",
         "🇺🇸 美国 (United States) 15 - Residential",
-        "🇬🇧 英国 (United Kingdom) 16 - Residential",
+        "🇺🇸 美国 (United States) 16 - Residential",
         "🇺🇸 美国 (United States) 17 - Residential",
-        "🇳🇱 荷兰 (Netherlands) 18 - Residential",
+        "🇺🇸 美国 (United States) 18 - Residential",
         "🇺🇸 美国 (United States) 19 - Residential",
         "🇺🇸 美国 (United States) 20 - Residential",
-        "🇺🇸 美国 (United States) 21 - Residential",
-        "🇩🇪 德国 (Germany) 22 - Residential",
-        "🇫🇷 法国 (France) 23 - Residential",
-        "🇪🇸 西班牙 (Spain) 24 - Residential",
+        "🇬🇧 英国 (United Kingdom) 21 - Residential",
+        "🇺🇸 美国 (United States) 22 - Residential",
+        "🇺🇸 美国 (United States) 23 - Residential",
+        "🇳🇱 荷兰 (Netherlands) 24 - Residential",
         "🇺🇸 美国 (United States) 25 - Residential",
         "🇺🇸 美国 (United States) 26 - Residential",
-        "🇩🇪 德国 (Germany) 27 - Residential",
+        "🇺🇸 美国 (United States) 27 - Residential",
         "🇺🇸 美国 (United States) 28 - Residential",
-        "🇫🇷 法国 (France) 29 - Residential",
-        "🇫🇷 法国 (France) 30 - Residential",
-        "🇫🇷 法国 (France) 31 - Residential",
+        "🇺🇸 美国 (United States) 29 - Residential",
+        "🇨🇦 加拿大 (Canada) 30 - Residential",
+        "🇨🇦 加拿大 (Canada) 31 - Residential",
         "🇺🇸 美国 (United States) 32 - Residential",
-        "🇫🇷 法国 (France) 33 - Residential",
-        "🇫🇷 法国 (France) 34 - Residential",
-        "🇺🇸 美国 (United States) 35 - Residential",
-        "🇩🇪 德国 (Germany) 36 - Residential",
-        "🇫🇷 法国 (France) 37 - Residential",
-        "🇨🇦 加拿大 (Canada) 38 - Residential",
+        "🇺🇸 美国 (United States) 33 - Residential",
+        "🇺🇸 美国 (United States) 34 - Residential",
+        "🇫🇷 法国 (France) 35 - Residential",
+        "🇺🇸 美国 (United States) 36 - Residential",
+        "🇺🇸 美国 (United States) 37 - Residential",
+        "🇺🇸 美国 (United States) 38 - Residential",
         "🇺🇸 美国 (United States) 39 - Residential",
         "🇺🇸 美国 (United States) 40 - Residential",
-        "🇨🇦 加拿大 (Canada) 41 - Residential",
-        "🇺🇸 美国 (United States) 42 - Residential",
-        "🇺🇸 美国 (United States) 43 - Residential",
+        "🇺🇸 美国 (United States) 41 - Residential",
+        "🇻🇳 越南 (Vietnam) 42 (家宽) - Residential",
+        "🇬🇧 英国 (United Kingdom) 43 - Residential",
         "🇺🇸 美国 (United States) 44 - Residential",
-        "🇮🇹 意大利 (Italy) 45 - Residential",
-        "🇳🇱 荷兰 (Netherlands) 46 - Residential",
-        "🇺🇸 美国 (United States) 47 - Residential",
-        "🇻🇳 越南 (Vietnam) 48 (家宽) - Residential",
-        "🇭🇰 中国香港 (Hong Kong) 49 (家宽) - Residential",
-        "🇻🇳 越南 (Vietnam) 50 (家宽) - Residential"
+        "🇨🇿 捷克 (Czech) 45 - Residential",
+        "🇩🇪 德国 (Germany) 46 - Residential",
+        "🇪🇪 爱沙尼亚 (Estonia) 47 - Residential",
+        "🇪🇪 爱沙尼亚 (Estonia) 48 - Residential",
+        "🇯🇵 日本 (Japan) 49 - Residential",
+        "🇭🇰 中国香港 (Hong Kong) 50 (家宽) - Residential"
       ]
     },
     {
@@ -908,54 +843,54 @@
       "outbounds": [
         "🇹🇼 中国台湾 (Taiwan) 01 (家宽) - Residential",
         "🇭🇰 中国香港 (Hong Kong) 02 (家宽) - Residential",
-        "🇭🇰 中国香港 (Hong Kong) 03 (家宽) - Residential",
+        "🇯🇵 日本 (Japan) 03 (家宽) - Residential",
         "🇬🇧 英国 (United Kingdom) 04 (家宽) - Residential",
-        "🇯🇵 日本 (Japan) 05 (家宽) - Residential",
+        "🇭🇰 中国香港 (Hong Kong) 05 (家宽) - Residential",
         "🇹🇼 中国台湾 (Taiwan) 06 (家宽) - Residential",
-        "🇸🇬 新加坡 (Singapore) 07 (家宽) - Residential",
-        "🇨🇦 加拿大 (Canada) 08 - Residential",
-        "🇨🇦 加拿大 (Canada) 09 - Residential",
-        "🇮🇱 以色列 (Israel) 10 - Residential",
-        "🇨🇦 加拿大 (Canada) 11 - Residential",
+        "🇺🇸 美国 (United States) 07 - Residential",
+        "🇺🇸 美国 (United States) 08 - Residential",
+        "🇺🇸 美国 (United States) 09 - Residential",
+        "🇺🇸 美国 (United States) 10 - Residential",
+        "🇸🇨 塞舌尔 (Seychelles) 11 - Residential",
         "🇺🇸 美国 (United States) 12 - Residential",
         "🇺🇸 美国 (United States) 13 - Residential",
-        "🇨🇦 加拿大 (Canada) 14 - Residential",
+        "🇺🇸 美国 (United States) 14 - Residential",
         "🇺🇸 美国 (United States) 15 - Residential",
-        "🇬🇧 英国 (United Kingdom) 16 - Residential",
+        "🇺🇸 美国 (United States) 16 - Residential",
         "🇺🇸 美国 (United States) 17 - Residential",
-        "🇳🇱 荷兰 (Netherlands) 18 - Residential",
+        "🇺🇸 美国 (United States) 18 - Residential",
         "🇺🇸 美国 (United States) 19 - Residential",
         "🇺🇸 美国 (United States) 20 - Residential",
-        "🇺🇸 美国 (United States) 21 - Residential",
-        "🇩🇪 德国 (Germany) 22 - Residential",
-        "🇫🇷 法国 (France) 23 - Residential",
-        "🇪🇸 西班牙 (Spain) 24 - Residential",
+        "🇬🇧 英国 (United Kingdom) 21 - Residential",
+        "🇺🇸 美国 (United States) 22 - Residential",
+        "🇺🇸 美国 (United States) 23 - Residential",
+        "🇳🇱 荷兰 (Netherlands) 24 - Residential",
         "🇺🇸 美国 (United States) 25 - Residential",
         "🇺🇸 美国 (United States) 26 - Residential",
-        "🇩🇪 德国 (Germany) 27 - Residential",
+        "🇺🇸 美国 (United States) 27 - Residential",
         "🇺🇸 美国 (United States) 28 - Residential",
-        "🇫🇷 法国 (France) 29 - Residential",
-        "🇫🇷 法国 (France) 30 - Residential",
-        "🇫🇷 法国 (France) 31 - Residential",
+        "🇺🇸 美国 (United States) 29 - Residential",
+        "🇨🇦 加拿大 (Canada) 30 - Residential",
+        "🇨🇦 加拿大 (Canada) 31 - Residential",
         "🇺🇸 美国 (United States) 32 - Residential",
-        "🇫🇷 法国 (France) 33 - Residential",
-        "🇫🇷 法国 (France) 34 - Residential",
-        "🇺🇸 美国 (United States) 35 - Residential",
-        "🇩🇪 德国 (Germany) 36 - Residential",
-        "🇫🇷 法国 (France) 37 - Residential",
-        "🇨🇦 加拿大 (Canada) 38 - Residential",
+        "🇺🇸 美国 (United States) 33 - Residential",
+        "🇺🇸 美国 (United States) 34 - Residential",
+        "🇫🇷 法国 (France) 35 - Residential",
+        "🇺🇸 美国 (United States) 36 - Residential",
+        "🇺🇸 美国 (United States) 37 - Residential",
+        "🇺🇸 美国 (United States) 38 - Residential",
         "🇺🇸 美国 (United States) 39 - Residential",
         "🇺🇸 美国 (United States) 40 - Residential",
-        "🇨🇦 加拿大 (Canada) 41 - Residential",
-        "🇺🇸 美国 (United States) 42 - Residential",
-        "🇺🇸 美国 (United States) 43 - Residential",
+        "🇺🇸 美国 (United States) 41 - Residential",
+        "🇻🇳 越南 (Vietnam) 42 (家宽) - Residential",
+        "🇬🇧 英国 (United Kingdom) 43 - Residential",
         "🇺🇸 美国 (United States) 44 - Residential",
-        "🇮🇹 意大利 (Italy) 45 - Residential",
-        "🇳🇱 荷兰 (Netherlands) 46 - Residential",
-        "🇺🇸 美国 (United States) 47 - Residential",
-        "🇻🇳 越南 (Vietnam) 48 (家宽) - Residential",
-        "🇭🇰 中国香港 (Hong Kong) 49 (家宽) - Residential",
-        "🇻🇳 越南 (Vietnam) 50 (家宽) - Residential"
+        "🇨🇿 捷克 (Czech) 45 - Residential",
+        "🇩🇪 德国 (Germany) 46 - Residential",
+        "🇪🇪 爱沙尼亚 (Estonia) 47 - Residential",
+        "🇪🇪 爱沙尼亚 (Estonia) 48 - Residential",
+        "🇯🇵 日本 (Japan) 49 - Residential",
+        "🇭🇰 中国香港 (Hong Kong) 50 (家宽) - Residential"
       ],
       "url": "https://www.gstatic.com/generate_204"
     },

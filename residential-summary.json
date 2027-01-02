@@ -1,23 +1,22 @@
 {
-  "updated_at": "2027-01-01 07:08:02 UTC",
+  "updated_at": "2027-01-02 06:27:15 UTC",
   "repo": "marvin2019/residential-sub",
-  "total": 10,
+  "total": 8,
   "all_nodes_total": 50,
   "by_type": {
-    "residential": 10
+    "residential": 8
   },
   "by_protocol": {
-    "vless": 6,
-    "shadowsocks": 3,
+    "vless": 5,
+    "shadowsocks": 2,
     "vmess": 1
   },
   "by_country": {
     "HK": 3,
     "TW": 2,
-    "VN": 2,
-    "GB": 1,
     "JP": 1,
-    "SG": 1
+    "GB": 1,
+    "VN": 1
   },
   "subscription": {
     "v2ray_base64": "https://raw.githubusercontent.com/marvin2019/residential-sub/main/output/residential.txt",

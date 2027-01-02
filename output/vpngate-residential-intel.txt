@@ -1,19 +1,22 @@
 # VPNGate 高纯净家宽 IP 情报
-# 生成时间: 2026-12-31T06:07:28.929549+00:00
+# 生成时间: 2027-01-02T05:57:38.490268+00:00
 # 来源: VPNGate 志愿者 VPN 中继 (http://www.vpngate.net/api/iphone/)
 # 注意: 这些是 OpenVPN/L2TP 端点 IP, 非代理订阅节点; 用途 = ASN 白名单回填 + 人工备查
 # 判定标准: 与主池严格家宽同一套 classify_network_type (仅 residential 入选)
-# 本轮验证通过: 12 个
+# 本轮验证通过: 15 个
 #
-210.147.155.135  JP  AS2518  BIGLOBE Inc.  conf=82
-121.107.15.233  JP  AS2516  KDDI  conf=82
-175.211.179.57  KR  AS4766  Kornet  conf=82
-121.132.59.51  KR  AS4766  Kornet  conf=82
-118.109.228.227  JP  AS2518  BIGLOBE  conf=82
-110.132.228.211  JP  AS9824  JCOM Co., Ltd  conf=70
-184.82.149.64  TH  AS133481  AIS-Fibre  conf=70
-1.223.216.162  KR  AS3786  Boranet  conf=82
-121.168.148.199  KR  AS4766  Kornet  conf=82
-180.183.147.126  TH  AS138524  Triple T Broadband Public Company Limited  conf=70
-210.204.192.13  KR  AS4766  Kornet  conf=82
-126.107.121.209  JP  AS17676  SOFTBANK Corp  conf=82
+142.56.3.54  US  AS15108  Customer Public at LNK01-OA02  conf=60
+153.232.32.101  JP  AS4713  NTT Communications Corporation  conf=82
+14.51.196.59  KR  AS4766  Kornet  conf=82
+211.193.30.61  KR  AS4766  Kornet  conf=82
+59.139.191.107  JP  AS2516  KDDI  conf=82
+221.154.140.180  KR  AS4766  Korea Telecom  conf=82
+59.135.174.187  JP  AS2516  KDDI  conf=82
+121.175.208.193  KR  AS4766  Kornet  conf=82
+61.6.42.93  MY  AS9930  TT DOTCOM SDN BHD  conf=82
+183.99.79.235  KR  AS4766  Kornet  conf=82
+218.148.183.177  KR  AS4766  KORNET  conf=82
+42.112.200.149  VN  AS18403  Vietnam Internet Network Information Center  conf=82
+221.160.244.17  KR  AS4766  KT  conf=82
+183.89.80.169  TH  AS138524  Triple T Broadband Public Company Limited  conf=70
+27.130.108.125  TH  AS133481  Triple T Broadband Public Company Limited  conf=70
